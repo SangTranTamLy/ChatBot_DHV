@@ -1744,6 +1744,15 @@ def _multi_issue_intents(normalized: str, entities: Mapping[str, object]) -> tup
         return ("HOI_CO_SO_LIEN_HE",)
 
     enrollment_parts = [p.strip() for p in re.split(r"[,;?]|\b(?:va|con|dong thoi|ngoai ra)\b", normalized) if p.strip()]
+    if (
+        len(enrollment_parts) == 1
+        and "nhap hoc" in normalized
+        and enrollment_request(normalized) == "enrollment_location"
+        and not any(marker in normalized for marker in ("hotline", "dien thoai", "email", "lien he"))
+    ):
+        # "Cơ sở 2 nhận hồ sơ nhập học ở đâu" hỏi địa điểm nhập học; danh bạ cơ sở
+        # đánh số cơ sở khác với hướng dẫn nhập học nên không được trộn vào.
+        return ("HOI_NHAP_HOC",)
     if "nop ho so" in normalized and "dang ky xet tuyen" in normalized and len(enrollment_parts) == 1 and not any(
         x in normalized for x in ("can gi", "giay to", "bao gom", "nhung gi", "can chuan bi")
     ):
@@ -2966,6 +2975,9 @@ def _classify_intent_rules(normalized: str, entities: dict[str, object], state: 
         return "HOI_HOC_PHI"
     if entities.get("request_type") == "cash_payment":
         return "HOI_NHAP_HOC"
+    if "tuu truong" in normalized:
+        # Ngày tựu trường nằm trong hướng dẫn nhập học, không phải lịch xét tuyển.
+        return "HOI_NHAP_HOC"
     if entities.get("request_type") == "enrollment_benefits":
         # Gifts and rights after completing enrollment are documented in the
         # verified enrollment guide, but are distinct from the document
@@ -3262,6 +3274,9 @@ def _classify_intent_rules(normalized: str, entities: dict[str, object], state: 
         return "HOI_NGANH"
     if state.current_major and any(term in normalized for term in ("thi sao", "con", "vay", "bao nhieu diem", "diem")):
         return "HOI_NGUONG_DAU_VAO" if "diem" in normalized else "HOI_CHUONG_TRINH"
+    if "trung tuyen" in normalized and any(term in normalized for term in ("lam gi", "can lam", "buoc tiep theo")):
+        # Bước sau trúng tuyển là thủ tục nhập học, không phải danh mục giấy tờ.
+        return "HOI_NHAP_HOC"
     return "OUT_OF_SCOPE"
 
 
@@ -3933,10 +3948,11 @@ def route_question(analysis: QueryAnalysis, state: ConversationState | Mapping[s
         elif (
             major in {"luật", "luật kinh tế"}
             and entities.get("score_query_type") == APPLICATION_THRESHOLD_LOOKUP
-            and not entities.get("admission_method")
+            and entities.get("admission_method") in (None, "", "thpt")
         ):
             # Only retrieve typed Law threshold records when no method-specific
-            # threshold was requested. The catalogue marks some Law methods as
+            # threshold was requested, or for THPT where Law has its own
+            # verified row. The catalogue marks other Law methods as
             # unavailable, so a generic threshold must not fill that gap.
             categories = ("nganh_dao_tao", "nguong_dau_vao")
         elif entities.get("score_query_type") == ADMISSION_SCORE_LOOKUP:
@@ -4288,7 +4304,7 @@ def _score_fact_candidates(
         specific = [
             fact
             for fact in fact_list
-            if (major and normalize_question(str(fact.get("major_name") or "")) == major)
+            if (major and normalize_entity_name(str(fact.get("major_name") or "")) == normalize_entity_name(major))
             or (code and str(fact.get("major_code") or "") == code)
         ]
         generic = [
@@ -4476,7 +4492,7 @@ def select_relevant_score_facts(
         specific = [
             fact
             for fact in fact_list
-            if (major and normalize_question(str(fact.get("major_name") or "")) == major)
+            if (major and normalize_entity_name(str(fact.get("major_name") or "")) == normalize_entity_name(major))
             or (code and str(fact.get("major_code") or "") == code)
         ]
         # A specific row with '-' is still authoritative for its method. Fill

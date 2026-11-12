@@ -25,6 +25,7 @@ DATASET_DIR = Path(__file__).resolve().parent
 _TOKEN_RE = re.compile(r"\d[\d.,]*|[A-Za-zÀ-ỹĐđ]+", re.UNICODE)
 _NUMBER_CLAIM_RE = re.compile(r"(?<!\w)\d[\d.,]*(?:\(\*\))?(?!\w)", re.UNICODE)
 _DATE_RE = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)")
+_WRITTEN_DATE_RE = re.compile(r"(?<!\d)(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})(?!\d)", re.IGNORECASE)
 _STOPWORDS = frozenset(
     {
         "va",
@@ -155,7 +156,9 @@ def _fold(value: object) -> str:
 
 def _date_claims(value: object) -> set[str]:
     normalized: set[str] = set()
-    for day, month, year in _DATE_RE.findall(str(value or "")):
+    text = str(value or "")
+    # "ngày 21 tháng 8 năm 2026" là cùng một ngày với "21/8/2026".
+    for day, month, year in (*_DATE_RE.findall(text), *_WRITTEN_DATE_RE.findall(text)):
         try:
             normalized.add(date(int(year), int(month), int(day)).isoformat())
         except ValueError:

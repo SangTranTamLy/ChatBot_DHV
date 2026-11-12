@@ -61,7 +61,7 @@ class Settings:
     processed_data_dir: Path  # generated Structured JSON directory
     retriever_top_k: int
     target_year: int
-    ollama_timeout_seconds: float = 90.0
+    ollama_timeout_seconds: float = 180.0
     rag_max_context_chars: int = 12000
     # Ollama mặc định chỉ đọc ~2048-4096 token và âm thầm cắt prompt RAG dài hơn.
     ollama_num_ctx: int = 16384
@@ -142,7 +142,7 @@ def load_settings() -> Settings:
         ),
         retriever_top_k=_read_int_env("RETRIEVER_TOP_K", 4, "RAG_TOP_K"),
         target_year=_read_int_env("TARGET_YEAR", 2026, "DHV_KB_YEAR"),
-        ollama_timeout_seconds=_read_float_env("OLLAMA_TIMEOUT_SECONDS", 90.0),
+        ollama_timeout_seconds=_read_float_env("OLLAMA_TIMEOUT_SECONDS", 180.0),
         rag_max_context_chars=_read_int_env("RAG_MAX_CONTEXT_CHARS", 12000),
         ollama_num_ctx=_read_int_env("OLLAMA_NUM_CTX", 16384),
     )

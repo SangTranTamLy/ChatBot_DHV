@@ -53,7 +53,8 @@ def enrollment_request(question: str) -> str:
         return ""
     if "xet tuyen" in text and "nhap hoc" not in text:
         return ""
-    if "xac nhan" in text:
+    if "xac nhan" in text or "tuu truong" in text:
+        # Ngày tựu trường là một mốc riêng, không phải khung giờ tiếp nhận nhập học.
         return ""
     if any(x in text for x in ("khung gio", "may gio", "gio nao", "luc nao trong ngay", "gio lam viec", "gio tiep nhan", "gio nhan", "thu bay", "chu nhat", "ngay le")):
         return "reception_hours"
@@ -65,7 +66,10 @@ def enrollment_request(question: str) -> str:
         return "submission_mode"
     if any(x in text for x in ("hoc phi", "hoc bong", "le phi", "phi nhap hoc", "hoc lieu", "dong tien", "uu dai", "diem")):
         return ""
-    if "ho so" in text or "giay to" in text or ("thu tuc" in text and any(x in text for x in ("can chuan bi", "can gi", "gom"))):
+    if "ho so" in text or "giay to" in text or ("thu tuc" in text and any(x in text for x in ("can chuan bi", "can gi", "gom"))) or any(
+        # Hỏi về một giấy tờ cụ thể cũng là hỏi danh mục hồ sơ nhập học.
+        x in text for x in ("giay chung nhan", "thu moi nhap hoc", "can cuoc", "mang hoc ba", "cong chung")
+    ):
         return "documents"
     return ""
 
@@ -76,6 +80,7 @@ def mentions_optional_english_test(question: str) -> bool:
         marker in folded
         for marker in (
             "kiem tra nang luc tieng anh",
+            "kiem tra trinh do tieng anh",
             "kiem tra tieng anh",
             "thi tieng anh",
             "english test",
@@ -129,7 +134,7 @@ FEE_ROW_SPECS = (
     ("learning_materials", ("tai khoan hoc lieu dien tu", "hoc lieu"), "Tài khoản học liệu điện tử"),
     (
         "english_test_fee",
-        ("kiem tra nang luc tieng anh", "kiem tra tieng anh"),
+        ("kiem tra nang luc tieng anh", "kiem tra trinh do tieng anh", "kiem tra tieng anh"),
         "Kiểm tra năng lực Tiếng Anh (nếu có)",
     ),
 )
@@ -178,7 +183,7 @@ def analyze_fee_request(question: str) -> FeeRequest:
         marker in text
         for marker in (
             "hoc phi", "tien hoc", "phi nhap hoc", "hoc lieu",
-            "kiem tra nang luc tieng anh", "kiem tra tieng anh",
+            "kiem tra nang luc tieng anh", "kiem tra trinh do tieng anh", "kiem tra tieng anh",
             "khoan thu", "khoan khac", "cac khoan", "dong bao nhieu",
             "phai dong", "can dong", "con dong", "tong tien", "tong cac khoan",
             "tong chi phi", "tong cong", "tong la bao nhieu", "so tien", "cong het",
@@ -207,6 +212,8 @@ def analyze_fee_request(question: str) -> FeeRequest:
         for marker in (
             "ngoai hoc phi", "ngoai tien hoc", "khoan thu khac", "khoan khac",
             "cac khoan khac", "nhung khoan", "cac khoan", "dong them",
+            # Tài liệu không có khái niệm "học phí bổ sung"; hiểu là các khoản thu ngoài học phí.
+            "hoc phi bo sung",
             "them cac khoan", "phat sinh", "khi nhap hoc",
         )
     )
@@ -215,8 +222,12 @@ def analyze_fee_request(question: str) -> FeeRequest:
         for marker in (
             "ngoai hoc phi", "ngoai tien hoc", "co nam trong hoc phi",
             "nam trong hoc phi", "da bao gom hoc phi", "bao gom hoc phi",
+            "hoc phi bo sung",
         )
     )
+    if not asks_tuition and not items and "tin chi" in text and re.search(r"\b(?:gia|tien|phi)\b", text):
+        # "Một tín chỉ giá bao nhiêu?" hỏi đơn giá dù không có chữ "học phí".
+        asks_tuition = True
     if not asks_tuition and not items and not asks_other_fees and any(
         marker in text for marker in ("hoc ky", "hki", "hk1", "dong bao nhieu", "phai dong", "can dong")
     ):
@@ -235,9 +246,10 @@ def analyze_fee_request(question: str) -> FeeRequest:
     if scholarship:
         topics.append("scholarship")
 
-    annual = any(marker in text for marker in ("theo nam", "moi nam", "hang nam", "trung binh nam"))
+    # "ngân hàng năm 2026" không phải "hằng năm".
+    annual = bool(re.search(r"\b(?:theo nam|moi nam|(?<!ngan )hang nam|trung binh nam)\b(?!\s*20\d\d)", text))
     semester = None
-    if re.search(r"\b(?:hki|hk1|hoc ky i|hoc ki i|hoc ky 1|hoc ki 1)\b", text):
+    if re.search(r"\b(?:hki|hk1|hoc ky i|hoc ki i|hoc ky 1|hoc ki 1|k[yi] dau(?: tien)?)\b", text):
         semester = "HKI"
     elif re.search(r"\b(?:hkii|hk2|hoc ky ii|hoc ki ii|hoc ky 2|hoc ki 2)\b", text):
         semester = "HKII"

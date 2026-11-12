@@ -35,6 +35,7 @@ ADMISSIONS_KEYWORDS = frozenset(
         "hoc lieu",
         "kiem tra tieng anh",
         "kiem tra nang luc tieng anh",
+        "kiem tra trinh do tieng anh",
         "phi nhap hoc",
         "xac nhan nhap hoc",
         "lich tuyen sinh",

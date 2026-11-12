@@ -30,6 +30,8 @@ from .facts import ResolvedContext
 
 logger = logging.getLogger(__name__)
 
+MAX_QUESTION_CHARS = 2000
+
 
 def answer_smalltalk(question: str, has_history: bool = False) -> Optional[Dict[str, Any]]:
     """Instant UI response for greetings/thanks/identity, or None for real questions.
@@ -84,6 +86,23 @@ class ChatService:
         history = bounded_history(conversation_history, norm_q)
         initial_state = ConversationState.from_value(None, default_year=self.settings.target_year)
         has_history = bool(history or state != initial_state)
+
+        # Chặn ở tầng service vì UI không phải nơi gọi duy nhất (script, đánh giá, API sau này).
+        if not norm_q or len(norm_q) > MAX_QUESTION_CHARS:
+            state_dict = state.to_dict()
+            return {
+                "answer": (
+                    "Bạn hãy nhập câu hỏi về tuyển sinh DHV nhé."
+                    if not norm_q
+                    else f"Câu hỏi quá dài (tối đa {MAX_QUESTION_CHARS} ký tự). Bạn rút gọn giúp mình nhé."
+                ),
+                "status": "clarification",
+                "sources": [],
+                "state": state_dict,
+                "conversation_state": state_dict,
+                "cache_hit": False,
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+            }
 
         # Stage 0: Conversational fast-track (greetings, identity, capabilities, thanks, goodbye)
         # Bypasses retriever and LLM entirely for instant UI response (<1ms)

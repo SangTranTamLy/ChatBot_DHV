@@ -902,6 +902,39 @@ def _evidence_enrollment_answer(analysis: QueryAnalysis, evidence: Any) -> str |
     chunks = tuple(getattr(evidence, "chunks", ()) or ())
     request = enrollment_request(normalized)
     target_year = _analysis_target_year(analysis)
+
+    def sentences_with(*markers: str) -> list[str]:
+        return _unique_enrollment_lines([
+            _remove_unresolved_url_label(sentence)
+            for sentence in _evidence_sentences(evidence)
+            if all(marker in normalize_question(sentence) for marker in markers)
+        ])
+
+    # Các câu hỏi một ý dưới đây có đúng một câu trả lời trong tài liệu nhập học;
+    # trả lời thẳng câu đó thay vì khung giờ tiếp nhận chung.
+    if "tuu truong" in normalized:
+        school_start = sentences_with("tuu truong")
+        if school_start:
+            return school_start[0]
+    if "uu dai" in normalized and any(marker in normalized for marker in ("xac nhan", "nhap hoc som", "truoc ngay")):
+        early_incentive = sentences_with("uu dai cao nhat")
+        if early_incentive:
+            return early_incentive[0]
+    if "trung tuyen" in normalized and any(
+        marker in normalized for marker in ("can lam gi", "lam gi tiep", "phai lam gi", "buoc tiep theo")
+    ):
+        next_steps = sentences_with("xac nhan nhap hoc")
+        if next_steps:
+            return "Sau khi trúng tuyển, tài liệu DHV hướng dẫn:\n" + "\n".join(
+                f"- {line}" for line in next_steps[:3]
+            )
+    if "nhap hoc" in normalized and re.search(r"\b(?:may|cac|nhung|bao nhieu) hinh thuc\b", normalized):
+        modes = _unique_enrollment_lines([
+            line for line in _evidence_text_lines(evidence)
+            if re.match(r"hinh thuc \d+\s*:", normalize_question(line))
+        ])
+        if len(modes) >= 2:
+            return "DHV có các hình thức nhập học sau:\n" + "\n".join(f"- {line}" for line in modes)
     if request == "cash_payment":
         return _evidence_cash_payment_answer(evidence, target_year=target_year)
     if request in {"reception_hours", "reception_dates"}:
@@ -1073,8 +1106,12 @@ def _evidence_enrollment_answer(analysis: QueryAnalysis, evidence: Any) -> str |
                         f"trước ngày {date_match.group(0)} để hưởng mức ưu đãi cao nhất."
                     )
 
-    if ("nop ho so" in normalized or request == "enrollment_location") and "dong tien" not in normalized and "xet tuyen" not in normalized and any(
-        marker in normalized for marker in ("co so nao", "o dau", "dia chi nao")
+    # request == "enrollment_location" đã xác định đây là câu hỏi địa điểm ("địa chỉ", "địa điểm"...).
+    if "dong tien" not in normalized and "xet tuyen" not in normalized and (
+        request == "enrollment_location"
+        or ("nop ho so" in normalized and any(
+            marker in normalized for marker in ("co so nao", "o dau", "dia chi nao")
+        ))
     ):
         locations = _unique_enrollment_lines([
             line
@@ -1125,12 +1162,15 @@ def _evidence_enrollment_answer(analysis: QueryAnalysis, evidence: Any) -> str |
                 parts.append("Thời gian tiếp nhận:\n" + "\n".join(f"- {line}" for line in schedules[:2]))
             return "\n".join(parts)
 
-    if any(marker in normalized for marker in ("he thong cua bo", "he thong ho tro tuyen sinh chung", "xac nhan tren he thong")):
+    if any(marker in normalized for marker in (
+        "he thong cua bo", "he thong ho tro tuyen sinh chung", "xac nhan tren he thong",
+        "cong cua bo", "cong bo giao duc", "tren cong bo",
+    )):
         confirmation_lines = _unique_enrollment_lines(
             [
                 sentence
                 for sentence in _evidence_sentences(evidence)
-                if "he thong" in normalize_question(sentence)
+                if ("he thong" in normalize_question(sentence) or "cong bo" in normalize_question(sentence))
                 and any(marker in normalize_question(sentence) for marker in (
                     "xac nhan", "bo giao duc", "tuyen sinh chung",
                 ))

@@ -14,6 +14,17 @@ from evaluation.run_evaluation import _retrieve_for_case, _retriever, run_evalua
 from src.config.settings import settings
 
 
+class Review200RegressionTests(unittest.TestCase):
+    def test_topic_set_keeps_its_offline_answer_contract(self) -> None:
+        dataset = Path(__file__).resolve().parents[1] / "evaluation" / "review_200"
+        report = run_evaluation("all", dataset_dir=dataset)
+        metrics = report["answer"]["metrics"]
+        self.assertEqual(metrics["cases"], 200)
+        self.assertEqual(report["answer"]["errors"], [])
+        self.assertGreaterEqual(metrics["answer_correctness"], 0.97)
+        self.assertEqual(metrics["critical_factual_hallucinations"], 0)
+
+
 class EvaluationRunnerTests(unittest.TestCase):
     def test_offline_corpus_uses_configured_processed_data_path(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

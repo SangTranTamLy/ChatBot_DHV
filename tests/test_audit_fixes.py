@@ -6,8 +6,11 @@ import unittest
 from types import SimpleNamespace
 
 from src.chatbot.output_validator import has_prompt_leak, sanitize_answer
+from src.chatbot.chat_service import ChatService
 from src.chatbot.generation_guards import _is_context_echo
-from src.chatbot.query_analysis import analyze_question, unrecognized_major_mention
+from src.chatbot.output_validator import _contains_numeric_literal
+from src.chatbot.query_analysis import analyze_question, route_question, unrecognized_major_mention
+from src.chatbot.query_semantics import analyze_fee_request
 
 
 class PromptLeakTests(unittest.TestCase):
@@ -71,6 +74,31 @@ class ReviewFeedbackTests(unittest.TestCase):
         self.assertEqual(analysis.intent, "HOI_XET_TUYEN_BO_SUNG")
         both = analyze_question("Điểm sàn đợt 1 và điểm xét tuyển bổ sung ngành Luật khác nhau thế nào?")
         self.assertEqual(both.intent, "MULTI_ISSUE")
+
+    def test_service_rejects_empty_and_oversized_questions_without_calling_the_pipeline(self) -> None:
+        service = ChatService(retriever=object(), llm=object())
+        for question in ("   ", "x" * 2001):
+            with self.subTest(length=len(question)):
+                self.assertEqual(service.ask(question)["status"], "clarification")
+
+    def test_fee_request_reads_unit_price_first_semester_and_bank_major(self) -> None:
+        self.assertEqual(analyze_fee_request("Một tín chỉ ở DHV năm 2026 giá bao nhiêu?").scope, "per_credit")
+        self.assertEqual(analyze_fee_request("Tiền học phí kỳ đầu tiên khoảng bao nhiêu?").semester, "HKI")
+        self.assertNotEqual(
+            analyze_fee_request("Học phí ngành Tài chính ngân hàng năm 2026 là bao nhiêu?").scope, "annual"
+        )
+        self.assertEqual(analyze_fee_request("Học phí hằng năm là bao nhiêu?").scope, "annual")
+
+    def test_number_at_sentence_end_is_still_a_complete_number(self) -> None:
+        self.assertTrue(_contains_numeric_literal("ĐGNL: 600.", "600"))
+        self.assertFalse(_contains_numeric_literal("1.600 điểm", "600"))
+        self.assertFalse(_contains_numeric_literal("15,5 điểm", "15"))
+
+    def test_law_thpt_floor_and_school_start_routing(self) -> None:
+        law = analyze_question("Điểm sàn ngành Luật theo điểm thi tốt nghiệp THPT là bao nhiêu?")
+        self.assertIn("nguong_dau_vao", route_question(law).categories)
+        self.assertEqual(analyze_question("Ngày tựu trường của tân sinh viên là ngày nào?").intent, "HOI_NHAP_HOC")
+        self.assertEqual(analyze_question("Thí sinh trúng tuyển cần làm gì tiếp theo?").intent, "HOI_NHAP_HOC")
 
     def test_context_echo_rejects_copies_but_keeps_faithful_summaries(self) -> None:
         source = " ".join(f"câu {i} nói về môi trường học tập thực hành tại trường" for i in range(60))

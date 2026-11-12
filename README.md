@@ -144,7 +144,7 @@ Sao chép .env.example thành .env rồi chỉnh các giá trị phù hợp vớ
 |---|---|---|
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Địa chỉ Ollama |
 | `OLLAMA_MODEL` | `qwen2.5:7b` | Model tạo câu trả lời |
-| `OLLAMA_TIMEOUT_SECONDS` | `90` | Thời gian chờ model |
+| `OLLAMA_TIMEOUT_SECONDS` | `180` | Thời gian chờ model |
 | `OLLAMA_NUM_CTX` | `16384` | Cửa sổ context gửi cho Ollama; thấp hơn độ dài prompt RAG thì Ollama cắt prompt |
 | `EMBEDDING_BACKEND` | `ollama` | Backend tạo embedding |
 | `EMBEDDING_MODEL` | `nomic-embed-text` | Model của backend đang chọn; ưu tiên cao nhất |

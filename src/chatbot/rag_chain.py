@@ -251,6 +251,9 @@ def _required_fee_answer_phrases(answer: str, fee_request: Any) -> tuple[str, ..
             required.append(rate.group(0))
 
     topics = set(getattr(fee_request, "topics", ()) or ())
+    if topics & {"specific_fee", "other_fees"} and "total" not in topics:
+        # Bản viết lại phải giữ đúng các khoản được hỏi, không thay bằng học phí.
+        required.extend(re.findall(r"\d{1,3}(?:\.\d{3})+ đồng", str(answer or "")))
     if "total" in topics and getattr(fee_request, "optional_english", "unknown") == "unknown":
         base_total = re.search(
             r"Tổng các khoản cơ bản học kỳ I năm \d{4} là [\d.]+ đồng",

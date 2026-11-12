@@ -835,6 +835,12 @@ def _program_relation_failure(
             if _fold_text(str(relation.get("program_name") or "")) == folded_program
         ]
         if not relations:
+            if any(
+                _fold_text(str(fact.get("major_name") or "")) == folded_program
+                for fact in evidence.score_facts
+            ):
+                # Dòng điểm đã kiểm chứng nêu đúng tên chương trình này.
+                continue
             return "program_relation_missing"
         # A program may be discussed as an option, but it must not be relabeled
         # as a standalone major in the model's answer.
@@ -1489,7 +1495,8 @@ def _contains_numeric_literal(text: str, value: str) -> bool:
     return bool(
         value
         and re.search(
-            rf"(?<![\d.,]){re.escape(value)}(?![\d.,])",
+            # Dấu chấm/phẩy chỉ thuộc về số khi có chữ số liền kề ("600." kết thúc câu).
+            rf"(?<!\d)(?<!\d[.,]){re.escape(value)}(?!\d|[.,]\d)",
             text,
         )
     )
