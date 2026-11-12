@@ -52,7 +52,7 @@
     "native_blocks": 9,
     "native_words": 105,
     "ocr_boxes": 0,
-    "records": 1,
+    "records": 4,
     "warnings": 0
   },
   "extracted_links": [],
@@ -1852,9 +1852,27 @@
   ],
   "records": [
     {
-      "record_type": "document_text",
-      "record_id": "document_text_001",
-      "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+      "record_type": "enrollment_document",
+      "record_id": "enrollment_document_001",
+      "document_name": "Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.",
+      "page": 1
+    },
+    {
+      "record_type": "enrollment_document",
+      "record_id": "enrollment_document_002",
+      "document_name": "Học bạ THPT.",
+      "page": 1
+    },
+    {
+      "record_type": "enrollment_document",
+      "record_id": "enrollment_document_003",
+      "document_name": "Căn cước/Căn cước công dân.",
+      "page": 1
+    },
+    {
+      "record_type": "enrollment_document",
+      "record_id": "enrollment_document_004",
+      "document_name": "Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.",
       "page": 1
     }
   ],

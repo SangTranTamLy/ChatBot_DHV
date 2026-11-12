@@ -34,6 +34,7 @@ from .admission_answers import (
     _evidence_subject_minimum_answer,
     _evidence_supplementary_detail_answer,
     _evidence_supplementary_majors_answer,
+    _supplementary_unlisted_major_answer,
     _evidence_vocational_same_group_eligibility_answer,
     _is_result_notification_question,
     _method_label,
@@ -764,6 +765,32 @@ def ask_chatbot(
             "sources": [],
             "status": "ok",
         }, plan_answer(analysis, evidence=evidence, deterministic=True), skip_composer=True)
+
+    if (
+        analysis.intent == "HOI_XET_TUYEN_BO_SUNG"
+        and not evidence.is_usable
+        and (analysis.entities.get("major_name") or analysis.entities.get("program_name"))
+    ):
+        # Lọc theo ngành ra rỗng: đọc lại cả thông báo (câu có "nhận hồ sơ" lấy top-k rộng)
+        # để nói rõ ngành không thuộc đợt bổ sung thay vì "chưa có thông tin".
+        try:
+            notice_documents, _ = _retrieve(
+                active_retriever,
+                "Các chương trình nhận hồ sơ xét tuyển bổ sung",
+                replace(plan, entity_filters={}, retrieval_query=""),
+            )
+        except Exception:
+            notice_documents = []
+        unlisted_answer = _supplementary_unlisted_major_answer(
+            analysis, build_evidence(notice_documents, settings_obj=settings_obj)
+        )
+        if unlisted_answer:
+            trace["deterministic_branch"] = "supplementary_unlisted_major"
+            return finish(
+                {"answer": unlisted_answer, "sources": [], "status": "ok"},
+                plan_answer(analysis, evidence=evidence, deterministic=True),
+                skip_composer=True,
+            )
 
     temporal_result = current_admission_window_answer(analysis.question, evidence)
     if temporal_result is not None:

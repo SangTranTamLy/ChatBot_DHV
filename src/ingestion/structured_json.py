@@ -1926,7 +1926,7 @@ def parse_supplementary(pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         row_pattern = re.compile(
             r"^\d+\s+(?P<code>\d{7,9})\s+(?P<major>.+?)\s+"
             r"(?P<quota>\d+)\s+(?P<thpt>\d+(?:[.,]\d+)?)\s+"
-            r"(?P<hoc_ba>\d+(?:[.,]\d+)?)(?:\(\*\))?$",
+            r"(?P<hoc_ba>\d+(?:[.,]\d+)?)(?=\s|\(|$)",
             re.IGNORECASE,
         )
         for row in rows:

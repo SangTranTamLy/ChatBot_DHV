@@ -2304,6 +2304,25 @@ def _supplementary_notice(analysis: QueryAnalysis, evidence: Any) -> tuple[int, 
     return (target_year, " ".join(parts)) if parts else None
 
 
+def _supplementary_unlisted_major_answer(analysis: QueryAnalysis, evidence: Any) -> str | None:
+    """Say plainly that the named major is outside the supplementary round's program list."""
+
+    major = str(analysis.entities.get("major_name") or analysis.entities.get("program_name") or "").strip()
+    notice = _supplementary_notice(analysis, evidence)
+    if not major or notice is None:
+        return None
+    year, text = notice
+    programs = re.search(_SUPPLEMENTARY_DETAIL_PATTERNS["supplementary_programs"], text, re.IGNORECASE)
+    # Substring match errs toward "no data": never tell a listed program it is excluded.
+    if not programs or normalize_question(major) in normalize_question(programs.group(2)):
+        return None
+    return (
+        f"Ngành {major} không nằm trong danh sách {programs.group(1)} chương trình xét tuyển bổ sung "
+        f"năm {year} của DHV, nên không có ngưỡng điểm hay chỉ tiêu bổ sung cho ngành này. "
+        f"Các chương trình có xét tuyển bổ sung: {programs.group(2).strip()}."
+    )
+
+
 def _evidence_supplementary_detail_answer(analysis: QueryAnalysis, evidence: Any) -> str | None:
     """Answer one named detail of the supplementary round from the verified notice only."""
 
