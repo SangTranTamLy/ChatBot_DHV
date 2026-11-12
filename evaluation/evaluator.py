@@ -164,7 +164,8 @@ def _date_claims(value: object) -> set[str]:
 
 
 def _number_value(token: str) -> float | None:
-    token = token.replace("(*)", "")
+    # Dấu chấm/phẩy cuối câu ("15,00.") không thuộc về con số.
+    token = token.replace("(*)", "").rstrip(".,")
     if not token:
         return None
     comma_count = token.count(",")

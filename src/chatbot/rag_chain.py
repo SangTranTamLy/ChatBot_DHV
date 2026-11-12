@@ -98,6 +98,7 @@ from .query_analysis import (
     route_question,
     select_relevant_score_facts,
     should_inherit_context,
+    unrecognized_major_mention,
     update_conversation_state,
 )
 from .query_decomposer import _try_pre_rag_decomposition
@@ -732,6 +733,34 @@ def ask_chatbot(
             {"answer": FALLBACK_ANSWER, "sources": [], "status": "no_data"},
             plan_answer(analysis, evidence=evidence, status="no_data"),
         )
+
+    unknown_major_topics = {
+        "HOI_HOC_PHI": "thông tin học phí",
+        "HOI_DIEM_TRUNG_TUYEN": "điểm trúng tuyển",
+        "HOI_NGUONG_DAU_VAO": "ngưỡng nhận hồ sơ",
+        "HOI_XET_TUYEN_BO_SUNG": "thông tin xét tuyển bổ sung",
+    }
+    unknown_major = (
+        unrecognized_major_mention(analysis.question)
+        if analysis.intent in unknown_major_topics
+        and not analysis.entities.get("major_name")
+        and not analysis.entities.get("program_name")
+        and not analysis.entities.get("major_code")
+        else None
+    )
+    if unknown_major:
+        # Không để LLM gán số liệu chung của trường cho một ngành DHV không đào tạo.
+        trace["deterministic_branch"] = "unrecognized_major"
+        return finish({
+            "answer": (
+                f"Mình không tìm thấy ngành “{unknown_major}” trong danh mục ngành đào tạo năm "
+                f"{settings_obj.target_year} của DHV, nên không có {unknown_major_topics[analysis.intent]} "
+                "riêng cho ngành này. Bạn kiểm tra lại tên ngành, hoặc hỏi “DHV có những ngành nào?” "
+                "để xem danh sách ngành nhé."
+            ),
+            "sources": [],
+            "status": "ok",
+        }, plan_answer(analysis, evidence=evidence, deterministic=True), skip_composer=True)
 
     temporal_result = current_admission_window_answer(analysis.question, evidence)
     if temporal_result is not None:

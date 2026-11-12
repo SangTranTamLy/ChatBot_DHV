@@ -605,11 +605,17 @@ def _rank_hybrid_candidates_with_audit(
     category_values = tuple(str(category) for category in categories if str(category))
     data_role_values = tuple(str(role) for role in data_roles if str(role))
     unique: dict[str, Document] = {}
+    seen_contents: set[str] = set()
     for document in candidates: #lọc các tài liệu dựa trên năm, danh mục, vai trò dữ liệu và thực thể
         if _filter_reason(document, target_year, category_values, data_role_values) is not None:
             continue
         if not _entity_matches(document, entity_filters, category_values):
             continue
+        # Index có vài chunk trùng nội dung dưới chunk_id khác nhau; chỉ giữ bản đầu.
+        content_key = " ".join(str(document.page_content or "").split())
+        if content_key in seen_contents:
+            continue
+        seen_contents.add(content_key)
         unique.setdefault(_document_identity(document), document)
 
     if _catalog_list_query(query, category_values, entity_filters or {}):

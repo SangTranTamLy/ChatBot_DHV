@@ -32,13 +32,10 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Generated processed data
-data/processed/**
-!data/processed/.gitkeep
-
-# Generated vector store
-chroma_db/*
-!chroma_db/.gitkeep
+# data/processed/ và chroma_db/ được commit để bản clone chạy test và chatbot ngay.
+# Các bản staging/backup sinh khi build thì không.
+data/.processed.*/
+.chroma_db.*/
 chroma_db_*/
 chroma_stage_*/
 chroma_backup_*/

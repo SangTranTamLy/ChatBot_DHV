@@ -1,0 +1,2717 @@
+{
+  "document_id": "hoc-phi-va-khoan-thu-nhap-hoc-dhv-2026",
+  "title": "Học phí và khoản thu nhập học DHV 2026",
+  "category": "hoc_phi",
+  "year": 2026,
+  "data_role": "hoc_phi_nhap_hoc",
+  "source": {
+    "file_name": "08_HOC_PHI_VA_KHOAN_THU_NHAP_HOC_DHV_2026.pdf",
+    "raw_file": "data/raw/08_HOC_PHI_VA_KHOAN_THU_NHAP_HOC_DHV_2026.pdf",
+    "source_sha256": "5b8f086015bdbe4aa0f160f39350ecd482cf28345dbd49dcae62ee0ffb3465c4",
+    "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
+    "source_urls": [
+      "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"
+    ],
+    "organization": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
+    "verified": true,
+    "status": "verified",
+    "verification_status": "verified",
+    "source_type": "official_website",
+    "source_date": "",
+    "collected_at": "",
+    "school_code": "DHV"
+  },
+  "extraction": {
+    "method": "native",
+    "text_source": "pypdf",
+    "page_count": 1,
+    "source_page_count": 1,
+    "native_pages": 1,
+    "ocr_pages": 0,
+    "mixed_pages": 0,
+    "element_count": 20,
+    "table_count": 1,
+    "list_count": 0,
+    "native_char_count": 568,
+    "ocr_char_count": 0,
+    "final_char_count": 568
+  },
+  "content_audit": {
+    "pages": 1,
+    "headings": 7,
+    "paragraphs": 12,
+    "elements": 20,
+    "lists": 0,
+    "list_items": 0,
+    "tables": 1,
+    "rows": 5,
+    "cells": 30,
+    "native_chars": 568,
+    "ocr_chars": 0,
+    "final_chars": 568,
+    "native_blocks": 19,
+    "native_words": 121,
+    "ocr_boxes": 0,
+    "records": 1,
+    "warnings": 0
+  },
+  "extracted_links": [],
+  "pages": [
+    {
+      "page": 1,
+      "page_number": 1,
+      "page_bbox": [
+        0.0,
+        0.0,
+        595.32,
+        841.92
+      ],
+      "text": "Học phí và khoản thu nhập học năm 2026\nHọc phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.\nHọc phí học kỳ I\nMức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.\nBảng 3.2.Mức phí chưa áp dụng\nKhoản thu\nMức phí\nHọc phí HKI (10 tín chỉ)\n12.500.000 đồng\nPhí nhập học\n1.500.000 đồng\nTài khoản học liệu điện tử\n250.000 đồng\nKiểm tra năng lực Tiếng Anh (nếu có)\n250.000 đồng\nTỔNG CHI PHÍ HỌC KỲ I\n14.250.000 đồng + 250.000 đồng\n\nHọc phí theo tín chỉ\nHọc phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học.",
+      "semantic_text": "Học phí và kho ản thu nh ập học năm 2026\nHọc phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.\nHọc phí học kỳ I\nMức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.\nBảng 3.2.Mức phí chưa áp dụng\nKhoản thu Mức phí\nHọc phí HKI (10 tín chỉ) 12.500.000 đồng\nPhí nhập học 1.500.000 đồng\nTài khoản học liệu điện tử 250.000 đồng\nKiểm tra năng lực Tiếng Anh (nếu có) 250.000 đồng\nTỔNG CHI PHÍ HỌC KỲ I 14.250.000 đồng + 250.000 đồng\n\nHọc phí theo tín chỉ\nHọc phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học.",
+      "native_text": "Học phí và khoản thu nhập học năm 2026\nHọc phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.\nHọc phí học kỳ I\nMức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.\nBảng 3.2.Mức phí chưa áp dụng\nKhoản thu\nMức phí\nHọc phí HKI (10 tín chỉ)\n12.500.000 đồng\nPhí nhập học\n1.500.000 đồng\nTài khoản học liệu điện tử\n250.000 đồng\nKiểm tra năng lực Tiếng Anh (nếu có)\n250.000 đồng\nTỔNG CHI PHÍ HỌC KỲ I\n14.250.000 đồng + 250.000 đồng\n\nHọc phí theo tín chỉ\nHọc phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học.",
+      "ocr_text": "",
+      "native_blocks": [
+        {
+          "bbox": [
+            164.3,
+            56.91,
+            434.38,
+            71.91
+          ],
+          "text": "Học phí và khoản thu nhập học năm 2026",
+          "type": "heading",
+          "block_index": 1
+        },
+        {
+          "bbox": [
+            59.544,
+            84.833,
+            498.22,
+            99.179
+          ],
+          "text": "Học phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.",
+          "type": "paragraph",
+          "block_index": 2
+        },
+        {
+          "bbox": [
+            59.544,
+            114.5,
+            147.309,
+            127.46
+          ],
+          "text": "Học phí học kỳ I",
+          "type": "paragraph",
+          "block_index": 3
+        },
+        {
+          "bbox": [
+            59.544,
+            135.473,
+            412.99,
+            149.819
+          ],
+          "text": "Mức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.",
+          "type": "paragraph",
+          "block_index": 4
+        },
+        {
+          "bbox": [
+            59.544,
+            158.153,
+            237.77,
+            172.499
+          ],
+          "text": "Bảng 3.2.Mức phí chưa áp dụng",
+          "type": "paragraph",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            179.513,
+            108.62,
+            193.859
+          ],
+          "text": "Khoản thu",
+          "type": "paragraph",
+          "block_index": 6
+        },
+        {
+          "bbox": [
+            286.37,
+            179.513,
+            325.87,
+            193.859
+          ],
+          "text": "Mức phí",
+          "type": "paragraph",
+          "block_index": 6
+        },
+        {
+          "bbox": [
+            59.544,
+            201.473,
+            161.9,
+            215.819
+          ],
+          "text": "Học phí HKI (10 tín chỉ)",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            286.37,
+            201.473,
+            357.19,
+            215.819
+          ],
+          "text": "12.500.000 đồng",
+          "type": "heading",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            59.544,
+            223.433,
+            114.98,
+            237.779
+          ],
+          "text": "Phí nhập học",
+          "type": "paragraph",
+          "block_index": 8
+        },
+        {
+          "bbox": [
+            286.37,
+            223.433,
+            352.15,
+            237.779
+          ],
+          "text": "1.500.000 đồng",
+          "type": "heading",
+          "block_index": 8
+        },
+        {
+          "bbox": [
+            59.544,
+            245.393,
+            167.9,
+            259.739
+          ],
+          "text": "Tài khoản học liệu điện tử",
+          "type": "paragraph",
+          "block_index": 9
+        },
+        {
+          "bbox": [
+            286.37,
+            245.393,
+            344.59,
+            259.739
+          ],
+          "text": "250.000 đồng",
+          "type": "heading",
+          "block_index": 9
+        },
+        {
+          "bbox": [
+            59.544,
+            267.383,
+            216.17,
+            281.729
+          ],
+          "text": "Kiểm tra năng lực Tiếng Anh (nếu có)",
+          "type": "paragraph",
+          "block_index": 10
+        },
+        {
+          "bbox": [
+            286.37,
+            267.383,
+            344.59,
+            281.729
+          ],
+          "text": "250.000 đồng",
+          "type": "heading",
+          "block_index": 10
+        },
+        {
+          "bbox": [
+            59.544,
+            289.463,
+            175.34,
+            303.809
+          ],
+          "text": "TỔNG CHI PHÍ HỌC KỲ I",
+          "type": "heading",
+          "block_index": 11
+        },
+        {
+          "bbox": [
+            286.37,
+            289.463,
+            422.83,
+            303.809
+          ],
+          "text": "14.250.000 đồng + 250.000 đồng",
+          "type": "heading",
+          "block_index": 11
+        },
+        {
+          "bbox": [
+            59.544,
+            339.29,
+            167.349,
+            352.25
+          ],
+          "text": "Học phí theo tín chỉ",
+          "type": "paragraph",
+          "block_index": 13
+        },
+        {
+          "bbox": [
+            77.544,
+            360.023,
+            526.66,
+            374.369
+          ],
+          "text": "Học phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học.",
+          "type": "paragraph",
+          "block_index": 14
+        }
+      ],
+      "native_words": [
+        {
+          "word_index": 1,
+          "text": "Học",
+          "bbox": [
+            164.3,
+            56.91,
+            188.57,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 2,
+          "text": "phí",
+          "bbox": [
+            192.35,
+            56.91,
+            212.57,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 3,
+          "text": "và",
+          "bbox": [
+            216.53,
+            56.91,
+            231.035,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 4,
+          "text": "khoản",
+          "bbox": [
+            234.86,
+            56.91,
+            274.865,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 5,
+          "text": "thu",
+          "bbox": [
+            278.66,
+            56.91,
+            300.485,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 6,
+          "text": "nhập",
+          "bbox": [
+            304.28,
+            56.91,
+            336.685,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 7,
+          "text": "học",
+          "bbox": [
+            340.48,
+            56.91,
+            363.46,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 8,
+          "text": "năm",
+          "bbox": [
+            367.36,
+            56.91,
+            395.485,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 9,
+          "text": "2026",
+          "bbox": [
+            399.46,
+            56.91,
+            430.54,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 10,
+          "text": "Học",
+          "bbox": [
+            59.544,
+            84.833,
+            81.138,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 11,
+          "text": "phí",
+          "bbox": [
+            84.39,
+            84.833,
+            100.964,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 12,
+          "text": "học",
+          "bbox": [
+            104.216,
+            84.833,
+            123.014,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 13,
+          "text": "kỳ",
+          "bbox": [
+            126.266,
+            84.833,
+            139.22,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 14,
+          "text": "một,",
+          "bbox": [
+            142.46,
+            84.833,
+            165.983,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 15,
+          "text": "các",
+          "bbox": [
+            169.223,
+            84.833,
+            186.602,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 16,
+          "text": "khoản",
+          "bbox": [
+            189.842,
+            84.833,
+            221.57,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 17,
+          "text": "thu",
+          "bbox": [
+            224.81,
+            84.833,
+            241.373,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 18,
+          "text": "và",
+          "bbox": [
+            244.717,
+            84.833,
+            256.951,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 19,
+          "text": "thông",
+          "bbox": [
+            260.191,
+            84.833,
+            289.817,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 20,
+          "text": "tin",
+          "bbox": [
+            293.057,
+            84.833,
+            306.847,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 21,
+          "text": "mức",
+          "bbox": [
+            310.087,
+            84.833,
+            333.064,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 22,
+          "text": "học",
+          "bbox": [
+            336.316,
+            84.833,
+            355.024,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 23,
+          "text": "phí",
+          "bbox": [
+            358.264,
+            84.833,
+            374.827,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 24,
+          "text": "theo",
+          "bbox": [
+            378.171,
+            84.833,
+            400.488,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 25,
+          "text": "tín",
+          "bbox": [
+            403.728,
+            84.833,
+            417.414,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 15,
+          "source": "native"
+        },
+        {
+          "word_index": 26,
+          "text": "chỉ",
+          "bbox": [
+            420.861,
+            84.833,
+            436.753,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 16,
+          "source": "native"
+        },
+        {
+          "word_index": 27,
+          "text": "năm",
+          "bbox": [
+            440.02,
+            84.833,
+            462.337,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 17,
+          "source": "native"
+        },
+        {
+          "word_index": 28,
+          "text": "2026.",
+          "bbox": [
+            465.577,
+            84.833,
+            494.841,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 18,
+          "source": "native"
+        },
+        {
+          "word_index": 29,
+          "text": "Học",
+          "bbox": [
+            59.544,
+            114.5,
+            80.081,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 30,
+          "text": "phí",
+          "bbox": [
+            83.049,
+            114.5,
+            100.156,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 31,
+          "text": "học",
+          "bbox": [
+            103.072,
+            114.5,
+            122.557,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 32,
+          "text": "kỳ",
+          "bbox": [
+            125.421,
+            114.5,
+            137.803,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 33,
+          "text": "I",
+          "bbox": [
+            140.78,
+            114.5,
+            144.24,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 34,
+          "text": "Mức",
+          "bbox": [
+            59.544,
+            135.473,
+            83.898,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 35,
+          "text": "phí",
+          "bbox": [
+            87.15,
+            135.473,
+            103.724,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 36,
+          "text": "dưới",
+          "bbox": [
+            106.976,
+            135.473,
+            130.943,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 37,
+          "text": "đây",
+          "bbox": [
+            134.183,
+            135.473,
+            153.001,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 38,
+          "text": "chưa",
+          "bbox": [
+            156.241,
+            135.473,
+            181.305,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 39,
+          "text": "áp",
+          "bbox": [
+            184.662,
+            135.473,
+            196.896,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 40,
+          "text": "dụng",
+          "bbox": [
+            200.136,
+            135.473,
+            226.13,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 41,
+          "text": "học",
+          "bbox": [
+            229.37,
+            135.473,
+            248.204,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 42,
+          "text": "bổng",
+          "bbox": [
+            251.456,
+            135.473,
+            277.37,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 43,
+          "text": "và",
+          "bbox": [
+            280.714,
+            135.473,
+            292.948,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 44,
+          "text": "các",
+          "bbox": [
+            296.188,
+            135.473,
+            313.567,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 45,
+          "text": "chính",
+          "bbox": [
+            316.807,
+            135.473,
+            345.604,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 46,
+          "text": "sách",
+          "bbox": [
+            348.844,
+            135.473,
+            372.004,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 47,
+          "text": "hỗ",
+          "bbox": [
+            375.244,
+            135.473,
+            388.27,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 48,
+          "text": "trợ.",
+          "bbox": [
+            391.51,
+            135.473,
+            409.63,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 49,
+          "text": "Bảng",
+          "bbox": [
+            59.544,
+            158.153,
+            88.35,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 50,
+          "text": "3.2.Mức",
+          "bbox": [
+            91.59,
+            158.153,
+            136.214,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 51,
+          "text": "phí",
+          "bbox": [
+            139.454,
+            158.153,
+            156.743,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 52,
+          "text": "chưa",
+          "bbox": [
+            160.087,
+            158.153,
+            187.432,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 53,
+          "text": "áp",
+          "bbox": [
+            190.672,
+            158.153,
+            203.632,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 54,
+          "text": "dụng",
+          "bbox": [
+            206.872,
+            158.153,
+            234.41,
+            172.499
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 55,
+          "text": "Khoản",
+          "bbox": [
+            59.544,
+            182.186,
+            88.482,
+            193.211
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 56,
+          "text": "thu",
+          "bbox": [
+            90.972,
+            182.186,
+            105.414,
+            193.211
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 57,
+          "text": "Mức",
+          "bbox": [
+            286.37,
+            182.186,
+            306.152,
+            193.211
+          ],
+          "block_index": 5,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 58,
+          "text": "phí",
+          "bbox": [
+            308.682,
+            182.186,
+            322.487,
+            193.211
+          ],
+          "block_index": 5,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 59,
+          "text": "Học",
+          "bbox": [
+            59.544,
+            204.146,
+            76.206,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 60,
+          "text": "phí",
+          "bbox": [
+            78.736,
+            204.146,
+            91.565,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 61,
+          "text": "HKI",
+          "bbox": [
+            94.055,
+            204.146,
+            111.773,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 62,
+          "text": "(10",
+          "bbox": [
+            114.323,
+            204.146,
+            127.57,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 63,
+          "text": "tín",
+          "bbox": [
+            130.13,
+            204.146,
+            140.647,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 64,
+          "text": "chỉ)",
+          "bbox": [
+            143.187,
+            204.146,
+            158.737,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 65,
+          "text": "12.500.000",
+          "bbox": [
+            286.37,
+            204.146,
+            331.359,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 66,
+          "text": "đồng",
+          "bbox": [
+            333.919,
+            204.146,
+            354.01,
+            215.171
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 67,
+          "text": "Phí",
+          "bbox": [
+            59.544,
+            226.106,
+            72.861,
+            237.131
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 68,
+          "text": "nhập",
+          "bbox": [
+            75.351,
+            226.106,
+            94.884,
+            237.131
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 69,
+          "text": "học",
+          "bbox": [
+            97.444,
+            226.106,
+            111.842,
+            237.131
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 70,
+          "text": "1.500.000",
+          "bbox": [
+            286.37,
+            226.106,
+            326.33,
+            237.131
+          ],
+          "block_index": 7,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 71,
+          "text": "đồng",
+          "bbox": [
+            328.889,
+            226.106,
+            348.97,
+            237.131
+          ],
+          "block_index": 7,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 72,
+          "text": "Tài",
+          "bbox": [
+            59.544,
+            248.066,
+            72.841,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 73,
+          "text": "khoản",
+          "bbox": [
+            75.36,
+            248.066,
+            99.924,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 74,
+          "text": "học",
+          "bbox": [
+            102.374,
+            248.066,
+            116.882,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 75,
+          "text": "liệu",
+          "bbox": [
+            119.412,
+            248.066,
+            134.36,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 76,
+          "text": "điện",
+          "bbox": [
+            136.81,
+            248.066,
+            154.04,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 77,
+          "text": "tử",
+          "bbox": [
+            156.6,
+            248.066,
+            164.778,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 78,
+          "text": "250.000",
+          "bbox": [
+            286.37,
+            248.066,
+            318.899,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 79,
+          "text": "đồng",
+          "bbox": [
+            321.35,
+            248.066,
+            341.41,
+            259.091
+          ],
+          "block_index": 8,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 80,
+          "text": "Kiểm",
+          "bbox": [
+            59.544,
+            270.056,
+            81.693,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 81,
+          "text": "tra",
+          "bbox": [
+            84.243,
+            270.056,
+            94.77,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 82,
+          "text": "năng",
+          "bbox": [
+            97.3,
+            270.056,
+            116.782,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 83,
+          "text": "lực",
+          "bbox": [
+            119.342,
+            270.056,
+            132.002,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 84,
+          "text": "Tiếng",
+          "bbox": [
+            134.532,
+            270.056,
+            157.75,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 85,
+          "text": "Anh",
+          "bbox": [
+            160.31,
+            270.056,
+            177.411,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 86,
+          "text": "(nếu",
+          "bbox": [
+            179.861,
+            270.056,
+            197.75,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 87,
+          "text": "có)",
+          "bbox": [
+            200.31,
+            270.056,
+            212.989,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 88,
+          "text": "250.000",
+          "bbox": [
+            286.37,
+            270.056,
+            318.899,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 89,
+          "text": "đồng",
+          "bbox": [
+            321.35,
+            270.056,
+            341.41,
+            281.081
+          ],
+          "block_index": 9,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 90,
+          "text": "TỔNG",
+          "bbox": [
+            59.544,
+            292.136,
+            87.246,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 91,
+          "text": "CHI",
+          "bbox": [
+            89.776,
+            292.136,
+            106.887,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 92,
+          "text": "PHÍ",
+          "bbox": [
+            109.437,
+            292.136,
+            125.483,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 93,
+          "text": "HỌC",
+          "bbox": [
+            128.013,
+            292.136,
+            149.223,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 94,
+          "text": "KỲ",
+          "bbox": [
+            151.693,
+            292.136,
+            166.091,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 95,
+          "text": "I",
+          "bbox": [
+            168.62,
+            292.136,
+            171.937,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 96,
+          "text": "14.250.000",
+          "bbox": [
+            286.37,
+            292.136,
+            331.359,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 97,
+          "text": "đồng",
+          "bbox": [
+            333.919,
+            292.136,
+            354.0,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 98,
+          "text": "+",
+          "bbox": [
+            356.45,
+            292.136,
+            362.067,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 1,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 99,
+          "text": "250.000",
+          "bbox": [
+            364.597,
+            292.136,
+            397.017,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 1,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 100,
+          "text": "đồng",
+          "bbox": [
+            399.577,
+            292.136,
+            419.65,
+            303.161
+          ],
+          "block_index": 10,
+          "line_index": 1,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 101,
+          "text": "Học",
+          "bbox": [
+            59.544,
+            339.29,
+            80.081,
+            352.25
+          ],
+          "block_index": 12,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 102,
+          "text": "phí",
+          "bbox": [
+            83.049,
+            339.29,
+            100.156,
+            352.25
+          ],
+          "block_index": 12,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 103,
+          "text": "theo",
+          "bbox": [
+            103.072,
+            339.29,
+            128.072,
+            352.25
+          ],
+          "block_index": 12,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 104,
+          "text": "tín",
+          "bbox": [
+            131.001,
+            339.29,
+            145.633,
+            352.25
+          ],
+          "block_index": 12,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 105,
+          "text": "chỉ",
+          "bbox": [
+            148.614,
+            339.29,
+            164.248,
+            352.25
+          ],
+          "block_index": 12,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 106,
+          "text": "Học",
+          "bbox": [
+            77.544,
+            360.023,
+            99.138,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 107,
+          "text": "phí",
+          "bbox": [
+            102.39,
+            360.023,
+            118.964,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 108,
+          "text": "được",
+          "bbox": [
+            122.216,
+            360.023,
+            148.334,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 109,
+          "text": "tính",
+          "bbox": [
+            151.7,
+            360.023,
+            171.866,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 110,
+          "text": "1.250.000",
+          "bbox": [
+            175.106,
+            360.023,
+            227.153,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 111,
+          "text": "đồng/tín",
+          "bbox": [
+            230.393,
+            360.023,
+            273.762,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 112,
+          "text": "chỉ",
+          "bbox": [
+            277.002,
+            360.023,
+            292.853,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 113,
+          "text": "và",
+          "bbox": [
+            296.21,
+            360.023,
+            308.444,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 114,
+          "text": "cam",
+          "bbox": [
+            311.684,
+            360.023,
+            333.392,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 115,
+          "text": "kết",
+          "bbox": [
+            336.632,
+            360.023,
+            352.513,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 116,
+          "text": "không",
+          "bbox": [
+            355.753,
+            360.023,
+            388.257,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 117,
+          "text": "tăng",
+          "bbox": [
+            391.497,
+            360.023,
+            413.814,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 118,
+          "text": "trong",
+          "bbox": [
+            417.157,
+            360.023,
+            444.62,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 119,
+          "text": "suốt",
+          "bbox": [
+            447.86,
+            360.023,
+            469.543,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 120,
+          "text": "khóa",
+          "bbox": [
+            472.783,
+            360.023,
+            498.081,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 121,
+          "text": "học.",
+          "bbox": [
+            501.321,
+            360.023,
+            523.3,
+            374.369
+          ],
+          "block_index": 13,
+          "line_index": 0,
+          "word_in_line": 15,
+          "source": "native"
+        }
+      ],
+      "ocr_boxes": [],
+      "ocr_lines": [],
+      "elements": [
+        {
+          "type": "heading",
+          "text": "Học phí và khoản thu nhập học năm 2026",
+          "bbox": [
+            164.3,
+            56.91,
+            434.38,
+            71.91
+          ],
+          "source": "native",
+          "block_index": 1,
+          "line_index": 1,
+          "reading_order": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "Học phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.",
+          "bbox": [
+            59.544,
+            84.833,
+            498.22,
+            99.179
+          ],
+          "source": "native",
+          "block_index": 2,
+          "line_index": 1,
+          "reading_order": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Học phí học kỳ I",
+          "bbox": [
+            59.544,
+            114.5,
+            147.309,
+            127.46
+          ],
+          "source": "native",
+          "block_index": 3,
+          "line_index": 1,
+          "reading_order": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Mức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.",
+          "bbox": [
+            59.544,
+            135.473,
+            412.99,
+            149.819
+          ],
+          "source": "native",
+          "block_index": 4,
+          "line_index": 1,
+          "reading_order": 4
+        },
+        {
+          "type": "paragraph",
+          "text": "Bảng 3.2.Mức phí chưa áp dụng",
+          "bbox": [
+            59.544,
+            158.153,
+            237.77,
+            172.499
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 1,
+          "reading_order": 5
+        },
+        {
+          "type": "paragraph",
+          "text": "Khoản thu",
+          "bbox": [
+            59.544,
+            179.513,
+            108.62,
+            193.859
+          ],
+          "source": "native",
+          "block_index": 6,
+          "line_index": 1,
+          "reading_order": 6
+        },
+        {
+          "type": "paragraph",
+          "text": "Mức phí",
+          "bbox": [
+            286.37,
+            179.513,
+            325.87,
+            193.859
+          ],
+          "source": "native",
+          "block_index": 6,
+          "line_index": 2,
+          "reading_order": 7
+        },
+        {
+          "type": "paragraph",
+          "text": "Học phí HKI (10 tín chỉ)",
+          "bbox": [
+            59.544,
+            201.473,
+            161.9,
+            215.819
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 1,
+          "reading_order": 8
+        },
+        {
+          "type": "heading",
+          "text": "12.500.000 đồng",
+          "bbox": [
+            286.37,
+            201.473,
+            357.19,
+            215.819
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 2,
+          "reading_order": 9
+        },
+        {
+          "type": "paragraph",
+          "text": "Phí nhập học",
+          "bbox": [
+            59.544,
+            223.433,
+            114.98,
+            237.779
+          ],
+          "source": "native",
+          "block_index": 8,
+          "line_index": 1,
+          "reading_order": 10
+        },
+        {
+          "type": "heading",
+          "text": "1.500.000 đồng",
+          "bbox": [
+            286.37,
+            223.433,
+            352.15,
+            237.779
+          ],
+          "source": "native",
+          "block_index": 8,
+          "line_index": 2,
+          "reading_order": 11
+        },
+        {
+          "type": "paragraph",
+          "text": "Tài khoản học liệu điện tử",
+          "bbox": [
+            59.544,
+            245.393,
+            167.9,
+            259.739
+          ],
+          "source": "native",
+          "block_index": 9,
+          "line_index": 1,
+          "reading_order": 12
+        },
+        {
+          "type": "heading",
+          "text": "250.000 đồng",
+          "bbox": [
+            286.37,
+            245.393,
+            344.59,
+            259.739
+          ],
+          "source": "native",
+          "block_index": 9,
+          "line_index": 2,
+          "reading_order": 13
+        },
+        {
+          "type": "paragraph",
+          "text": "Kiểm tra năng lực Tiếng Anh (nếu có)",
+          "bbox": [
+            59.544,
+            267.383,
+            216.17,
+            281.729
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 1,
+          "reading_order": 14
+        },
+        {
+          "type": "heading",
+          "text": "250.000 đồng",
+          "bbox": [
+            286.37,
+            267.383,
+            344.59,
+            281.729
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 2,
+          "reading_order": 15
+        },
+        {
+          "type": "heading",
+          "text": "TỔNG CHI PHÍ HỌC KỲ I",
+          "bbox": [
+            59.544,
+            289.463,
+            175.34,
+            303.809
+          ],
+          "source": "native",
+          "block_index": 11,
+          "line_index": 1,
+          "reading_order": 16
+        },
+        {
+          "type": "heading",
+          "text": "14.250.000 đồng + 250.000 đồng",
+          "bbox": [
+            286.37,
+            289.463,
+            422.83,
+            303.809
+          ],
+          "source": "native",
+          "block_index": 11,
+          "line_index": 2,
+          "reading_order": 17
+        },
+        {
+          "type": "paragraph",
+          "text": "Học phí theo tín chỉ",
+          "bbox": [
+            59.544,
+            339.29,
+            167.349,
+            352.25
+          ],
+          "source": "native",
+          "block_index": 13,
+          "line_index": 1,
+          "reading_order": 18
+        },
+        {
+          "type": "paragraph",
+          "text": "Học phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học.",
+          "bbox": [
+            77.544,
+            360.023,
+            526.66,
+            374.369
+          ],
+          "source": "native",
+          "block_index": 14,
+          "line_index": 1,
+          "reading_order": 19
+        },
+        {
+          "type": "table",
+          "table_id": "page_1_table_1",
+          "text": " | Khoản thu |  |  | Mức phí | ",
+          "bbox": [
+            54.806,
+            176.82,
+            508.351,
+            308.57
+          ],
+          "source": "native",
+          "row_count": 5,
+          "column_count": 6
+        }
+      ],
+      "tables": [
+        {
+          "type": "table",
+          "table_id": "page_1_table_1",
+          "page_number": 1,
+          "bbox": [
+            54.806,
+            176.82,
+            508.351,
+            308.57
+          ],
+          "headers": [
+            "",
+            "Khoản thu",
+            "",
+            "",
+            "Mức phí",
+            ""
+          ],
+          "rows": [
+            {
+              "row_index": 1,
+              "values": [
+                "Học phí HKI (10 tín chỉ)",
+                "",
+                "",
+                "12.500.000 đồng",
+                "",
+                ""
+              ],
+              "cells": [
+                {
+                  "row_index": 1,
+                  "column_index": 0,
+                  "header": "",
+                  "text": "Học phí HKI (10 tín chỉ)",
+                  "bbox": [
+                    54.806,
+                    181.7,
+                    59.544,
+                    193.64
+                  ]
+                },
+                {
+                  "row_index": 1,
+                  "column_index": 1,
+                  "header": "Khoản thu",
+                  "text": "",
+                  "bbox": [
+                    59.544,
+                    225.62,
+                    276.884,
+                    237.62
+                  ]
+                },
+                {
+                  "row_index": 1,
+                  "column_index": 2,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    281.57,
+                    242.5,
+                    508.351,
+                    264.77
+                  ]
+                },
+                {
+                  "row_index": 1,
+                  "column_index": 3,
+                  "header": "",
+                  "text": "12.500.000 đồng",
+                  "bbox": null
+                },
+                {
+                  "row_index": 1,
+                  "column_index": 4,
+                  "header": "Mức phí",
+                  "text": "",
+                  "bbox": null
+                },
+                {
+                  "row_index": 1,
+                  "column_index": 5,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                }
+              ],
+              "data": {
+                "column_1": "Học phí HKI (10 tín chỉ)",
+                "Khoản thu": "",
+                "column_3": "",
+                "column_4": "12.500.000 đồng",
+                "Mức phí": "",
+                "column_6": ""
+              }
+            },
+            {
+              "row_index": 2,
+              "values": [
+                "",
+                "Phí nhập học",
+                "",
+                "",
+                "1.500.000 đồng",
+                ""
+              ],
+              "cells": [
+                {
+                  "row_index": 2,
+                  "column_index": 0,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    54.806,
+                    193.64,
+                    281.57,
+                    198.5
+                  ]
+                },
+                {
+                  "row_index": 2,
+                  "column_index": 1,
+                  "header": "Khoản thu",
+                  "text": "Phí nhập học",
+                  "bbox": [
+                    59.544,
+                    269.63,
+                    276.884,
+                    281.57
+                  ]
+                },
+                {
+                  "row_index": 2,
+                  "column_index": 2,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    281.57,
+                    264.77,
+                    508.351,
+                    269.63
+                  ]
+                },
+                {
+                  "row_index": 2,
+                  "column_index": 3,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                },
+                {
+                  "row_index": 2,
+                  "column_index": 4,
+                  "header": "Mức phí",
+                  "text": "1.500.000 đồng",
+                  "bbox": null
+                },
+                {
+                  "row_index": 2,
+                  "column_index": 5,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                }
+              ],
+              "data": {
+                "column_1": "",
+                "Khoản thu": "Phí nhập học",
+                "column_3": "",
+                "column_4": "",
+                "Mức phí": "1.500.000 đồng",
+                "column_6": ""
+              }
+            },
+            {
+              "row_index": 3,
+              "values": [
+                "Tài khoản học liệu điện tử",
+                "",
+                "",
+                "250.000 đồng",
+                "",
+                ""
+              ],
+              "cells": [
+                {
+                  "row_index": 3,
+                  "column_index": 0,
+                  "header": "",
+                  "text": "Tài khoản học liệu điện tử",
+                  "bbox": [
+                    54.806,
+                    198.5,
+                    281.57,
+                    220.74
+                  ]
+                },
+                {
+                  "row_index": 3,
+                  "column_index": 1,
+                  "header": "Khoản thu",
+                  "text": "",
+                  "bbox": [
+                    276.884,
+                    181.7,
+                    281.57,
+                    193.64
+                  ]
+                },
+                {
+                  "row_index": 3,
+                  "column_index": 2,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    281.57,
+                    269.63,
+                    286.37,
+                    281.57
+                  ]
+                },
+                {
+                  "row_index": 3,
+                  "column_index": 3,
+                  "header": "",
+                  "text": "250.000 đồng",
+                  "bbox": null
+                },
+                {
+                  "row_index": 3,
+                  "column_index": 4,
+                  "header": "Mức phí",
+                  "text": "",
+                  "bbox": null
+                },
+                {
+                  "row_index": 3,
+                  "column_index": 5,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                }
+              ],
+              "data": {
+                "column_1": "Tài khoản học liệu điện tử",
+                "Khoản thu": "",
+                "column_3": "",
+                "column_4": "250.000 đồng",
+                "Mức phí": "",
+                "column_6": ""
+              }
+            },
+            {
+              "row_index": 4,
+              "values": [
+                "",
+                "Kiểm tra năng lực Tiếng Anh (nếu có)",
+                "",
+                "",
+                "250.000 đồng",
+                ""
+              ],
+              "cells": [
+                {
+                  "row_index": 4,
+                  "column_index": 0,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    54.806,
+                    220.74,
+                    281.57,
+                    225.62
+                  ]
+                },
+                {
+                  "row_index": 4,
+                  "column_index": 1,
+                  "header": "Khoản thu",
+                  "text": "Kiểm tra năng lực Tiếng Anh (nếu có)",
+                  "bbox": [
+                    276.884,
+                    225.62,
+                    281.57,
+                    237.62
+                  ]
+                },
+                {
+                  "row_index": 4,
+                  "column_index": 2,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    281.57,
+                    281.57,
+                    508.351,
+                    286.45
+                  ]
+                },
+                {
+                  "row_index": 4,
+                  "column_index": 3,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                },
+                {
+                  "row_index": 4,
+                  "column_index": 4,
+                  "header": "Mức phí",
+                  "text": "250.000 đồng",
+                  "bbox": null
+                },
+                {
+                  "row_index": 4,
+                  "column_index": 5,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                }
+              ],
+              "data": {
+                "column_1": "",
+                "Khoản thu": "Kiểm tra năng lực Tiếng Anh (nếu có)",
+                "column_3": "",
+                "column_4": "",
+                "Mức phí": "250.000 đồng",
+                "column_6": ""
+              }
+            },
+            {
+              "row_index": 5,
+              "values": [
+                "TỔNG CHI PHÍ HỌC KỲ I",
+                "",
+                "",
+                "14.250.000 đồng + 250.000 đồng",
+                "",
+                ""
+              ],
+              "cells": [
+                {
+                  "row_index": 5,
+                  "column_index": 0,
+                  "header": "",
+                  "text": "TỔNG CHI PHÍ HỌC KỲ I",
+                  "bbox": [
+                    54.806,
+                    225.62,
+                    59.544,
+                    237.62
+                  ]
+                },
+                {
+                  "row_index": 5,
+                  "column_index": 1,
+                  "header": "Khoản thu",
+                  "text": "",
+                  "bbox": [
+                    276.884,
+                    269.63,
+                    281.57,
+                    281.57
+                  ]
+                },
+                {
+                  "row_index": 5,
+                  "column_index": 2,
+                  "header": "",
+                  "text": "",
+                  "bbox": [
+                    281.57,
+                    286.45,
+                    508.351,
+                    308.57
+                  ]
+                },
+                {
+                  "row_index": 5,
+                  "column_index": 3,
+                  "header": "",
+                  "text": "14.250.000 đồng + 250.000 đồng",
+                  "bbox": null
+                },
+                {
+                  "row_index": 5,
+                  "column_index": 4,
+                  "header": "Mức phí",
+                  "text": "",
+                  "bbox": null
+                },
+                {
+                  "row_index": 5,
+                  "column_index": 5,
+                  "header": "",
+                  "text": "",
+                  "bbox": null
+                }
+              ],
+              "data": {
+                "column_1": "TỔNG CHI PHÍ HỌC KỲ I",
+                "Khoản thu": "",
+                "column_3": "",
+                "column_4": "14.250.000 đồng + 250.000 đồng",
+                "Mức phí": "",
+                "column_6": ""
+              }
+            }
+          ],
+          "row_count": 5,
+          "column_count": 6,
+          "source": "native",
+          "header_detected": true
+        }
+      ],
+      "lists": [],
+      "warnings": [],
+      "extraction_method": "native",
+      "ocr_engine": ""
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sec_001",
+      "heading": "Học phí và khoản thu nhập học DHV 2026",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Học phí và khoản thu nhập học năm 2026\nHọc phí học kỳ một, các khoản thu và thông tin mức học phí theo tín chỉ năm 2026.\nHọc phí học kỳ I\nMức phí dưới đây chưa áp dụng học bổng và các chính sách hỗ trợ.\nBảng 3.2.Mức phí chưa áp dụng\nKhoản thu\nMức phí\nHọc phí HKI (10 tín chỉ)\n12.500.000 đồng\nPhí nhập học\n1.500.000 đồng\nTài khoản học liệu điện tử\n250.000 đồng\nKiểm tra năng lực Tiếng Anh (nếu có)\n250.000 đồng\nTỔNG CHI PHÍ HỌC KỲ I\n14.250.000 đồng + 250.000 đồng\n\nHọc phí theo tín chỉ\nHọc phí được tính 1.250.000 đồng/tín chỉ và cam kết không tăng trong suốt khóa học."
+    }
+  ],
+  "records": [
+    {
+      "record_type": "tuition",
+      "record_id": "tuition_semester_1",
+      "semester": "Học kỳ I",
+      "credits": 10,
+      "tuition_amount_vnd": 12500000,
+      "admission_fee_vnd": 1500000,
+      "elearning_fee_vnd": 250000,
+      "english_test_fee_vnd": 250000,
+      "total_cost_vnd": 14250000,
+      "total_cost_breakdown": "14.250.000 đồng + 250.000 đồng",
+      "tuition_per_credit_vnd": 1250000,
+      "unit_type": "per_credit",
+      "unit_name": "tín chỉ",
+      "page": 1,
+      "per_credit_page": 1,
+      "fact_category": "hoc_phi"
+    }
+  ],
+  "warnings": []
+}

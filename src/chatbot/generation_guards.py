@@ -278,12 +278,20 @@ def _is_context_echo(answer: object, evidence: Any) -> bool:
     )
     for candidate in candidates:
         normalized_candidate = normalize_question(candidate)
-        candidate_tokens = set(normalized_candidate.split())
-        overlap = sum(token in candidate_tokens for token in answer_tokens)
+        # So theo cụm 5 từ liên tiếp: tóm tắt đúng tài liệu dùng chung từ vựng
+        # nhưng không chép nguyên văn, nên không bị coi là echo.
+        candidate_words = normalized_candidate.split()
+        candidate_shingles = {
+            tuple(candidate_words[i : i + 5]) for i in range(len(candidate_words) - 4)
+        }
+        answer_shingles = [
+            tuple(answer_tokens[i : i + 5]) for i in range(len(answer_tokens) - 4)
+        ]
+        overlap = sum(shingle in candidate_shingles for shingle in answer_shingles)
         if len(normalized_candidate) >= 400 and (
             value in normalized_candidate
             or normalized_candidate in value
-            or overlap / len(answer_tokens) >= 0.86
+            or overlap / len(answer_shingles) >= 0.86
         ):
             return True
     return False

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 
 from src.chatbot.output_validator import has_prompt_leak, sanitize_answer
-from src.chatbot.query_analysis import analyze_question
+from src.chatbot.generation_guards import _is_context_echo
+from src.chatbot.query_analysis import analyze_question, unrecognized_major_mention
 
 
 class PromptLeakTests(unittest.TestCase):
@@ -48,6 +50,35 @@ class FallbackIntentTests(unittest.TestCase):
 
     def test_unrelated_question_stays_out_of_scope(self) -> None:
         self.assertEqual(analyze_question("hôm nay thời tiết thế nào").intent, "OUT_OF_SCOPE")
+
+
+class ReviewFeedbackTests(unittest.TestCase):
+    def test_unknown_major_is_detected_but_known_or_generic_mentions_are_not(self) -> None:
+        self.assertEqual(unrecognized_major_mention("Học phí ngành Y khoa là bao nhiêu?"), "Y khoa")
+        self.assertEqual(unrecognized_major_mention("Điểm chuẩn ngành Dược 2026?"), "Dược")
+        for question in (
+            "Học phí ngành Công nghệ thông tin?",
+            "Học phí ngành này là bao nhiêu?",
+            "Ngành nào học phí thấp nhất?",
+            "Học phí ngành Công nghệ là bao nhiêu?",
+            "Ngành được nhiều bạn chọn có điểm chuẩn bao nhiêu?",
+        ):
+            with self.subTest(question=question):
+                self.assertIsNone(unrecognized_major_mention(question))
+
+    def test_supplementary_floor_is_one_issue_not_two(self) -> None:
+        analysis = analyze_question("Điểm sàn xét tuyển bổ sung ngành Công nghệ thông tin là bao nhiêu?")
+        self.assertEqual(analysis.intent, "HOI_XET_TUYEN_BO_SUNG")
+        both = analyze_question("Điểm sàn đợt 1 và điểm xét tuyển bổ sung ngành Luật khác nhau thế nào?")
+        self.assertEqual(both.intent, "MULTI_ISSUE")
+
+    def test_context_echo_rejects_copies_but_keeps_faithful_summaries(self) -> None:
+        source = " ".join(f"câu {i} nói về môi trường học tập thực hành tại trường" for i in range(60))
+        evidence = SimpleNamespace(context=source, chunks=())
+        self.assertTrue(_is_context_echo(source[:1500], evidence))
+        words = source.split()
+        summary = " ".join(reversed(words[:200]))  # cùng từ vựng, không chép nguyên văn
+        self.assertFalse(_is_context_echo(summary, evidence))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1862 @@
+{
+  "document_id": "ho-so-can-chuan-bi-khi-nhap-hoc-dhv-2026",
+  "title": "Hồ sơ cần chuẩn bị khi nhập học DHV 2026",
+  "category": "ho_so",
+  "year": 2026,
+  "data_role": "ho_so_nhap_hoc",
+  "source": {
+    "file_name": "06_HO_SO_CAN_CHUAN_BI_KHI_NHAP_HOC_DHV_2026.pdf",
+    "raw_file": "data/raw/06_HO_SO_CAN_CHUAN_BI_KHI_NHAP_HOC_DHV_2026.pdf",
+    "source_sha256": "0ca34d03f2beb044b9b37339c52a5d5600d3d04bf19ea223a4afd53fcf9b6b17",
+    "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
+    "source_urls": [
+      "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"
+    ],
+    "organization": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
+    "verified": true,
+    "status": "verified",
+    "verification_status": "verified",
+    "source_type": "official_website",
+    "source_date": "",
+    "collected_at": "",
+    "school_code": "DHV"
+  },
+  "extraction": {
+    "method": "native",
+    "text_source": "pypdf",
+    "page_count": 1,
+    "source_page_count": 1,
+    "native_pages": 1,
+    "ocr_pages": 0,
+    "mixed_pages": 0,
+    "element_count": 9,
+    "table_count": 0,
+    "list_count": 1,
+    "native_char_count": 471,
+    "ocr_char_count": 0,
+    "final_char_count": 471
+  },
+  "content_audit": {
+    "pages": 1,
+    "headings": 1,
+    "paragraphs": 4,
+    "elements": 9,
+    "lists": 1,
+    "list_items": 4,
+    "tables": 0,
+    "rows": 0,
+    "cells": 0,
+    "native_chars": 471,
+    "ocr_chars": 0,
+    "final_chars": 471,
+    "native_blocks": 9,
+    "native_words": 105,
+    "ocr_boxes": 0,
+    "records": 1,
+    "warnings": 0
+  },
+  "extracted_links": [],
+  "pages": [
+    {
+      "page": 1,
+      "page_number": 1,
+      "page_bbox": [
+        0.0,
+        0.0,
+        595.32,
+        841.92
+      ],
+      "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+      "semantic_text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+      "native_text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+      "ocr_text": "",
+      "native_blocks": [
+        {
+          "bbox": [
+            159.74,
+            56.91,
+            438.94,
+            71.91
+          ],
+          "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026",
+          "type": "heading",
+          "block_index": 1
+        },
+        {
+          "bbox": [
+            59.544,
+            84.833,
+            321.43,
+            99.179
+          ],
+          "text": "Danh sách giấy tờ gốc cần chuẩn bị khi nhập học.",
+          "type": "paragraph",
+          "block_index": 2
+        },
+        {
+          "bbox": [
+            59.544,
+            114.5,
+            222.819,
+            127.46
+          ],
+          "text": "Chuẩn bị hồ sơ nhập học DHV",
+          "type": "paragraph",
+          "block_index": 3
+        },
+        {
+          "bbox": [
+            59.544,
+            135.473,
+            538.3,
+            149.819
+          ],
+          "text": "Khi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:",
+          "type": "paragraph",
+          "block_index": 4
+        },
+        {
+          "bbox": [
+            59.544,
+            157.515,
+            502.42,
+            173.339
+          ],
+          "text": "Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            175.275,
+            156.98,
+            191.099
+          ],
+          "text": "Học bạ THPT.",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            192.915,
+            237.53,
+            208.739
+          ],
+          "text": "Căn cước/Căn cước công dân.",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            210.555,
+            377.71,
+            226.379
+          ],
+          "text": "Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            234.953,
+            518.14,
+            249.299
+          ],
+          "text": "Lưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+          "type": "paragraph",
+          "block_index": 6
+        }
+      ],
+      "native_words": [
+        {
+          "word_index": 1,
+          "text": "Hồ",
+          "bbox": [
+            159.74,
+            56.91,
+            177.53,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 2,
+          "text": "sơ",
+          "bbox": [
+            181.34,
+            56.91,
+            197.06,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 3,
+          "text": "cần",
+          "bbox": [
+            200.855,
+            56.91,
+            223.145,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 4,
+          "text": "chuẩn",
+          "bbox": [
+            226.94,
+            56.91,
+            265.865,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 5,
+          "text": "bị",
+          "bbox": [
+            269.66,
+            56.91,
+            281.66,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 6,
+          "text": "khi",
+          "bbox": [
+            285.65,
+            56.91,
+            305.03,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 7,
+          "text": "nhập",
+          "bbox": [
+            308.87,
+            56.91,
+            341.245,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 8,
+          "text": "học",
+          "bbox": [
+            345.16,
+            56.91,
+            368.02,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 9,
+          "text": "năm",
+          "bbox": [
+            371.92,
+            56.91,
+            400.045,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 10,
+          "text": "2026",
+          "bbox": [
+            404.02,
+            56.91,
+            435.1,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 11,
+          "text": "Danh",
+          "bbox": [
+            59.544,
+            84.833,
+            87.624,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 12,
+          "text": "sách",
+          "bbox": [
+            90.87,
+            84.833,
+            113.908,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 13,
+          "text": "giấy",
+          "bbox": [
+            117.245,
+            84.833,
+            139.58,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 14,
+          "text": "tờ",
+          "bbox": [
+            142.82,
+            84.833,
+            153.276,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 15,
+          "text": "gốc",
+          "bbox": [
+            156.62,
+            84.833,
+            175.334,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 16,
+          "text": "cần",
+          "bbox": [
+            178.691,
+            84.833,
+            196.73,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 17,
+          "text": "chuẩn",
+          "bbox": [
+            199.97,
+            84.833,
+            230.93,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 18,
+          "text": "bị",
+          "bbox": [
+            234.17,
+            84.833,
+            244.253,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 19,
+          "text": "khi",
+          "bbox": [
+            247.61,
+            84.833,
+            264.173,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 20,
+          "text": "nhập",
+          "bbox": [
+            267.413,
+            84.833,
+            292.73,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 21,
+          "text": "học.",
+          "bbox": [
+            296.074,
+            84.833,
+            318.05,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 22,
+          "text": "Chuẩn",
+          "bbox": [
+            59.544,
+            114.5,
+            93.624,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 23,
+          "text": "bị",
+          "bbox": [
+            96.604,
+            114.5,
+            106.768,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 24,
+          "text": "hồ",
+          "bbox": [
+            109.7,
+            114.5,
+            123.632,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 25,
+          "text": "sơ",
+          "bbox": [
+            126.62,
+            114.5,
+            140.085,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 26,
+          "text": "nhập",
+          "bbox": [
+            142.924,
+            114.5,
+            170.3,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 27,
+          "text": "học",
+          "bbox": [
+            173.28,
+            114.5,
+            192.787,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 28,
+          "text": "DHV",
+          "bbox": [
+            195.651,
+            114.5,
+            219.757,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 29,
+          "text": "Khi",
+          "bbox": [
+            59.544,
+            135.473,
+            78.99,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 30,
+          "text": "đến",
+          "bbox": [
+            82.236,
+            135.473,
+            100.944,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 31,
+          "text": "trường",
+          "bbox": [
+            104.184,
+            135.473,
+            139.084,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 32,
+          "text": "làm",
+          "bbox": [
+            142.324,
+            135.473,
+            161.764,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 33,
+          "text": "thủ",
+          "bbox": [
+            165.004,
+            135.473,
+            181.7,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 34,
+          "text": "tục",
+          "bbox": [
+            185.09,
+            135.473,
+            200.924,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 35,
+          "text": "nhập",
+          "bbox": [
+            204.176,
+            135.473,
+            229.37,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 36,
+          "text": "học,",
+          "bbox": [
+            232.61,
+            135.473,
+            254.684,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 37,
+          "text": "Anh/Chị",
+          "bbox": [
+            257.924,
+            135.473,
+            302.693,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 38,
+          "text": "vui",
+          "bbox": [
+            306.05,
+            135.473,
+            322.613,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 39,
+          "text": "lòng",
+          "bbox": [
+            325.853,
+            135.473,
+            348.896,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 40,
+          "text": "mang",
+          "bbox": [
+            352.239,
+            135.473,
+            381.037,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 41,
+          "text": "theo",
+          "bbox": [
+            384.277,
+            135.473,
+            406.71,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 42,
+          "text": "bản",
+          "bbox": [
+            409.95,
+            135.473,
+            428.83,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 43,
+          "text": "gốc",
+          "bbox": [
+            432.07,
+            135.473,
+            450.814,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 44,
+          "text": "các",
+          "bbox": [
+            454.066,
+            135.473,
+            471.34,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 15,
+          "source": "native"
+        },
+        {
+          "word_index": 45,
+          "text": "giấy",
+          "bbox": [
+            474.592,
+            135.473,
+            497.02,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 16,
+          "source": "native"
+        },
+        {
+          "word_index": 46,
+          "text": "tờ",
+          "bbox": [
+            500.26,
+            135.473,
+            510.716,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 17,
+          "source": "native"
+        },
+        {
+          "word_index": 47,
+          "text": "sau:",
+          "bbox": [
+            513.94,
+            135.473,
+            534.935,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 18,
+          "source": "native"
+        },
+        {
+          "word_index": 48,
+          "text": "•",
+          "bbox": [
+            59.544,
+            157.515,
+            65.506,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 49,
+          "text": "Thư",
+          "bbox": [
+            77.544,
+            158.993,
+            98.967,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 50,
+          "text": "mời",
+          "bbox": [
+            102.246,
+            158.993,
+            122.783,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 51,
+          "text": "nhập",
+          "bbox": [
+            126.017,
+            158.993,
+            151.34,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 52,
+          "text": "học",
+          "bbox": [
+            154.58,
+            158.993,
+            173.294,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 53,
+          "text": "bản",
+          "bbox": [
+            176.546,
+            158.993,
+            195.41,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 54,
+          "text": "chính",
+          "bbox": [
+            198.754,
+            158.993,
+            227.551,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 55,
+          "text": "hoặc",
+          "bbox": [
+            230.791,
+            158.993,
+            255.284,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 56,
+          "text": "tin",
+          "bbox": [
+            258.524,
+            158.993,
+            272.314,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 57,
+          "text": "nhắn",
+          "bbox": [
+            275.554,
+            158.993,
+            300.77,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 58,
+          "text": "Zalo",
+          "bbox": [
+            304.13,
+            158.993,
+            328.002,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 59,
+          "text": "xác",
+          "bbox": [
+            331.242,
+            158.993,
+            349.231,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 60,
+          "text": "nhận",
+          "bbox": [
+            352.471,
+            158.993,
+            377.71,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 61,
+          "text": "đủ",
+          "bbox": [
+            381.054,
+            158.993,
+            394.03,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 62,
+          "text": "điều",
+          "bbox": [
+            397.27,
+            158.993,
+            419.59,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 63,
+          "text": "kiện",
+          "bbox": [
+            422.934,
+            158.993,
+            445.42,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 15,
+          "source": "native"
+        },
+        {
+          "word_index": 64,
+          "text": "nhập",
+          "bbox": [
+            448.66,
+            158.993,
+            473.86,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 16,
+          "source": "native"
+        },
+        {
+          "word_index": 65,
+          "text": "học.",
+          "bbox": [
+            477.1,
+            158.993,
+            499.06,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 17,
+          "source": "native"
+        },
+        {
+          "word_index": 66,
+          "text": "•",
+          "bbox": [
+            59.544,
+            175.275,
+            65.506,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 67,
+          "text": "Học",
+          "bbox": [
+            77.544,
+            176.753,
+            99.138,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 68,
+          "text": "bạ",
+          "bbox": [
+            102.39,
+            176.753,
+            114.614,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 69,
+          "text": "THPT.",
+          "bbox": [
+            117.86,
+            176.753,
+            153.617,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 70,
+          "text": "•",
+          "bbox": [
+            59.544,
+            192.915,
+            65.506,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 71,
+          "text": "Căn",
+          "bbox": [
+            77.544,
+            194.393,
+            98.423,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 72,
+          "text": "cước/Căn",
+          "bbox": [
+            101.663,
+            194.393,
+            151.576,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 73,
+          "text": "cước",
+          "bbox": [
+            154.932,
+            194.393,
+            180.374,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 74,
+          "text": "công",
+          "bbox": [
+            183.614,
+            194.393,
+            208.925,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 75,
+          "text": "dân.",
+          "bbox": [
+            212.165,
+            194.393,
+            234.119,
+            208.739
+          ],
+          "block_index": 4,
+          "line_index": 2,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 76,
+          "text": "•",
+          "bbox": [
+            59.544,
+            210.555,
+            65.506,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 77,
+          "text": "Giấy",
+          "bbox": [
+            77.544,
+            212.033,
+            102.744,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 78,
+          "text": "chứng",
+          "bbox": [
+            105.984,
+            212.033,
+            138.26,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 79,
+          "text": "nhận",
+          "bbox": [
+            141.5,
+            212.033,
+            166.82,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 80,
+          "text": "kết",
+          "bbox": [
+            170.06,
+            212.033,
+            185.903,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 81,
+          "text": "quả",
+          "bbox": [
+            189.143,
+            212.033,
+            208.004,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 82,
+          "text": "thi",
+          "bbox": [
+            211.25,
+            212.033,
+            224.93,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 83,
+          "text": "tốt",
+          "bbox": [
+            228.164,
+            212.033,
+            241.853,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 84,
+          "text": "nghiệp",
+          "bbox": [
+            245.093,
+            212.033,
+            280.49,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 85,
+          "text": "THPT",
+          "bbox": [
+            283.73,
+            212.033,
+            316.234,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 86,
+          "text": "năm",
+          "bbox": [
+            319.577,
+            212.033,
+            341.894,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 87,
+          "text": "2026.",
+          "bbox": [
+            345.134,
+            212.033,
+            374.294,
+            226.379
+          ],
+          "block_index": 4,
+          "line_index": 3,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 88,
+          "text": "Lưu",
+          "bbox": [
+            59.544,
+            234.953,
+            81.006,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 89,
+          "text": "ý:",
+          "bbox": [
+            84.246,
+            234.953,
+            94.329,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 90,
+          "text": "Thí",
+          "bbox": [
+            97.569,
+            234.953,
+            115.57,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 91,
+          "text": "sinh",
+          "bbox": [
+            118.81,
+            234.953,
+            140.518,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 92,
+          "text": "chỉ",
+          "bbox": [
+            143.758,
+            234.953,
+            159.623,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 93,
+          "text": "cần",
+          "bbox": [
+            162.86,
+            234.953,
+            180.98,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 94,
+          "text": "mang",
+          "bbox": [
+            184.324,
+            234.953,
+            213.121,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 95,
+          "text": "bản",
+          "bbox": [
+            216.361,
+            234.953,
+            235.13,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 96,
+          "text": "gốc",
+          "bbox": [
+            238.474,
+            234.953,
+            257.204,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 97,
+          "text": "để",
+          "bbox": [
+            260.456,
+            234.953,
+            272.684,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 98,
+          "text": "Nhà",
+          "bbox": [
+            275.93,
+            234.953,
+            297.625,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 99,
+          "text": "trường",
+          "bbox": [
+            300.982,
+            234.953,
+            335.83,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 100,
+          "text": "đối",
+          "bbox": [
+            339.07,
+            234.953,
+            355.633,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 101,
+          "text": "chiếu,",
+          "bbox": [
+            358.873,
+            234.953,
+            390.31,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 102,
+          "text": "không",
+          "bbox": [
+            393.55,
+            234.953,
+            426.157,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 103,
+          "text": "cần",
+          "bbox": [
+            429.397,
+            234.953,
+            447.46,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 15,
+          "source": "native"
+        },
+        {
+          "word_index": 104,
+          "text": "công",
+          "bbox": [
+            450.7,
+            234.953,
+            475.894,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 16,
+          "source": "native"
+        },
+        {
+          "word_index": 105,
+          "text": "chứng.",
+          "bbox": [
+            479.134,
+            234.953,
+            514.78,
+            249.299
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 17,
+          "source": "native"
+        }
+      ],
+      "ocr_boxes": [],
+      "ocr_lines": [],
+      "elements": [
+        {
+          "type": "heading",
+          "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026",
+          "bbox": [
+            159.74,
+            56.91,
+            438.94,
+            71.91
+          ],
+          "source": "native",
+          "block_index": 1,
+          "line_index": 1,
+          "reading_order": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "Danh sách giấy tờ gốc cần chuẩn bị khi nhập học.",
+          "bbox": [
+            59.544,
+            84.833,
+            321.43,
+            99.179
+          ],
+          "source": "native",
+          "block_index": 2,
+          "line_index": 1,
+          "reading_order": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Chuẩn bị hồ sơ nhập học DHV",
+          "bbox": [
+            59.544,
+            114.5,
+            222.819,
+            127.46
+          ],
+          "source": "native",
+          "block_index": 3,
+          "line_index": 1,
+          "reading_order": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Khi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:",
+          "bbox": [
+            59.544,
+            135.473,
+            538.3,
+            149.819
+          ],
+          "source": "native",
+          "block_index": 4,
+          "line_index": 1,
+          "reading_order": 4
+        },
+        {
+          "type": "list_item",
+          "text": "Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.",
+          "bbox": [
+            59.544,
+            157.515,
+            502.42,
+            173.339
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 1,
+          "reading_order": 5,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "list_item",
+          "text": "Học bạ THPT.",
+          "bbox": [
+            59.544,
+            175.275,
+            156.98,
+            191.099
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 2,
+          "reading_order": 6,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "list_item",
+          "text": "Căn cước/Căn cước công dân.",
+          "bbox": [
+            59.544,
+            192.915,
+            237.53,
+            208.739
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 3,
+          "reading_order": 7,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "list_item",
+          "text": "Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.",
+          "bbox": [
+            59.544,
+            210.555,
+            377.71,
+            226.379
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 4,
+          "reading_order": 8,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+          "bbox": [
+            59.544,
+            234.953,
+            518.14,
+            249.299
+          ],
+          "source": "native",
+          "block_index": 6,
+          "line_index": 1,
+          "reading_order": 9
+        }
+      ],
+      "tables": [],
+      "lists": [
+        {
+          "list_id": "list_001",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "index": 1,
+              "text": "Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.",
+              "bbox": [
+                59.544,
+                157.515,
+                502.42,
+                173.339
+              ],
+              "source": "native"
+            },
+            {
+              "index": 2,
+              "text": "Học bạ THPT.",
+              "bbox": [
+                59.544,
+                175.275,
+                156.98,
+                191.099
+              ],
+              "source": "native"
+            },
+            {
+              "index": 3,
+              "text": "Căn cước/Căn cước công dân.",
+              "bbox": [
+                59.544,
+                192.915,
+                237.53,
+                208.739
+              ],
+              "source": "native"
+            },
+            {
+              "index": 4,
+              "text": "Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.",
+              "bbox": [
+                59.544,
+                210.555,
+                377.71,
+                226.379
+              ],
+              "source": "native"
+            }
+          ],
+          "source": "native"
+        }
+      ],
+      "warnings": [],
+      "extraction_method": "native",
+      "ocr_engine": ""
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sec_001",
+      "heading": "Hồ sơ cần chuẩn bị khi nhập học DHV 2026",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng."
+    }
+  ],
+  "records": [
+    {
+      "record_type": "document_text",
+      "record_id": "document_text_001",
+      "text": "Hồ sơ cần chuẩn bị khi nhập học năm 2026\nDanh sách giấy tờ gốc cần chuẩn bị khi nhập học.\nChuẩn bị hồ sơ nhập học DHV\nKhi đến trường làm thủ tục nhập học, Anh/Chị vui lòng mang theo bản gốc các giấy tờ sau:\n• Thư mời nhập học bản chính hoặc tin nhắn Zalo xác nhận đủ điều kiện nhập học.\n• Học bạ THPT.\n• Căn cước/Căn cước công dân.\n• Giấy chứng nhận kết quả thi tốt nghiệp THPT năm 2026.\nLưu ý: Thí sinh chỉ cần mang bản gốc để Nhà trường đối chiếu, không cần công chứng.",
+      "page": 1
+    }
+  ],
+  "warnings": []
+}

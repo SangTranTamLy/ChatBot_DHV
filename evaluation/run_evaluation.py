@@ -22,6 +22,7 @@ from src.ingestion.splitter import split_documents
 from src.retrieval.retriever import DHVRetriever
 
 from .evaluator import (
+    DATASET_DIR,
     EvaluationCase,
     evaluate_answers,
     evaluate_intents,
@@ -257,11 +258,12 @@ def run_evaluation(
     *,
     top_k: int = 5,
     settings_obj: Settings = settings,
+    dataset_dir: Path = DATASET_DIR,
 ) -> dict[str, object]:
     """Run intent, retrieval and answer contract metrics for one fixed split."""
 
-    dataset_report = validate_dataset()
-    cases = load_cases(split)
+    dataset_report = validate_dataset(dataset_dir=dataset_dir)
+    cases = load_cases(split, dataset_dir=dataset_dir)
     effective_top_k = max(1, int(top_k))
     retriever = _retriever(settings_obj=settings_obj)
     intent_report = evaluate_intents(
@@ -313,8 +315,9 @@ def main() -> None:
     parser.add_argument("--split", choices=("dev", "holdout", "all"), default="all")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--json", action="store_true", dest="as_json")
+    parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
     args = parser.parse_args()
-    report = run_evaluation(args.split, top_k=args.top_k)
+    report = run_evaluation(args.split, top_k=args.top_k, dataset_dir=args.dataset_dir)
     if args.as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2, default=str))
         return

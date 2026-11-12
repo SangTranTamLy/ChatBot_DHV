@@ -54,7 +54,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_missing_manifest_keeps_existing_processed_output(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             raw = self._raw_fixture(root)
             output = root / "processed"
             output.mkdir()
@@ -69,7 +69,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_manifest_mismatch_keeps_existing_processed_output(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             raw = self._raw_fixture(root)
             (raw / "manifest.json").write_text("{}", encoding="utf-8")
             output = root / "processed"
@@ -88,7 +88,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_pdf_or_ocr_failure_does_not_publish_partial_json(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             raw = self._raw_fixture(root, ("first.pdf", "second.pdf"))
             (raw / "manifest.json").write_text("{}", encoding="utf-8")
             output = root / "processed"
@@ -114,7 +114,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_success_publishes_complete_json_and_returns_final_paths(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             raw = self._raw_fixture(root, ("first.pdf", "second.pdf"))
             (raw / "manifest.json").write_text("{}", encoding="utf-8")
             output = root / "processed"
@@ -137,7 +137,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_reset_false_preserves_unrelated_existing_processed_files(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             raw = self._raw_fixture(root)
             (raw / "manifest.json").write_text("{}", encoding="utf-8")
             output = root / "processed"
@@ -156,7 +156,7 @@ class StructuredJsonRebuildSafetyTests(unittest.TestCase):
 
     def test_publish_lock_failure_restores_old_directory_and_keeps_candidate(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             destination = root / "processed"
             destination.mkdir(parents=True)
             (destination / "current.json").write_text("CURRENT", encoding="utf-8")
@@ -240,7 +240,7 @@ class VectorRebuildSafetyTests(unittest.TestCase):
 
     def test_embedding_failure_keeps_old_index_queryable(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             root.mkdir()
             data_dir, persist_dir, load_result, chunks = self._build_inputs(root)
             self._store_with_old_record(persist_dir)
@@ -264,7 +264,7 @@ class VectorRebuildSafetyTests(unittest.TestCase):
 
     def test_successful_build_publishes_the_complete_new_index(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             root.mkdir()
             data_dir, persist_dir, load_result, chunks = self._build_inputs(root)
             self._store_with_old_record(persist_dir)
@@ -328,7 +328,7 @@ class VectorRebuildSafetyTests(unittest.TestCase):
 
     def test_repeated_build_replaces_edited_removed_and_retyped_chunks(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             root.mkdir()
             data_dir, persist_dir, load_result, _ = self._build_inputs(root)
             old_chunks = [
@@ -406,7 +406,7 @@ class VectorRebuildSafetyTests(unittest.TestCase):
 
     def test_build_persists_the_resolved_backend_model_and_dimension(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             root.mkdir()
             data_dir, persist_dir, load_result, chunks = self._build_inputs(root)
 
@@ -450,7 +450,7 @@ class VectorRebuildSafetyTests(unittest.TestCase):
 
     def test_add_documents_failure_keeps_old_index_queryable(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "project"
+            root = Path(temp_dir).resolve() / "project"
             root.mkdir()
             data_dir, persist_dir, load_result, chunks = self._build_inputs(root)
             self._store_with_old_record(persist_dir)

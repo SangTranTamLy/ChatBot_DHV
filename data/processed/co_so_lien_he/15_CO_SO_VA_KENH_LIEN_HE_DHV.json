@@ -1,0 +1,2553 @@
+{
+  "document_id": "co-so-va-kenh-lien-he-dhv",
+  "title": "Cơ sở và kênh liên hệ DHV",
+  "category": "co_so_lien_he",
+  "year": 2026,
+  "data_role": "co_so_va_kenh_lien_he",
+  "source": {
+    "file_name": "15_CO_SO_VA_KENH_LIEN_HE_DHV.pdf",
+    "raw_file": "data/raw/15_CO_SO_VA_KENH_LIEN_HE_DHV.pdf",
+    "source_sha256": "58b973d1051e9c774fbc600cf6199ab33025c5f99ced1f5416428d633513f407",
+    "source_url": "https://dhv.edu.vn/",
+    "source_urls": [
+      "https://dhv.edu.vn/"
+    ],
+    "organization": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
+    "verified": true,
+    "status": "verified",
+    "verification_status": "verified",
+    "source_type": "official_website",
+    "source_date": "",
+    "collected_at": "",
+    "school_code": "DHV"
+  },
+  "extraction": {
+    "method": "native",
+    "text_source": "pypdf",
+    "page_count": 1,
+    "source_page_count": 1,
+    "native_pages": 1,
+    "ocr_pages": 0,
+    "mixed_pages": 0,
+    "element_count": 19,
+    "table_count": 0,
+    "list_count": 1,
+    "native_char_count": 792,
+    "ocr_char_count": 0,
+    "final_char_count": 792
+  },
+  "content_audit": {
+    "pages": 1,
+    "headings": 1,
+    "paragraphs": 16,
+    "elements": 19,
+    "lists": 1,
+    "list_items": 2,
+    "tables": 0,
+    "rows": 0,
+    "cells": 0,
+    "native_chars": 792,
+    "ocr_chars": 0,
+    "final_chars": 792,
+    "native_blocks": 19,
+    "native_words": 138,
+    "ocr_boxes": 0,
+    "records": 1,
+    "warnings": 0
+  },
+  "extracted_links": [
+    "https://www.tiktok.com/@dhv.official",
+    "https://zalo.me/1822829687649866202",
+    "https://www.youtube.com/@hungvuonguni",
+    "https://www.facebook.com/hungvuonguni"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "page_number": 1,
+      "page_bbox": [
+        0.0,
+        0.0,
+        595.32,
+        841.92
+      ],
+      "text": "Cơ sở và kênh liên hệ nhà trường\nThông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.\n1\nThông tin liên hệ – Trường Đại học Hùng Vương TP.HCM\nEmail:\n• info@dhv.edu.vn\n• media@dhv.edu.vn\nCác cơ sở của trường Đại học Hùng Vương TP.HCM:\nCơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh\nCơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh\nCơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh\nCơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,\nPhường Trung Mỹ Tây, Thành phố Hồ Chí Minh\nTổng đài tư vấn tuyển sinh: 0287 1000 888\nKênh theo dõi:\nTikTok: https://www.tiktok.com/@dhv.official\nZalo: https://zalo.me/1822829687649866202\nYouTube: https://www.youtube.com/@hungvuonguni\nFacebook: https://www.facebook.com/hungvuonguni",
+      "semantic_text": "Cơ sở và kênh liên h ệ nhà trư ờng\nThông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.\n1 Thông tin liên hệ – Trường Đại học Hùng Vương TP.HCM\nEmail:\n• info@dhv.edu.vn\n• media@dhv.edu.vn\nCác cơ sở của trường Đại học Hùng Vương TP.HCM:\nCơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh\nCơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh\nCơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh\nCơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,\nPhường Trung Mỹ Tây, Thành phố Hồ Chí Minh\nTổng đài tư vấn tuyển sinh: 0287 1000 888\nKênh theo dõi:\nTikTok: https://www.tiktok.com/@dhv.official\nZalo: https://zalo.me/1822829687649866202\nYouTube: https://www.youtube.com/@hungvuonguni\nFacebook: https://www.facebook.com/hungvuonguni",
+      "native_text": "Cơ sở và kênh liên hệ nhà trường\nThông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.\n1\nThông tin liên hệ – Trường Đại học Hùng Vương TP.HCM\nEmail:\n• info@dhv.edu.vn\n• media@dhv.edu.vn\nCác cơ sở của trường Đại học Hùng Vương TP.HCM:\nCơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh\nCơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh\nCơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh\nCơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,\nPhường Trung Mỹ Tây, Thành phố Hồ Chí Minh\nTổng đài tư vấn tuyển sinh: 0287 1000 888\nKênh theo dõi:\nTikTok: https://www.tiktok.com/@dhv.official\nZalo: https://zalo.me/1822829687649866202\nYouTube: https://www.youtube.com/@hungvuonguni\nFacebook: https://www.facebook.com/hungvuonguni",
+      "ocr_text": "",
+      "native_blocks": [
+        {
+          "bbox": [
+            189.41,
+            56.91,
+            409.18,
+            71.91
+          ],
+          "text": "Cơ sở và kênh liên hệ nhà trường",
+          "type": "heading",
+          "block_index": 1
+        },
+        {
+          "bbox": [
+            59.544,
+            84.833,
+            393.91,
+            99.179
+          ],
+          "text": "Thông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.",
+          "type": "paragraph",
+          "block_index": 2
+        },
+        {
+          "bbox": [
+            59.544,
+            112.491,
+            69.747,
+            127.46
+          ],
+          "text": "1",
+          "type": "paragraph",
+          "block_index": 3
+        },
+        {
+          "bbox": [
+            81.144,
+            114.5,
+            388.799,
+            127.46
+          ],
+          "text": "Thông tin liên hệ – Trường Đại học Hùng Vương TP.HCM",
+          "type": "paragraph",
+          "block_index": 3
+        },
+        {
+          "bbox": [
+            59.544,
+            135.473,
+            97.464,
+            149.819
+          ],
+          "text": "Email:",
+          "type": "paragraph",
+          "block_index": 4
+        },
+        {
+          "bbox": [
+            59.544,
+            157.515,
+            171.5,
+            173.339
+          ],
+          "text": "info@dhv.edu.vn",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            175.275,
+            182.3,
+            191.099
+          ],
+          "text": "media@dhv.edu.vn",
+          "type": "list_item",
+          "block_index": 5
+        },
+        {
+          "bbox": [
+            59.544,
+            199.553,
+            344.23,
+            213.899
+          ],
+          "text": "Các cơ sở của trường Đại học Hùng Vương TP.HCM:",
+          "type": "paragraph",
+          "block_index": 6
+        },
+        {
+          "bbox": [
+            95.544,
+            222.353,
+            466.18,
+            236.699
+          ],
+          "text": "Cơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            95.544,
+            239.033,
+            467.02,
+            253.379
+          ],
+          "text": "Cơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            95.544,
+            255.863,
+            500.38,
+            270.209
+          ],
+          "text": "Cơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            95.544,
+            272.543,
+            497.439,
+            286.889
+          ],
+          "text": "Cơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            95.544,
+            289.343,
+            354.31,
+            303.689
+          ],
+          "text": "Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh",
+          "type": "paragraph",
+          "block_index": 7
+        },
+        {
+          "bbox": [
+            59.544,
+            312.143,
+            287.21,
+            326.489
+          ],
+          "text": "Tổng đài tư vấn tuyển sinh: 0287 1000 888",
+          "type": "paragraph",
+          "block_index": 8
+        },
+        {
+          "bbox": [
+            59.544,
+            334.823,
+            140.06,
+            349.169
+          ],
+          "text": "Kênh theo dõi:",
+          "type": "paragraph",
+          "block_index": 9
+        },
+        {
+          "bbox": [
+            95.544,
+            357.623,
+            343.99,
+            371.969
+          ],
+          "text": "TikTok: https://www.tiktok.com/@dhv.official",
+          "type": "paragraph",
+          "block_index": 10
+        },
+        {
+          "bbox": [
+            95.544,
+            374.423,
+            333.55,
+            388.769
+          ],
+          "text": "Zalo: https://zalo.me/1822829687649866202",
+          "type": "paragraph",
+          "block_index": 10
+        },
+        {
+          "bbox": [
+            95.544,
+            391.103,
+            380.47,
+            405.449
+          ],
+          "text": "YouTube: https://www.youtube.com/@hungvuonguni",
+          "type": "paragraph",
+          "block_index": 10
+        },
+        {
+          "bbox": [
+            95.544,
+            407.903,
+            375.79,
+            422.249
+          ],
+          "text": "Facebook: https://www.facebook.com/hungvuonguni",
+          "type": "paragraph",
+          "block_index": 10
+        }
+      ],
+      "native_words": [
+        {
+          "word_index": 1,
+          "text": "Cơ",
+          "bbox": [
+            189.41,
+            56.91,
+            207.05,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 2,
+          "text": "sở",
+          "bbox": [
+            210.845,
+            56.91,
+            226.625,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 3,
+          "text": "và",
+          "bbox": [
+            230.57,
+            56.91,
+            245.075,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 4,
+          "text": "kênh",
+          "bbox": [
+            248.9,
+            56.91,
+            280.085,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 5,
+          "text": "liên",
+          "bbox": [
+            283.88,
+            56.91,
+            307.61,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 6,
+          "text": "hệ",
+          "bbox": [
+            311.525,
+            56.91,
+            327.535,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 7,
+          "text": "nhà",
+          "bbox": [
+            331.39,
+            56.91,
+            355.33,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 8,
+          "text": "trường",
+          "bbox": [
+            359.17,
+            56.91,
+            405.46,
+            71.91
+          ],
+          "block_index": 0,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 9,
+          "text": "Thông",
+          "bbox": [
+            59.544,
+            84.833,
+            93.388,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 10,
+          "text": "tin",
+          "bbox": [
+            96.631,
+            84.833,
+            110.32,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 11,
+          "text": "các",
+          "bbox": [
+            113.563,
+            84.833,
+            130.919,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 12,
+          "text": "cơ",
+          "bbox": [
+            134.162,
+            84.833,
+            146.773,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 13,
+          "text": "sở,",
+          "bbox": [
+            150.016,
+            84.833,
+            165.26,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 14,
+          "text": "thư",
+          "bbox": [
+            168.5,
+            84.833,
+            185.711,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 15,
+          "text": "điện",
+          "bbox": [
+            188.99,
+            84.833,
+            211.37,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 16,
+          "text": "tử,",
+          "bbox": [
+            214.61,
+            84.833,
+            228.53,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 17,
+          "text": "tổng",
+          "bbox": [
+            231.77,
+            84.833,
+            254.81,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 18,
+          "text": "đài",
+          "bbox": [
+            258.05,
+            84.833,
+            273.887,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 19,
+          "text": "và",
+          "bbox": [
+            277.231,
+            84.833,
+            289.465,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 20,
+          "text": "kênh",
+          "bbox": [
+            292.705,
+            84.833,
+            318.016,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 21,
+          "text": "truyền",
+          "bbox": [
+            321.256,
+            84.833,
+            354.43,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 22,
+          "text": "thông.",
+          "bbox": [
+            357.67,
+            84.833,
+            390.537,
+            99.179
+          ],
+          "block_index": 1,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 23,
+          "text": "1",
+          "bbox": [
+            59.544,
+            114.5,
+            66.115,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 24,
+          "text": "Thông",
+          "bbox": [
+            81.144,
+            114.5,
+            114.646,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 25,
+          "text": "tin",
+          "bbox": [
+            117.575,
+            114.5,
+            132.219,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 26,
+          "text": "liên",
+          "bbox": [
+            135.148,
+            114.5,
+            155.042,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 27,
+          "text": "hệ",
+          "bbox": [
+            157.919,
+            114.5,
+            171.539,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 28,
+          "text": "–",
+          "bbox": [
+            174.38,
+            114.5,
+            180.834,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 29,
+          "text": "Trường",
+          "bbox": [
+            183.86,
+            114.5,
+            224.713,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 30,
+          "text": "Đại",
+          "bbox": [
+            227.68,
+            114.5,
+            245.518,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 31,
+          "text": "học",
+          "bbox": [
+            248.538,
+            114.5,
+            267.907,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 32,
+          "text": "Hùng",
+          "bbox": [
+            270.875,
+            114.5,
+            299.206,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 33,
+          "text": "Vương",
+          "bbox": [
+            302.057,
+            114.5,
+            339.511,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 34,
+          "text": "TP.HCM",
+          "bbox": [
+            342.479,
+            114.5,
+            385.714,
+            127.46
+          ],
+          "block_index": 2,
+          "line_index": 1,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 35,
+          "text": "Email:",
+          "bbox": [
+            59.544,
+            135.473,
+            94.116,
+            149.819
+          ],
+          "block_index": 3,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 36,
+          "text": "•",
+          "bbox": [
+            59.544,
+            157.515,
+            65.506,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 37,
+          "text": "info@dhv.edu.vn",
+          "bbox": [
+            77.544,
+            158.993,
+            168.121,
+            173.339
+          ],
+          "block_index": 4,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 38,
+          "text": "•",
+          "bbox": [
+            59.544,
+            175.275,
+            65.506,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 39,
+          "text": "media@dhv.edu.vn",
+          "bbox": [
+            77.544,
+            176.753,
+            178.917,
+            191.099
+          ],
+          "block_index": 4,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 40,
+          "text": "Các",
+          "bbox": [
+            59.544,
+            199.553,
+            79.697,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 41,
+          "text": "cơ",
+          "bbox": [
+            82.937,
+            199.553,
+            95.547,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 42,
+          "text": "sở",
+          "bbox": [
+            98.787,
+            199.553,
+            110.676,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 43,
+          "text": "của",
+          "bbox": [
+            114.02,
+            199.553,
+            132.014,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 44,
+          "text": "trường",
+          "bbox": [
+            135.266,
+            199.553,
+            170.06,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 45,
+          "text": "Đại",
+          "bbox": [
+            173.507,
+            199.553,
+            192.293,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 46,
+          "text": "học",
+          "bbox": [
+            195.527,
+            199.553,
+            214.244,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 47,
+          "text": "Hùng",
+          "bbox": [
+            217.484,
+            199.553,
+            246.398,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 48,
+          "text": "Vương",
+          "bbox": [
+            249.638,
+            199.553,
+            285.887,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 49,
+          "text": "TP.HCM:",
+          "bbox": [
+            289.322,
+            199.553,
+            340.812,
+            213.899
+          ],
+          "block_index": 5,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 50,
+          "text": "Cơ",
+          "bbox": [
+            95.544,
+            222.353,
+            111.044,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 51,
+          "text": "sở",
+          "bbox": [
+            114.284,
+            222.353,
+            126.156,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 52,
+          "text": "1:",
+          "bbox": [
+            129.38,
+            222.353,
+            139.463,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 53,
+          "text": "194",
+          "bbox": [
+            142.807,
+            222.353,
+            162.247,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 54,
+          "text": "Lê",
+          "bbox": [
+            165.5,
+            222.353,
+            179.173,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 55,
+          "text": "Đức",
+          "bbox": [
+            182.529,
+            222.353,
+            204.764,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 56,
+          "text": "Thọ,",
+          "bbox": [
+            208.004,
+            222.353,
+            232.25,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 57,
+          "text": "Phường",
+          "bbox": [
+            235.49,
+            222.353,
+            276.05,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 58,
+          "text": "An",
+          "bbox": [
+            279.394,
+            222.353,
+            295.231,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 59,
+          "text": "Nhơn,",
+          "bbox": [
+            298.471,
+            222.353,
+            331.0,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 60,
+          "text": "Thành",
+          "bbox": [
+            334.331,
+            222.353,
+            367.444,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 61,
+          "text": "phố",
+          "bbox": [
+            370.684,
+            222.353,
+            390.19,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 62,
+          "text": "Hồ",
+          "bbox": [
+            393.55,
+            222.353,
+            409.39,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 63,
+          "text": "Chí",
+          "bbox": [
+            412.63,
+            222.353,
+            431.357,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 64,
+          "text": "Minh",
+          "bbox": [
+            434.701,
+            222.353,
+            462.889,
+            236.699
+          ],
+          "block_index": 6,
+          "line_index": 0,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 65,
+          "text": "Cơ",
+          "bbox": [
+            95.544,
+            239.033,
+            111.044,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 66,
+          "text": "sở",
+          "bbox": [
+            114.284,
+            239.033,
+            126.156,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 67,
+          "text": "2:",
+          "bbox": [
+            129.38,
+            239.033,
+            139.463,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 68,
+          "text": "736",
+          "bbox": [
+            142.807,
+            239.033,
+            162.247,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 69,
+          "text": "Nguyễn",
+          "bbox": [
+            165.487,
+            239.033,
+            206.69,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 70,
+          "text": "Trãi,",
+          "bbox": [
+            209.93,
+            239.033,
+            234.865,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 71,
+          "text": "Phường",
+          "bbox": [
+            238.105,
+            239.033,
+            278.69,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 72,
+          "text": "Chợ",
+          "bbox": [
+            282.034,
+            239.033,
+            304.026,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 73,
+          "text": "Lớn,",
+          "bbox": [
+            307.25,
+            239.033,
+            331.87,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 74,
+          "text": "Thành",
+          "bbox": [
+            335.214,
+            239.033,
+            368.326,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 75,
+          "text": "phố",
+          "bbox": [
+            371.566,
+            239.033,
+            391.03,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 76,
+          "text": "Hồ",
+          "bbox": [
+            394.39,
+            239.033,
+            410.23,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 77,
+          "text": "Chí",
+          "bbox": [
+            413.47,
+            239.033,
+            432.197,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 78,
+          "text": "Minh",
+          "bbox": [
+            435.541,
+            239.033,
+            463.729,
+            253.379
+          ],
+          "block_index": 6,
+          "line_index": 1,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 79,
+          "text": "Cơ",
+          "bbox": [
+            95.544,
+            255.863,
+            111.044,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 80,
+          "text": "sở",
+          "bbox": [
+            114.284,
+            255.863,
+            126.156,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 81,
+          "text": "3:",
+          "bbox": [
+            129.38,
+            255.863,
+            139.463,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 82,
+          "text": "37",
+          "bbox": [
+            142.807,
+            255.863,
+            155.767,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 83,
+          "text": "Kinh",
+          "bbox": [
+            159.007,
+            255.863,
+            185.03,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 84,
+          "text": "Dương",
+          "bbox": [
+            188.27,
+            255.863,
+            224.61,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 85,
+          "text": "Vương,",
+          "bbox": [
+            227.85,
+            255.863,
+            267.339,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 86,
+          "text": "Phường",
+          "bbox": [
+            270.579,
+            255.863,
+            311.33,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 87,
+          "text": "Phú",
+          "bbox": [
+            314.57,
+            255.863,
+            334.736,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 88,
+          "text": "Lâm,",
+          "bbox": [
+            338.183,
+            255.863,
+            365.179,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 89,
+          "text": "Thành",
+          "bbox": [
+            368.419,
+            255.863,
+            401.532,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 90,
+          "text": "phố",
+          "bbox": [
+            404.888,
+            255.863,
+            424.39,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 91,
+          "text": "Hồ",
+          "bbox": [
+            427.63,
+            255.863,
+            443.62,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 92,
+          "text": "Chí",
+          "bbox": [
+            446.86,
+            255.863,
+            465.691,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 93,
+          "text": "Minh",
+          "bbox": [
+            468.931,
+            255.863,
+            497.015,
+            270.209
+          ],
+          "block_index": 6,
+          "line_index": 2,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 94,
+          "text": "Cơ",
+          "bbox": [
+            95.544,
+            272.543,
+            111.044,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 95,
+          "text": "sở",
+          "bbox": [
+            114.284,
+            272.543,
+            126.156,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 96,
+          "text": "4",
+          "bbox": [
+            129.38,
+            272.543,
+            135.86,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 97,
+          "text": "–",
+          "bbox": [
+            139.22,
+            272.543,
+            145.7,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 98,
+          "text": "Cơ",
+          "bbox": [
+            148.94,
+            272.543,
+            164.44,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 99,
+          "text": "sở",
+          "bbox": [
+            167.68,
+            272.543,
+            179.676,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 100,
+          "text": "thực",
+          "bbox": [
+            182.9,
+            272.543,
+            205.844,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 101,
+          "text": "hành,",
+          "bbox": [
+            209.084,
+            272.543,
+            237.635,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 102,
+          "text": "nghiên",
+          "bbox": [
+            240.875,
+            272.543,
+            276.152,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 103,
+          "text": "cứu:",
+          "bbox": [
+            279.509,
+            272.543,
+            302.453,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 9,
+          "source": "native"
+        },
+        {
+          "word_index": 104,
+          "text": "Công",
+          "bbox": [
+            305.693,
+            272.543,
+            333.777,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 10,
+          "source": "native"
+        },
+        {
+          "word_index": 105,
+          "text": "viên",
+          "bbox": [
+            337.225,
+            272.543,
+            359.542,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 11,
+          "source": "native"
+        },
+        {
+          "word_index": 106,
+          "text": "Phần",
+          "bbox": [
+            362.782,
+            272.543,
+            388.75,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 12,
+          "source": "native"
+        },
+        {
+          "word_index": 107,
+          "text": "mềm",
+          "bbox": [
+            392.094,
+            272.543,
+            418.033,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 13,
+          "source": "native"
+        },
+        {
+          "word_index": 108,
+          "text": "Quang",
+          "bbox": [
+            421.273,
+            272.543,
+            455.928,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 14,
+          "source": "native"
+        },
+        {
+          "word_index": 109,
+          "text": "Trung,",
+          "bbox": [
+            459.285,
+            272.543,
+            494.199,
+            286.889
+          ],
+          "block_index": 6,
+          "line_index": 3,
+          "word_in_line": 15,
+          "source": "native"
+        },
+        {
+          "word_index": 110,
+          "text": "Phường",
+          "bbox": [
+            95.544,
+            289.343,
+            136.1,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 111,
+          "text": "Trung",
+          "bbox": [
+            139.34,
+            289.343,
+            171.131,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 112,
+          "text": "Mỹ",
+          "bbox": [
+            174.371,
+            289.343,
+            192.41,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 113,
+          "text": "Tây,",
+          "bbox": [
+            195.65,
+            289.343,
+            219.263,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 114,
+          "text": "Thành",
+          "bbox": [
+            222.503,
+            289.343,
+            255.616,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 115,
+          "text": "phố",
+          "bbox": [
+            258.856,
+            289.343,
+            278.45,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 116,
+          "text": "Hồ",
+          "bbox": [
+            281.69,
+            289.343,
+            297.53,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 117,
+          "text": "Chí",
+          "bbox": [
+            300.77,
+            289.343,
+            319.601,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 118,
+          "text": "Minh",
+          "bbox": [
+            322.841,
+            289.343,
+            351.029,
+            303.689
+          ],
+          "block_index": 6,
+          "line_index": 4,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 119,
+          "text": "Tổng",
+          "bbox": [
+            59.544,
+            312.143,
+            86.904,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 120,
+          "text": "đài",
+          "bbox": [
+            90.144,
+            312.143,
+            105.981,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 121,
+          "text": "tư",
+          "bbox": [
+            109.221,
+            312.143,
+            119.848,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 122,
+          "text": "vấn",
+          "bbox": [
+            123.127,
+            312.143,
+            141.98,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 3,
+          "source": "native"
+        },
+        {
+          "word_index": 123,
+          "text": "tuyển",
+          "bbox": [
+            145.22,
+            312.143,
+            174.02,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 4,
+          "source": "native"
+        },
+        {
+          "word_index": 124,
+          "text": "sinh:",
+          "bbox": [
+            177.364,
+            312.143,
+            202.571,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 5,
+          "source": "native"
+        },
+        {
+          "word_index": 125,
+          "text": "0287",
+          "bbox": [
+            205.811,
+            312.143,
+            231.731,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 6,
+          "source": "native"
+        },
+        {
+          "word_index": 126,
+          "text": "1000",
+          "bbox": [
+            235.075,
+            312.143,
+            260.995,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 7,
+          "source": "native"
+        },
+        {
+          "word_index": 127,
+          "text": "888",
+          "bbox": [
+            264.338,
+            312.143,
+            283.778,
+            326.489
+          ],
+          "block_index": 7,
+          "line_index": 0,
+          "word_in_line": 8,
+          "source": "native"
+        },
+        {
+          "word_index": 128,
+          "text": "Kênh",
+          "bbox": [
+            59.544,
+            334.823,
+            87.624,
+            349.169
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 129,
+          "text": "theo",
+          "bbox": [
+            90.87,
+            334.823,
+            113.196,
+            349.169
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 130,
+          "text": "dõi:",
+          "bbox": [
+            116.532,
+            334.823,
+            136.706,
+            349.169
+          ],
+          "block_index": 8,
+          "line_index": 0,
+          "word_in_line": 2,
+          "source": "native"
+        },
+        {
+          "word_index": 131,
+          "text": "TikTok:",
+          "bbox": [
+            95.544,
+            357.623,
+            138.036,
+            371.969
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 132,
+          "text": "https://www.tiktok.com/@dhv.official",
+          "bbox": [
+            141.278,
+            357.623,
+            340.641,
+            371.969
+          ],
+          "block_index": 9,
+          "line_index": 0,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 133,
+          "text": "Zalo:",
+          "bbox": [
+            95.544,
+            374.423,
+            122.908,
+            388.769
+          ],
+          "block_index": 9,
+          "line_index": 1,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 134,
+          "text": "https://zalo.me/1822829687649866202",
+          "bbox": [
+            126.151,
+            374.423,
+            330.087,
+            388.769
+          ],
+          "block_index": 9,
+          "line_index": 1,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 135,
+          "text": "YouTube:",
+          "bbox": [
+            95.544,
+            391.103,
+            148.117,
+            405.449
+          ],
+          "block_index": 9,
+          "line_index": 2,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 136,
+          "text": "https://www.youtube.com/@hungvuonguni",
+          "bbox": [
+            151.453,
+            391.103,
+            376.983,
+            405.449
+          ],
+          "block_index": 9,
+          "line_index": 2,
+          "word_in_line": 1,
+          "source": "native"
+        },
+        {
+          "word_index": 137,
+          "text": "Facebook:",
+          "bbox": [
+            95.544,
+            407.903,
+            149.535,
+            422.249
+          ],
+          "block_index": 9,
+          "line_index": 3,
+          "word_in_line": 0,
+          "source": "native"
+        },
+        {
+          "word_index": 138,
+          "text": "https://www.facebook.com/hungvuonguni",
+          "bbox": [
+            152.892,
+            407.903,
+            372.305,
+            422.249
+          ],
+          "block_index": 9,
+          "line_index": 3,
+          "word_in_line": 1,
+          "source": "native"
+        }
+      ],
+      "ocr_boxes": [],
+      "ocr_lines": [],
+      "elements": [
+        {
+          "type": "heading",
+          "text": "Cơ sở và kênh liên hệ nhà trường",
+          "bbox": [
+            189.41,
+            56.91,
+            409.18,
+            71.91
+          ],
+          "source": "native",
+          "block_index": 1,
+          "line_index": 1,
+          "reading_order": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "Thông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.",
+          "bbox": [
+            59.544,
+            84.833,
+            393.91,
+            99.179
+          ],
+          "source": "native",
+          "block_index": 2,
+          "line_index": 1,
+          "reading_order": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "1",
+          "bbox": [
+            59.544,
+            112.491,
+            69.747,
+            127.46
+          ],
+          "source": "native",
+          "block_index": 3,
+          "line_index": 1,
+          "reading_order": 3
+        },
+        {
+          "type": "paragraph",
+          "text": "Thông tin liên hệ – Trường Đại học Hùng Vương TP.HCM",
+          "bbox": [
+            81.144,
+            114.5,
+            388.799,
+            127.46
+          ],
+          "source": "native",
+          "block_index": 3,
+          "line_index": 2,
+          "reading_order": 4
+        },
+        {
+          "type": "paragraph",
+          "text": "Email:",
+          "bbox": [
+            59.544,
+            135.473,
+            97.464,
+            149.819
+          ],
+          "source": "native",
+          "block_index": 4,
+          "line_index": 1,
+          "reading_order": 5
+        },
+        {
+          "type": "list_item",
+          "text": "info@dhv.edu.vn",
+          "bbox": [
+            59.544,
+            157.515,
+            171.5,
+            173.339
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 1,
+          "reading_order": 6,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "list_item",
+          "text": "media@dhv.edu.vn",
+          "bbox": [
+            59.544,
+            175.275,
+            182.3,
+            191.099
+          ],
+          "source": "native",
+          "block_index": 5,
+          "line_index": 2,
+          "reading_order": 7,
+          "ordered": false,
+          "marker": "•"
+        },
+        {
+          "type": "paragraph",
+          "text": "Các cơ sở của trường Đại học Hùng Vương TP.HCM:",
+          "bbox": [
+            59.544,
+            199.553,
+            344.23,
+            213.899
+          ],
+          "source": "native",
+          "block_index": 6,
+          "line_index": 1,
+          "reading_order": 8
+        },
+        {
+          "type": "paragraph",
+          "text": "Cơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh",
+          "bbox": [
+            95.544,
+            222.353,
+            466.18,
+            236.699
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 1,
+          "reading_order": 9
+        },
+        {
+          "type": "paragraph",
+          "text": "Cơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh",
+          "bbox": [
+            95.544,
+            239.033,
+            467.02,
+            253.379
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 2,
+          "reading_order": 10
+        },
+        {
+          "type": "paragraph",
+          "text": "Cơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh",
+          "bbox": [
+            95.544,
+            255.863,
+            500.38,
+            270.209
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 3,
+          "reading_order": 11
+        },
+        {
+          "type": "paragraph",
+          "text": "Cơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,",
+          "bbox": [
+            95.544,
+            272.543,
+            497.439,
+            286.889
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 4,
+          "reading_order": 12
+        },
+        {
+          "type": "paragraph",
+          "text": "Phường Trung Mỹ Tây, Thành phố Hồ Chí Minh",
+          "bbox": [
+            95.544,
+            289.343,
+            354.31,
+            303.689
+          ],
+          "source": "native",
+          "block_index": 7,
+          "line_index": 5,
+          "reading_order": 13
+        },
+        {
+          "type": "paragraph",
+          "text": "Tổng đài tư vấn tuyển sinh: 0287 1000 888",
+          "bbox": [
+            59.544,
+            312.143,
+            287.21,
+            326.489
+          ],
+          "source": "native",
+          "block_index": 8,
+          "line_index": 1,
+          "reading_order": 14
+        },
+        {
+          "type": "paragraph",
+          "text": "Kênh theo dõi:",
+          "bbox": [
+            59.544,
+            334.823,
+            140.06,
+            349.169
+          ],
+          "source": "native",
+          "block_index": 9,
+          "line_index": 1,
+          "reading_order": 15
+        },
+        {
+          "type": "paragraph",
+          "text": "TikTok: https://www.tiktok.com/@dhv.official",
+          "bbox": [
+            95.544,
+            357.623,
+            343.99,
+            371.969
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 1,
+          "reading_order": 16
+        },
+        {
+          "type": "paragraph",
+          "text": "Zalo: https://zalo.me/1822829687649866202",
+          "bbox": [
+            95.544,
+            374.423,
+            333.55,
+            388.769
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 2,
+          "reading_order": 17
+        },
+        {
+          "type": "paragraph",
+          "text": "YouTube: https://www.youtube.com/@hungvuonguni",
+          "bbox": [
+            95.544,
+            391.103,
+            380.47,
+            405.449
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 3,
+          "reading_order": 18
+        },
+        {
+          "type": "paragraph",
+          "text": "Facebook: https://www.facebook.com/hungvuonguni",
+          "bbox": [
+            95.544,
+            407.903,
+            375.79,
+            422.249
+          ],
+          "source": "native",
+          "block_index": 10,
+          "line_index": 4,
+          "reading_order": 19
+        }
+      ],
+      "tables": [],
+      "lists": [
+        {
+          "list_id": "list_001",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "index": 1,
+              "text": "info@dhv.edu.vn",
+              "bbox": [
+                59.544,
+                157.515,
+                171.5,
+                173.339
+              ],
+              "source": "native"
+            },
+            {
+              "index": 2,
+              "text": "media@dhv.edu.vn",
+              "bbox": [
+                59.544,
+                175.275,
+                182.3,
+                191.099
+              ],
+              "source": "native"
+            }
+          ],
+          "source": "native"
+        }
+      ],
+      "warnings": [],
+      "extraction_method": "native",
+      "ocr_engine": ""
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sec_001",
+      "heading": "Cơ sở và kênh liên hệ DHV",
+      "page_start": 1,
+      "page_end": 1,
+      "text": "Cơ sở và kênh liên hệ nhà trường\nThông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.\n1\nThông tin liên hệ – Trường Đại học Hùng Vương TP.HCM\nEmail:\n• info@dhv.edu.vn\n• media@dhv.edu.vn\nCác cơ sở của trường Đại học Hùng Vương TP.HCM:\nCơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh\nCơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh\nCơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh\nCơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,\nPhường Trung Mỹ Tây, Thành phố Hồ Chí Minh\nTổng đài tư vấn tuyển sinh: 0287 1000 888\nKênh theo dõi:\nTikTok: https://www.tiktok.com/@dhv.official\nZalo: https://zalo.me/1822829687649866202\nYouTube: https://www.youtube.com/@hungvuonguni\nFacebook: https://www.facebook.com/hungvuonguni"
+    }
+  ],
+  "records": [
+    {
+      "record_type": "document_text",
+      "record_id": "document_text_001",
+      "text": "Cơ sở và kênh liên hệ nhà trường\nThông tin các cơ sở, thư điện tử, tổng đài và kênh truyền thông.\n1\nThông tin liên hệ – Trường Đại học Hùng Vương TP.HCM\nEmail:\n• info@dhv.edu.vn\n• media@dhv.edu.vn\nCác cơ sở của trường Đại học Hùng Vương TP.HCM:\nCơ sở 1: 194 Lê Đức Thọ, Phường An Nhơn, Thành phố Hồ Chí Minh\nCơ sở 2: 736 Nguyễn Trãi, Phường Chợ Lớn, Thành phố Hồ Chí Minh\nCơ sở 3: 37 Kinh Dương Vương, Phường Phú Lâm, Thành phố Hồ Chí Minh\nCơ sở 4 – Cơ sở thực hành, nghiên cứu: Công viên Phần mềm Quang Trung,\nPhường Trung Mỹ Tây, Thành phố Hồ Chí Minh\nTổng đài tư vấn tuyển sinh: 0287 1000 888\nKênh theo dõi:\nTikTok: https://www.tiktok.com/@dhv.official\nZalo: https://zalo.me/1822829687649866202\nYouTube: https://www.youtube.com/@hungvuonguni\nFacebook: https://www.facebook.com/hungvuonguni",
+      "page": 1
+    }
+  ],
+  "warnings": []
+}

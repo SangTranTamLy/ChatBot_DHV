@@ -15,6 +15,11 @@ status/forbidden-claim proxy; direct calls to `score_answer_case` can also use
 the output validator when evidence is supplied. It does not treat lexical
 similarity as factual correctness.
 
+`review_200/` holds a second, topic-labelled set of 200 cases (160 dev / 40 holdout)
+built by `scripts/build_review_200.py` from the verified records: majors 40, tuition 40,
+application thresholds 40, enrollment 30, admission scores 30, multi-turn 20. Run it with
+`--dataset-dir evaluation/review_200`.
+
 Run the offline report from the repository root:
 
 ```powershell

@@ -80,7 +80,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 Cài Ollama từ [ollama.com](https://ollama.com/), sau đó tải model khớp với biến `OLLAMA_MODEL` trong file `.env`:
 
 ~~~bash
-ollama pull qwen2.5:7b-instruct-q4_0
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
 ~~~
 
 Ollama thường tự chạy nền. Nếu chưa chạy, mở một terminal riêng và chạy:
@@ -109,7 +110,7 @@ Lệnh trên chỉ bật tải Hugging Face trong tiến trình chuẩn bị. N�
 
 ### 4. Tạo dữ liệu truy xuất lần đầu
 
-PDF nguồn và manifest nằm trong data/raw/. Các tệp JSON đã xử lý và ChromaDB được sinh cục bộ, không lưu trong Git. Chạy từ thư mục gốc dự án:
+PDF nguồn và manifest nằm trong data/raw/. Repo đã kèm sẵn JSON đã xử lý (data/processed/) và ChromaDB (chroma_db/, build bằng `ollama` + `nomic-embed-text`), nên có thể bỏ qua bước này. Chỉ chạy lại khi đổi PDF nguồn hoặc đổi model embedding, từ thư mục gốc dự án:
 
 ~~~bash
 python -m src.ingestion.prepare_processed_from_raw
@@ -142,11 +143,12 @@ Sao chép .env.example thành .env rồi chỉnh các giá trị phù hợp vớ
 | Biến | Giá trị trong mẫu | Mục đích |
 |---|---|---|
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Địa chỉ Ollama |
-| `OLLAMA_MODEL` | `qwen2.5:7b-instruct-q4_0` | Model tạo câu trả lời |
+| `OLLAMA_MODEL` | `qwen2.5:7b` | Model tạo câu trả lời |
 | `OLLAMA_TIMEOUT_SECONDS` | `90` | Thời gian chờ model |
-| `EMBEDDING_BACKEND` | `sentence-transformers` | Backend tạo embedding |
-| `EMBEDDING_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Model của backend đang chọn; ưu tiên cao nhất |
-| `SENTENCE_TRANSFORMER_MODEL` | cùng model trong mẫu | Biến tương thích cũ, dùng khi chưa đặt `EMBEDDING_MODEL` cho Sentence Transformers |
+| `OLLAMA_NUM_CTX` | `16384` | Cửa sổ context gửi cho Ollama; thấp hơn độ dài prompt RAG thì Ollama cắt prompt |
+| `EMBEDDING_BACKEND` | `ollama` | Backend tạo embedding |
+| `EMBEDDING_MODEL` | `nomic-embed-text` | Model của backend đang chọn; ưu tiên cao nhất |
+| `SENTENCE_TRANSFORMER_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Biến tương thích cũ, dùng khi chưa đặt `EMBEDDING_MODEL` cho Sentence Transformers |
 | `TARGET_YEAR` | `2026` | Năm dữ liệu mặc định |
 | `RETRIEVER_TOP_K` | `4` | Số kết quả truy xuất |
 | `CHROMA_PERSIST_DIR` | `chroma_db` | Thư mục lưu vector store |
@@ -188,7 +190,7 @@ Luồng quên mật khẩu gửi liên kết qua email. Giao diện luôn dùng 
 ### Nguồn kiến thức
 
 - data/raw/ chứa PDF tuyển sinh DHV và manifest ghi nguồn, năm, trạng thái xác minh.
-- data/processed/ chứa JSON được sinh từ PDF; đây là dữ liệu cục bộ.
+- data/processed/ chứa JSON được sinh từ PDF, đã commit kèm repo.
 - chroma_db/ chứa vector store được xây từ JSON đã kiểm tra.
 
 Chỉ tài liệu được xác minh, thuộc DHV và đáp ứng quy tắc nguồn mới được nạp vào bộ truy xuất.
@@ -209,17 +211,17 @@ evaluation/ chứa bộ dev/holdout nhỏ để kiểm tra hợp đồng truy xu
 python -m evaluation.run_evaluation --split all
 ~~~
 
+Bộ 200 câu theo chủ đề (ngành 40, học phí 40, điểm sàn 40, thủ tục nhập học 30, điểm trúng tuyển 30, hội thoại 20) nằm trong evaluation/review_200/, sinh bằng scripts/build_review_200.py:
+
+~~~bash
+python -m evaluation.run_evaluation --dataset-dir evaluation/review_200
+~~~
+
 Kết quả đánh giá cục bộ được ghi vào reports/ và không commit.
 
 ## Kiểm thử
 
-Để cài thêm pytest trong môi trường phát triển:
-
-~~~bash
-python -m pip install "pytest>=8.0,<9.0"
-~~~
-
-Chạy unit và regression tests:
+pytest đã có trong requirements.txt. Chạy unit và regression tests:
 
 ~~~bash
 python -m pytest tests -q
@@ -246,7 +248,7 @@ src/ui_auth.py                 Giao diện xác thực
 src/supabase_auth.py           Tích hợp Supabase Auth
 supabase/migrations/            Migration hồ sơ và RLS
 data/raw/                       PDF nguồn và manifest
-data/processed/                 JSON sinh cục bộ
+data/processed/                 JSON sinh từ PDF
 data/intent/                    Mẫu và nhãn nhận diện intent
 data/training/                  Ví dụ diễn đạt
 data/evaluation/                Bộ câu hỏi đánh giá

@@ -63,6 +63,8 @@ class Settings:
     target_year: int
     ollama_timeout_seconds: float = 90.0
     rag_max_context_chars: int = 12000
+    # Ollama mặc định chỉ đọc ~2048-4096 token và âm thầm cắt prompt RAG dài hơn.
+    ollama_num_ctx: int = 16384
     ollama_embedding_model: str = DEFAULT_OLLAMA_EMBEDDING_MODEL
     sentence_transformer_model: str = DEFAULT_SENTENCE_TRANSFORMER_MODEL
 
@@ -93,6 +95,8 @@ class Settings:
             raise ValueError("TARGET_YEAR must be a four-digit year")
         if self.ollama_timeout_seconds <= 0:
             raise ValueError("OLLAMA_TIMEOUT_SECONDS must be greater than zero")
+        if self.ollama_num_ctx < 2048:
+            raise ValueError("OLLAMA_NUM_CTX must be at least 2048")
         if self.rag_max_context_chars < 100:
             raise ValueError("RAG_MAX_CONTEXT_CHARS must be at least 100")
 
@@ -140,6 +144,7 @@ def load_settings() -> Settings:
         target_year=_read_int_env("TARGET_YEAR", 2026, "DHV_KB_YEAR"),
         ollama_timeout_seconds=_read_float_env("OLLAMA_TIMEOUT_SECONDS", 90.0),
         rag_max_context_chars=_read_int_env("RAG_MAX_CONTEXT_CHARS", 12000),
+        ollama_num_ctx=_read_int_env("OLLAMA_NUM_CTX", 16384),
     )
 
 

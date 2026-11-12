@@ -36,6 +36,7 @@ class LocalLLM:
         self.model = settings_obj.ollama_model
         self.base_url = settings_obj.ollama_base_url
         self.timeout_seconds = settings_obj.ollama_timeout_seconds
+        self.num_ctx = settings_obj.ollama_num_ctx
         if client is not None:
             self._client = client
             return
@@ -62,7 +63,7 @@ class LocalLLM:
             response = self._client.chat(
                 model=self.model,
                 messages=[{"role": "user", "content": prompt}],
-                options={"temperature": 0},
+                options={"temperature": 0, "num_ctx": self.num_ctx},
             )
         except Exception as exc:
             from httpx import TimeoutException

@@ -1453,6 +1453,47 @@ def _is_major_specific_score_lookup(
     )
 
 
+_MAJOR_MENTION_RE = re.compile(r"\bng[aà]nh\s+((?:[^\W\d_]+[ \t]*){1,5})", re.IGNORECASE)
+# Từ đứng sau "ngành" nhưng không thuộc tên ngành ("ngành nào", "ngành này là...").
+_MAJOR_MENTION_STOPWORDS = frozenset(
+    """là la bao năm nam có co không khong thì thi tại tai ở o của cua dhv trường truong lấy lay
+    cần can học hoc điểm diem nào nao gì gi này nay đó do khác khac và va hay hoặc hoac được sẽ se
+    đang dang theo với voi cho mà ma như nhu mình minh em bạn ban tôi toi đào dao nghề nghe hot
+    mới moi ạ a nhé nhe vậy vay thế the ra sao mấy may những nhung các cac đấy ấy kia nữa nua phải
+    phai muốn muon thích thich chọn chon xét xet tuyển tuyen đăng nộp nop kỳ ky một mot hai trên
+    tren dưới duoi từ tu đến den trong ngoài ngoai nên nen vì vi nếu neu khi đều deu cũng cung
+    chung riêng rieng tổng tong phù phu thuộc thuoc đã da chưa chua bị bi hệ he bậc bac
+    đại dai chính chinh quy thi""".split()
+)
+
+
+def unrecognized_major_mention(question: str) -> str | None:
+    """Tên đứng sau "ngành" nếu nó không khớp ngành/chương trình nào của DHV.
+
+    Chỉ trả về khi câu hỏi không nhắc ngành/chương trình nào đã biết, để một tên
+    lạ ("ngành Y khoa") không bị trả lời bằng số liệu chung của trường.
+    """
+
+    normalized = normalize_question(question)
+    known = [alias for alias, _ in (*_MAJOR_ALIASES, *_PROGRAM_ALIASES)]
+    known += [normalize_question(canonical) for _, canonical in (*_MAJOR_ALIASES, *_PROGRAM_ALIASES)]
+    if any(re.search(rf"\b{re.escape(name)}\b", normalized) for name in known):
+        return None
+    match = _MAJOR_MENTION_RE.search(unicodedata.normalize("NFC", str(question or "")))
+    if not match:
+        return None
+    words: list[str] = []
+    for word in match.group(1).split():
+        if word.lower() in _MAJOR_MENTION_STOPWORDS:
+            break
+        words.append(word)
+    phrase = normalize_question(" ".join(words))
+    if not phrase or any(f" {phrase} " in f" {name} " for name in known):
+        # Tên chưa đủ rõ ("ngành Công nghệ", "ngành Ngôn ngữ") không phải ngành lạ.
+        return None
+    return " ".join(words)
+
+
 def _extract_major_group(normalized: str) -> str | None:
     """Resolve an explicit catalogue group without treating a single major as a group."""
 
@@ -1747,7 +1788,12 @@ def _multi_issue_intents(normalized: str, entities: Mapping[str, object]) -> tup
         marker in normalized for marker in ("danh sach", "liet ke", "co nhung", "nhung", "cac")
     ):
         add("DANH_SACH_CHUONG_TRINH")
-    if any(term in normalized for term in ("diem san", "nguong dau vao", "diem dau vao")):
+    # "Điểm sàn xét tuyển bổ sung" là ngưỡng của đợt bổ sung, không phải chủ đề thứ hai.
+    if any(
+        any(term in clause for term in ("diem san", "nguong dau vao", "diem dau vao"))
+        and not _has_supplementary_marker(clause)
+        for clause in re.split(r"[,;]|\b(?:va|con|dong thoi|ngoai ra)\b", normalized)
+    ):
         add("HOI_NGUONG_DAU_VAO")
     if "diem trung tuyen" in normalized or "diem chuan" in normalized:
         add("HOI_DIEM_TRUNG_TUYEN")
@@ -4631,5 +4677,6 @@ __all__ = [
     "route_question",
     "select_relevant_score_facts",
     "should_inherit_context",
+    "unrecognized_major_mention",
     "update_conversation_state",
 ]
