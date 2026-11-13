@@ -15,6 +15,60 @@ TEST_TEMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 
 class ChatHistoryStoreTests(TestCase):
+    def test_saving_existing_conversation_updates_it_without_affecting_other_accounts(self) -> None:
+        with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
+            path = Path(directory) / "history.json"
+            store = ChatHistoryStore(path)
+            store.save_conversation(
+                "auth-user-a",
+                2,
+                {
+                    "title": "Câu hỏi ban đầu",
+                    "messages": [{"role": "user", "content": "Câu hỏi ban đầu"}],
+                    "conversation_state": {"previous_intent": "UNKNOWN"},
+                    "updated_at": "2026-11-03T10:00:00",
+                },
+                next_chat=2,
+            )
+            store.save_conversation(
+                "auth-user-b",
+                0,
+                {
+                    "title": "Lịch sử tài khoản B",
+                    "messages": [{"role": "user", "content": "Tài khoản B"}],
+                    "conversation_state": {},
+                    "updated_at": "2026-11-03T10:01:00",
+                },
+                next_chat=0,
+            )
+
+            store.save_conversation(
+                "auth-user-a",
+                2,
+                {
+                    "title": "Câu hỏi đã cập nhật",
+                    "messages": [
+                        {"role": "user", "content": "Câu hỏi đã cập nhật"},
+                        {"role": "assistant", "content": "Câu trả lời mới"},
+                    ],
+                    "conversation_state": {"previous_intent": "HOI_HOC_PHI"},
+                    "updated_at": "2026-11-03T10:02:00",
+                },
+                next_chat=2,
+            )
+
+            account_a, next_chat_a = store.load_user("auth-user-a")
+            account_b, _ = store.load_user("auth-user-b")
+
+            self.assertEqual(set(account_a), {2})
+            self.assertEqual(account_a[2]["title"], "Câu hỏi đã cập nhật")
+            self.assertEqual(account_a[2]["messages"][-1]["content"], "Câu trả lời mới")
+            self.assertEqual(
+                account_a[2]["conversation_state"]["previous_intent"], "HOI_HOC_PHI"
+            )
+            self.assertEqual(next_chat_a, 2)
+            self.assertEqual(account_b[0]["title"], "Lịch sử tài khoản B")
+
     def test_conversations_survive_store_recreation_and_stay_account_scoped(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
             path = Path(directory) / "history.json"

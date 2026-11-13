@@ -6,7 +6,11 @@ from dataclasses import replace
 from typing import Any, Mapping
 
 from src.config.settings import Settings
-from src.models.local_llm import LocalLLM, OllamaError, OllamaUnavailableError, OllamaTimeoutError
+from src.models.local_llm import (
+    LocalLLM,
+    OllamaTimeoutError,
+    OllamaUnavailableError,
+)
 from src.retrieval.retriever import RetrieverEmbeddingError, VectorDatabaseError
 
 from .admission_answers import _evidence_enrollment_answer, _evidence_general_registration_answer

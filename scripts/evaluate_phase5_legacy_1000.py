@@ -25,7 +25,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from evaluation.run_evaluation import EvidenceEchoLLM, OfflineCorpusStore  # noqa: E402
-from src.chatbot.evidence import build_evidence, select_evidence_documents  # noqa: E402
 from src.chatbot.intent_classifier import IntentClassifier  # noqa: E402
 from src.chatbot.query_analysis import ConversationState, analyze_question, route_question  # noqa: E402
 from src.chatbot.rag_chain import ask_chatbot  # noqa: E402
@@ -37,7 +36,6 @@ from src.retrieval.retriever import (  # noqa: E402
     _bm25_scores,
     _document_identity,
     _entity_matches,
-    _rank_hybrid_candidates_with_audit,
 )
 
 

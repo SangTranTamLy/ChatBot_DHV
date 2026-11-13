@@ -335,6 +335,76 @@ class AuthScreenTests(TestCase):
                 self.assertEqual(second_account.session_state["messages"], [])
                 self.assertEqual(second_account.session_state["chats"], {})
 
+    def test_profile_change_password_updates_session_tokens_on_success(self):
+        old_tokens = {
+            "access_token": "old-access",
+            "refresh_token": "old-refresh",
+            "expires_at": 4_000_000_000,
+        }
+        updated_tokens = {
+            "access_token": "new-access",
+            "refresh_token": "new-refresh",
+            "expires_at": 4_100_000_000,
+        }
+        with patch("src.supabase_auth.change_password", return_value=updated_tokens) as change:
+            at = AppTest.from_file(str(APP))
+            at.session_state["auth_user"] = {
+                "id": "profile-user",
+                "name": "Nguyễn An",
+                "email": "an@example.com",
+            }
+            at.session_state["auth_tokens"] = old_tokens
+            at.run(timeout=30)
+            at.button(key="chat_account_profile").click().run(timeout=30)
+            at.text_input(key="change_current_password").set_value("CurrentPass123")
+            at.text_input(key="change_new_password").set_value("NewPassword123")
+            at.text_input(key="change_password_confirmation").set_value("NewPassword123")
+            submit = next(
+                button for button in at.button if button.label == "Cập nhật mật khẩu"
+            )
+            submit.click().run(timeout=30)
+
+        self.assertFalse(at.exception)
+        change.assert_called_once_with(
+            old_tokens, "CurrentPass123", "NewPassword123", "NewPassword123"
+        )
+        self.assertEqual(at.session_state["auth_tokens"], updated_tokens)
+        self.assertTrue(any("Đã đổi mật khẩu." in item.value for item in at.success))
+
+    def test_profile_change_password_failure_keeps_existing_session(self):
+        tokens = {
+            "access_token": "old-access",
+            "refresh_token": "old-refresh",
+            "expires_at": 4_000_000_000,
+        }
+        with patch(
+            "src.supabase_auth.change_password",
+            side_effect=AuthServiceError("Mật khẩu mới nhập chưa khớp."),
+        ) as change:
+            at = AppTest.from_file(str(APP))
+            at.session_state["auth_user"] = {
+                "id": "profile-user",
+                "name": "Nguyễn An",
+                "email": "an@example.com",
+            }
+            at.session_state["auth_tokens"] = tokens
+            at.run(timeout=30)
+            at.button(key="chat_account_profile").click().run(timeout=30)
+            at.text_input(key="change_current_password").set_value("CurrentPass123")
+            at.text_input(key="change_new_password").set_value("NewPassword123")
+            at.text_input(key="change_password_confirmation").set_value("OtherPassword123")
+            submit = next(
+                button for button in at.button if button.label == "Cập nhật mật khẩu"
+            )
+            submit.click().run(timeout=30)
+
+        self.assertFalse(at.exception)
+        change.assert_called_once_with(
+            tokens, "CurrentPass123", "NewPassword123", "OtherPassword123"
+        )
+        self.assertEqual(at.session_state["auth_tokens"], tokens)
+        self.assertTrue(any("Mật khẩu mới nhập chưa khớp." in item.value for item in at.error))
+
     def test_history_write_path_error_warns_without_crashing_the_chat(self):
         with tempfile.TemporaryDirectory(
             dir=_TEST_TEMP_ROOT

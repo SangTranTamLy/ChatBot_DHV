@@ -585,7 +585,8 @@ def _ask_question(question: str) -> dict[str, object]:
             st.session_state["state"] = dict(state_dict)
         return _normalise_result(result)
     except Exception:
-        # Người dùng sẽ thấy một thông báo an toàn; chi tiết lỗi kỹ thuật được giữ lại ở backend.
+        _LOGGER.exception("Unexpected failure while handling a chatbot question")
+        # Người dùng sẽ thấy một thông báo an toàn; chi tiết kỹ thuật được ghi ở backend.
         return {
             "answer": GENERIC_ERROR_ANSWER,
             "status": "error",

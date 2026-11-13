@@ -121,6 +121,12 @@ class EvidenceEchoLLM:
                 return f"{program} là chương trình thuộc ngành {parent}."
         intent_match = re.search(r"<INTENT>\n(.*?)\n</INTENT>", prompt, re.DOTALL)
         intent = intent_match.group(1).strip() if intent_match else ""
+        if intent == "HOI_LICH_TUYEN_SINH":
+            dates = tuple(dict.fromkeys(
+                re.findall(r"(?<!\d)\d{1,2}[./-]\d{1,2}[./-]20\d{2}(?!\d)", context)
+            ))
+            if dates:
+                return "Lịch tuyển sinh DHV có các mốc được công bố: " + ", ".join(dates) + "."
         if intent == "TU_VAN_CHON_NGANH":
             interest = str(entities.get("interest") or "").strip() if isinstance(entities, Mapping) else ""
             title_candidates = []

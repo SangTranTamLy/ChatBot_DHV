@@ -28,12 +28,8 @@ from .query_analysis import (
     update_conversation_state,
 )
 from .scope_guard import (
-    SCOPE_REASON_AMBIGUOUS_SCHOOL,
-    SCOPE_REASON_EXTERNAL_SCHOOL,
-    SCOPE_REASON_MIXED_SCHOOL,
     TARGET_SCHOOL_AMBIGUOUS,
     TARGET_SCHOOL_MIXED,
-    TARGET_SCHOOL_OTHER,
     is_in_scope,
     scope_reason,
 )

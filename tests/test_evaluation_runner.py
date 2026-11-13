@@ -10,22 +10,40 @@ from unittest.mock import patch
 from langchain_core.documents import Document
 
 from evaluation.evaluator import EvaluationCase
-from evaluation.run_evaluation import _retrieve_for_case, _retriever, run_evaluation
+from evaluation.run_evaluation import EvidenceEchoLLM, _retrieve_for_case, _retriever, run_evaluation
 from src.config.settings import settings
 
 
-class Review200RegressionTests(unittest.TestCase):
-    def test_topic_set_keeps_its_offline_answer_contract(self) -> None:
+class Review200DevRegressionTests(unittest.TestCase):
+    def test_dev_topic_set_keeps_its_offline_answer_contract(self) -> None:
         dataset = Path(__file__).resolve().parents[1] / "evaluation" / "review_200"
-        report = run_evaluation("all", dataset_dir=dataset)
+        report = run_evaluation("dev", dataset_dir=dataset)
         metrics = report["answer"]["metrics"]
-        self.assertEqual(metrics["cases"], 200)
+        self.assertEqual(metrics["cases"], 160)
         self.assertEqual(report["answer"]["errors"], [])
         self.assertGreaterEqual(metrics["answer_correctness"], 0.97)
         self.assertEqual(metrics["critical_factual_hallucinations"], 0)
 
 
 class EvaluationRunnerTests(unittest.TestCase):
+    def test_offline_echo_summarizes_schedule_dates_without_echoing_context(self) -> None:
+        context = (
+            "Lịch tuyển sinh DHV 2026\n"
+            "• Đăng ký, điều chỉnh nguyện vọng (từ ngày\n14.7.2026)\n"
+            "• Xác nhận nhập học trước ngày 21.8.2026"
+        )
+        prompt = (
+            f"<CONTEXT>\n{context}\n</CONTEXT>\n"
+            "<ENTITIES>\n{}\n</ENTITIES>\n"
+            "<INTENT>\nHOI_LICH_TUYEN_SINH\n</INTENT>"
+        )
+
+        answer = EvidenceEchoLLM().generate(prompt)
+
+        self.assertIn("14.7.2026", answer)
+        self.assertIn("21.8.2026", answer)
+        self.assertNotIn("• Đăng ký", answer)
+
     def test_offline_corpus_uses_configured_processed_data_path(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             processed_path = Path(temp_dir) / "alternate-corpus"

@@ -31,7 +31,7 @@ from .embeddings import (
     resolve_embedding_config,
 )
 from .chroma_lifecycle import close_chroma_store
-from .loader import LoadResult, load_verified_documents
+from .loader import load_verified_documents
 from .path_safety import (
     DEFAULT_RAW_DIR,
     cleanup_staging_directory,

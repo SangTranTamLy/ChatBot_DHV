@@ -36,7 +36,7 @@ def check_chroma():
                 try:
                     c_list = json.loads(c.replace("'", '"'))
                     categories.update(c_list)
-                except:
+                except json.JSONDecodeError:
                     categories.add(c)
             else:
                 categories.add(c)
