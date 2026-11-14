@@ -139,6 +139,20 @@ def validate_password_pair(password: str, confirmation: str) -> None:
         raise AuthServiceError("Mật khẩu nhập chưa khớp.")
 
 
+def _client_options(**overrides: Any) -> Any:
+    """Match the browser recovery bridge, independent of SDK default changes.
+
+    ui_auth consumes access/refresh tokens from the callback fragment. A PKCE
+    verifier cannot survive our per-operation client lifetime, so silently
+    switching the SDK to PKCE would make every recovery link unusable.
+    """
+    from supabase.lib.client_options import SyncClientOptions
+
+    return SyncClientOptions(
+        auto_refresh_token=False, persist_session=False, flow_type="implicit", **overrides
+    )
+
+
 def _create_client() -> Any:
     config = get_supabase_config()
     if config is None:
@@ -147,7 +161,7 @@ def _create_client() -> Any:
         return _CLIENT_FACTORY(*config)
     try:
         from supabase import create_client
-        from supabase.lib.client_options import SyncClientOptions
+        options = _client_options()
     except ImportError as exc:
         raise AuthConfigurationError(
             "Chưa cài thư viện Supabase. Cài các dependencies của dự án rồi thử lại."
@@ -155,7 +169,6 @@ def _create_client() -> Any:
 
     # Prevent the SDK from starting a refresh thread or persisting auth state
     # outside the current Streamlit session.
-    options = SyncClientOptions(auto_refresh_token=False, persist_session=False)
     return create_client(*config, options=options)
 
 

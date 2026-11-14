@@ -277,6 +277,19 @@ def answer_fee_request(
     label_by_key = {key: label for key, _markers, label in FEE_ROW_SPECS}
     year = int(table["year"])
 
+    if "hoc phi" in question and any(marker in question for marker in ("xet tuyen bo sung", "dot bo sung", "dot 2")):
+        # The current fee table has no per-intake comparison. Report its scope
+        # explicitly instead of substituting the supplementary application fee
+        # or claiming that two intakes have identical tuition.
+        answer = (
+            "Tài liệu đã xác minh chưa có bảng học phí riêng cho đợt xét tuyển bổ sung "
+            "hoặc kết luận học phí có khác đợt 1 hay không. Học phí là tiền học; "
+            "lệ phí xét tuyển là khoản đăng ký xét tuyển, hai khoản này khác nhau."
+        )
+        if per_credit:
+            answer += f" Bảng học phí chung năm {year} công bố {_money(int(per_credit))}/tín chỉ."
+        return _fee_result(answer, fee_request, answered={"tuition"}, missing={"supplementary_tuition_policy"})
+
     relationship_answer = None
     if fee_request.relationship and fee_request.fee_items and all(
         key in rows_by_key for key in fee_request.fee_items

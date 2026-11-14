@@ -7,11 +7,14 @@ import hashlib
 import json
 import re
 import unicodedata
+import sys
 from collections import Counter
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.data_quality import audit_normalized_rows, corpus_source_urls, normalize_row
 DEFAULT_SOURCE = ROOT / "data" / "evaluation" / "raw" / "Nhóm 4_Thu_Thap_Q&A.xlsx"
 DEFAULT_MASTER = ROOT / "data" / "evaluation" / "qa_master_500.jsonl"
 DEFAULT_LOCK = ROOT / "data" / "evaluation" / "qa_master_500.lock"
@@ -99,7 +102,8 @@ def _load_workbook_rows(source_path: Path) -> tuple[list[dict[str, object]], dic
             )
         metadata = {
             "source_file": source_path.name,
-            "source_path": str(source_path),
+            "source_path": source_path.resolve().relative_to(ROOT).as_posix() if source_path.resolve().is_relative_to(ROOT) else source_path.name,
+            "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
             "worksheet": worksheet.title,
             "header_row": header_row_number,
             "physical_rows": worksheet.max_row,
@@ -148,6 +152,7 @@ def write_jsonl(path: Path, rows: list[dict[str, object]]) -> None:
     path.write_text(
         "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows),
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -159,28 +164,31 @@ def build_dataset(
     audit_path: Path = DEFAULT_AUDIT,
 ) -> dict[str, object]:
     rows, source_metadata = _load_workbook_rows(source_path)
+    rows = [normalize_row(row, corpus_urls=corpus_source_urls(ROOT)) for row in rows]
     audit = audit_rows(rows)
-    if not audit["valid"]:
+    normalization_audit = audit_normalized_rows(rows)
+    if not audit["valid"] or not normalization_audit["valid"]:
         raise ValueError(
-            f"canonical dataset validation failed: {json.dumps(audit, ensure_ascii=False)}"
+            f"canonical dataset validation failed: {json.dumps([audit, normalization_audit], ensure_ascii=False)}"
         )
 
     write_jsonl(master_path, rows)
     dataset_hash = hashlib.sha256(master_path.read_bytes()).hexdigest()
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    lock_path.write_text(dataset_hash + "\n", encoding="utf-8")
+    lock_path.write_text(dataset_hash + "\n", encoding="utf-8", newline="\n")
     result: dict[str, object] = {
         "dataset": "user_canonical_500",
         "source": source_metadata,
         "audit": audit,
-        "master_path": str(master_path),
+        "normalization_audit": normalization_audit,
+        "master_path": master_path.resolve().relative_to(ROOT).as_posix() if master_path.resolve().is_relative_to(ROOT) else master_path.name,
         "master_sha256": dataset_hash,
-        "lock_path": str(lock_path),
+        "lock_path": lock_path.resolve().relative_to(ROOT).as_posix() if lock_path.resolve().is_relative_to(ROOT) else lock_path.name,
         "generated_questions": 0,
         "generated_answers": 0,
     }
     audit_path.parent.mkdir(parents=True, exist_ok=True)
-    audit_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    audit_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return result
 
 

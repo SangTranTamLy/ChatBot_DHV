@@ -615,8 +615,12 @@ def _extract_scores(normalized: str) -> tuple[dict[str, object], dict[str, objec
     if subjects:
         scores["thpt_subjects"] = subjects
 
-    dgnl = _DGNL_SCORE_RE.search(normalized)
-    dgnl_before = _DGNL_SCORE_BEFORE_RE.search(normalized)
+    # A nearby admission year ("ĐGNL năm 2026") is not a student score.
+    # Preserve real score expressions elsewhere in the same question.
+    dgnl = next((match for match in _DGNL_SCORE_RE.finditer(normalized)
+                 if not _YEAR_RE.fullmatch(match.group(1))), None)
+    dgnl_before = next((match for match in _DGNL_SCORE_BEFORE_RE.finditer(normalized)
+                        if not _YEAR_RE.fullmatch(match.group(1))), None)
     if dgnl:
         scores["dgnl"] = _number(dgnl.group(1))
     elif dgnl_before:
@@ -1697,11 +1701,14 @@ def _is_single_fee_question(normalized: str) -> bool:
     amount payable, not a separate scholarship overview.
     """
 
-    if not any(word in normalized for word in _FEE_WORDS):
+    if not any(word in normalized for word in _FEE_WORDS) and not analyze_fee_request(normalized).is_fee_request:
         return False
     if is_cash_payment_request(normalized):
         # Paying in person is an enrollment-procedure question (where/when).
         return False
+    if "hoc phi" in normalized and _has_supplementary_marker(normalized) and not _has_other_topic_clause(normalized):
+        # Tuition for a supplementary intake is not the application fee.
+        return True
     if "hoc phi" in normalized and any(word in normalized for word in _TUITION_PAYMENT_WORDS):
         # Paying tuition (channel, bank account) is one fee question, even if
         # "tài khoản" or "chuyển khoản" also look like contact words.
@@ -1845,7 +1852,7 @@ def _multi_issue_intents(normalized: str, entities: Mapping[str, object]) -> tup
         for marker in ("nop ho so", "du dieu kien", "nguong", "diem san")
     )
     has_documents = (
-        (any(term in normalized for term in ("ho so", "giay to")) or ("thu tuc" in normalized and (
+        (enrollment_request(normalized) == "documents" or any(term in normalized for term in ("ho so", "giay to")) or ("thu tuc" in normalized and (
             "nhap hoc" not in normalized or any(x in normalized for x in ("can chuan bi", "can gi", "gom"))
         )))
         and not score_eligibility
@@ -2972,6 +2979,10 @@ def _classify_intent_rules(normalized: str, entities: dict[str, object], state: 
         return "OUT_OF_SCOPE"
     if _is_single_fee_question(normalized):
         # "Các khoản phải đóng khi nhập học" is a fee-table question.
+        entities["score_type"] = None
+        entities["score_query_type"] = None
+        if str(entities.get("request_type") or "").startswith("supplementary_"):
+            entities["request_type"] = ""
         return "HOI_HOC_PHI"
     if entities.get("request_type") == "cash_payment":
         return "HOI_NHAP_HOC"
@@ -3066,6 +3077,8 @@ def _classify_intent_rules(normalized: str, entities: dict[str, object], state: 
         return "HOI_LICH_TUYEN_SINH"
     if entities.get("request_type") == "submission_mode":
         return "HOI_NHAP_HOC"
+    if entities.get("request_type") == "documents":
+        return "HOI_HO_SO"
     if entities.get("request_type") == "enrollment_location":
         return "HOI_NHAP_HOC"
     if issue_intents == ("HOI_DANG_KY_XET_TUYEN",):

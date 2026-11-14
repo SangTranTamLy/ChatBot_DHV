@@ -17,17 +17,16 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
-from typing import Any, Mapping
+from typing import TYPE_CHECKING, Any, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evaluation.run_evaluation import EvidenceEchoLLM, OfflineCorpusStore  # noqa: E402
-from src.chatbot.rag_chain import ask_chatbot  # noqa: E402
-from src.config.settings import settings  # noqa: E402
-from src.ingestion.loader import load_verified_documents  # noqa: E402
-from src.ingestion.splitter import split_documents  # noqa: E402
-from src.retrieval.retriever import DHVRetriever  # noqa: E402
+from src.data_quality import audit_normalized_rows
+
+if TYPE_CHECKING:
+    from evaluation.run_evaluation import EvidenceEchoLLM
+    from src.retrieval.retriever import DHVRetriever
 
 
 DATA_DIR = ROOT / "data" / "evaluation"
@@ -54,6 +53,7 @@ def load_rows(path: Path = MASTER) -> list[dict[str, object]]:
 
 
 def dataset_audit(rows: list[dict[str, object]]) -> dict[str, object]:
+    normalization = audit_normalized_rows(rows)
     ids = [str(row.get("id") or "") for row in rows]
     questions = [fold(row.get("question")) for row in rows]
     lock_matches = (
@@ -82,6 +82,7 @@ def dataset_audit(rows: list[dict[str, object]]) -> dict[str, object]:
         "duplicate_questions": duplicate_questions,
         "missing_fields": missing_fields,
         "lock_matches": lock_matches,
+        "normalization": normalization,
         "valid": (
             len(rows) == 500
             and ids == expected_ids
@@ -90,19 +91,19 @@ def dataset_audit(rows: list[dict[str, object]]) -> dict[str, object]:
             and not duplicate_questions
             and not missing_fields
             and lock_matches
+            and normalization["valid"]
         ),
     }
 
 
 def setup_runtime() -> tuple[DHVRetriever, dict[str, object]]:
+    from evaluation.run_evaluation import _retriever
+    from src.config.settings import settings
+    from src.ingestion.loader import load_verified_documents
+    from src.ingestion.splitter import split_documents
     load_result = load_verified_documents(ROOT / "data" / "processed")
     chunks = tuple(split_documents(load_result.documents))
-    OfflineCorpusStore.chunks = chunks
-    retriever = DHVRetriever(
-        settings_obj=settings,
-        store_factory=OfflineCorpusStore,
-        embedding_factory=lambda **_: object(),
-    )
+    retriever = _retriever(settings_obj=settings)
     return retriever, {
         **load_result.stats.as_dict(),
         "chunks_indexed_for_evaluation": len(chunks),
@@ -125,8 +126,10 @@ def _selected_evidence_count(result: Mapping[str, object]) -> int:
 
 
 def evaluate_row(row: Mapping[str, object], retriever: DHVRetriever, llm: EvidenceEchoLLM) -> dict[str, object]:
-    question = str(row.get("question") or "")
-    reference = str(row.get("reference_answer") or "")
+    from src.chatbot.rag_chain import ask_chatbot
+    normalized = row.get("normalized") or row
+    question = str(normalized.get("question") or "")
+    reference = str(normalized.get("reference_answer") or "")
     reference_tokens = set(fold(reference).split())
     try:
         result = ask_chatbot(question, retriever=retriever, llm=llm)
@@ -205,6 +208,7 @@ def main() -> None:
     results: list[dict[str, object]] = []
     runtime_stats: dict[str, object] = {}
     if not args.skip_e2e:
+        from evaluation.run_evaluation import EvidenceEchoLLM
         retriever, runtime_stats = setup_runtime()
         llm = EvidenceEchoLLM()
         results = [evaluate_row(row, retriever, llm) for row in rows]
@@ -220,6 +224,7 @@ def main() -> None:
         "reference_number_recall": round(mean(float(row.get("reference_number_recall", 0.0)) for row in results), 4) if results else None,
         "evidence_selected_rate": round(mean(bool(row.get("selected_evidence_count")) for row in results), 4) if results else None,
         "evaluation_status": "DATASET_VALIDATED" if args.skip_e2e else "EVALUATED",
+        "generation_backend": "not_run" if args.skip_e2e else "deterministic_evidence_echo_for_offline_contract_only",
         "reference_answer_policy": "reference_answer is copied from the workbook; no generated answer replaces it",
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)

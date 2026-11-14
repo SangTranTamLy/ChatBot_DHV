@@ -1018,6 +1018,7 @@ def _evidence_enrollment_answer(analysis: QueryAnalysis, evidence: Any) -> str |
         checklist_lines, checklist_note = _document_text_enrollment_checklist(chunks, target_year)
         if named_document_condition and checklist_lines:
             requested_aliases = (
+                ("thu moi nhap hoc",),
                 ("giay chung nhan ket qua thi",),
                 ("hoc ba",),
                 ("can cuoc cong dan", "can cuoc", "cccd"),

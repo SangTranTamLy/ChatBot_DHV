@@ -1,0 +1,10 @@
+# Byte-hashed datasets must be identical in Windows clones and GitHub ZIPs.
+data/evaluation/*.jsonl text eol=lf
+data/evaluation/*.json text eol=lf
+data/evaluation/*.lock text eol=lf
+evaluation/review_200/*.jsonl text eol=lf
+
+*.pdf binary
+*.xlsx binary
+*.bin binary
+*.sqlite3 binary

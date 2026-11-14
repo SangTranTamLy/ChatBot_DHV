@@ -9,6 +9,7 @@ Chạy: ``python scripts/build_review_200.py`` rồi
 from __future__ import annotations
 
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -24,8 +25,20 @@ def _records(prefix: str) -> list[dict]:
 
 def build() -> list[dict]:
     cases: list[dict] = []
+    provenance: dict[str, list[dict]] = {}
+    manifest = json.loads((ROOT / "data/raw/manifest.json").read_text(encoding="utf-8"))
+    for entry in manifest["documents"]:
+        path = ROOT / entry["raw_file"]
+        provenance.setdefault(entry["category"], []).append({
+            "raw_file": entry["raw_file"], "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "source_url": entry["source_url"],
+        })
 
-    def add(topic, question, intent, contains, *, category=(), forbidden=(), state=None):
+    def add(topic, question, intent, contains, *, category=(), forbidden=(), state=None,
+            conversation=(), family_id="", method="", record_type="", retrieval_entities=None):
+        # application thresholds are rendered into their own fact category;
+        # the source PDF also contains admission methods.
+        category = ["nguong_dau_vao" if cat == "phuong_thuc_xet_tuyen" and record_type == "application_threshold" else cat for cat in category]
         cases.append({
             "id": f"rv_{topic}_{sum(c['topic'] == topic for c in cases) + 1:03d}",
             "topic": topic,
@@ -37,6 +50,15 @@ def build() -> list[dict]:
             "expected_entities": {},
             "answer_contains": list(contains),
             "forbidden_claims": list(forbidden),
+            "conversation": list(conversation),
+            "family_id": family_id,
+            "expected_record_types": [record_type] if record_type else [],
+            "expected_methods": [method] if method else [],
+            "retrieval_entities": retrieval_entities or {},
+            "expected_evidence": {
+                "contains": list(contains) if category else [],
+                "provenance": [source for cat in (category or ["nganh_dao_tao"]) for source in provenance.get("phuong_thuc_xet_tuyen" if cat == "nguong_dau_vao" else cat, [])],
+            },
         })
 
     majors = [r for r in _records("02") if r["record_type"] == "major"]
@@ -94,17 +116,20 @@ def build() -> list[dict]:
     special = {r["major_name"].lower(): r["raw_value"] for r in thresholds if r.get("major_name")}
     for name in names:
         add("diem_san", f"Điểm sàn ngành {name} theo điểm thi tốt nghiệp THPT năm 2026 là bao nhiêu?",
-            "HOI_NGUONG_DAU_VAO", [special.get(name.lower(), general["thpt"])], category=["phuong_thuc_xet_tuyen"])
+            "HOI_NGUONG_DAU_VAO", [special.get(name.lower(), general["thpt"])], category=["phuong_thuc_xet_tuyen"],
+            method="thpt", record_type="application_threshold")
     for name in [n for n in names if n.lower() not in special][:10]:
         add("diem_san", f"Ngưỡng nhận hồ sơ ngành {name} theo điểm đánh giá năng lực là bao nhiêu?",
-            "HOI_NGUONG_DAU_VAO", [general["dgnl"]], category=["phuong_thuc_xet_tuyen"])
+            "HOI_NGUONG_DAU_VAO", [general["dgnl"]], category=["phuong_thuc_xet_tuyen"],
+            method="dgnl", record_type="application_threshold")
     supplementary = {}
     for r in _records("05"):
         if r["record_type"] == "supplementary_threshold" and r["method"] == "thpt" and r.get("major_name"):
             supplementary.setdefault(r["major_name"], r["raw_value"])
     for name, value in list(supplementary.items())[:10]:
         add("diem_san", f"Điểm sàn xét tuyển bổ sung ngành {name} theo điểm thi THPT là bao nhiêu?",
-            "HOI_XET_TUYEN_BO_SUNG", [value], category=["xet_tuyen_bo_sung"])
+            "HOI_XET_TUYEN_BO_SUNG", [value], category=["xet_tuyen_bo_sung"],
+            method="thpt", record_type="supplementary_threshold", retrieval_entities={"major_name": name})
 
     # 4. Điểm trúng tuyển (30)
     scores: dict[str, dict[str, str]] = {}
@@ -115,7 +140,8 @@ def build() -> list[dict]:
     for name, by_method in list(scores.items())[:10]:
         for method, label in labels.items():
             add("diem", f"Điểm trúng tuyển đợt 1 ngành {name} xét theo {label} năm 2026 là bao nhiêu?",
-                "HOI_DIEM_TRUNG_TUYEN", [by_method[method]], category=["diem_trung_tuyen"])
+                "HOI_DIEM_TRUNG_TUYEN", [by_method[method]], category=["diem_trung_tuyen"],
+                method=method, record_type="admission_score", retrieval_entities={"major_name": name})
 
     # 5. Thủ tục nhập học (30)
     for question, intent, contains in (
@@ -141,7 +167,7 @@ def build() -> list[dict]:
         ("Nhập học trực tuyến thực hiện trên hệ thống nào?", "HOI_NHAP_HOC", ["UniZone"]),
         ("Em có thể nhập học online không?", "HOI_NHAP_HOC", ["UniZone"]),
         ("Thí sinh trúng tuyển cần làm gì tiếp theo?", "HOI_NHAP_HOC", ["xác nhận nhập học"]),
-        ("Hạn xác nhận nhập học trên cổng của Bộ Giáo dục là khi nào?", "HOI_LICH_TUYEN_SINH", ["21/8/2026"]),
+        ("Hạn xác nhận nhập học trên cổng của Bộ Giáo dục là khi nào?", "HOI_NHAP_HOC", ["21/8/2026"]),
         ("Xác nhận nhập học trước ngày nào để hưởng ưu đãi cao nhất?", "HOI_NHAP_HOC", ["13/8/2026"]),
         ("Ngày tựu trường của tân sinh viên DHV là ngày nào?", "HOI_NHAP_HOC", ["03/9/2026"]),
         ("Khi nào tân sinh viên K2026 tựu trường?", "HOI_NHAP_HOC", ["03/9/2026"]),
@@ -151,21 +177,24 @@ def build() -> list[dict]:
         ("Office 365 tặng tân sinh viên dùng được bao lâu?", "HOI_NHAP_HOC", ["01 năm"]),
         ("Sau khi nhập học có được cấp mã số sinh viên không?", "HOI_NHAP_HOC", ["mã số sinh viên"]),
     ):
-        add("nhap_hoc", question, intent, contains, category=["ho_so"])
+        add("nhap_hoc", question, intent, contains, category=["lich_tuyen_sinh" if intent == "HOI_LICH_TUYEN_SINH" else "ho_so"])
 
     # 6. Hội thoại hỗn hợp (20): câu hỏi nối tiếp dựa vào ngành ở lượt trước
     codes = {m["major_name"].lower(): m["major_code"] for m in majors}
     for name in ("Công nghệ thông tin", "Marketing", "Luật", "Quản trị kinh doanh", "Thương mại điện tử"):
-        state = {"current_major": name, "current_year": 2026, "previous_intent": "HOI_NGANH", "turn_count": 1}
+        context = [{"question": f"Mã ngành {name} của DHV là gì?", "answer_contains": [codes[name.lower()]]}]
+        family = "dialogue_" + codes[name.lower()]
         score = next(v for k, v in scores.items() if k.lower() == name.lower())["thpt"]
         add("hoi_thoai", "Còn học phí ngành này thì sao?", "HOI_HOC_PHI", [money("tuition_per_credit_vnd")],
-            category=["hoc_phi"], state=state)
+            category=["hoc_phi"], conversation=context, family_id=family)
         add("hoi_thoai", "Điểm trúng tuyển ngành này theo điểm thi THPT là bao nhiêu?", "HOI_DIEM_TRUNG_TUYEN",
-            [score], category=["diem_trung_tuyen"], state=state)
+            [score], category=["diem_trung_tuyen"], conversation=context, family_id=family,
+            method="thpt", record_type="admission_score", retrieval_entities={"major_name": name})
         add("hoi_thoai", "Thế điểm sàn ngành đó theo điểm thi THPT là bao nhiêu?", "HOI_NGUONG_DAU_VAO",
-            [special.get(name.lower(), general["thpt"])], category=["phuong_thuc_xet_tuyen"], state=state)
+            [special.get(name.lower(), general["thpt"])], category=["phuong_thuc_xet_tuyen"], conversation=context,
+            family_id=family, method="thpt", record_type="application_threshold")
         add("hoi_thoai", "Mã ngành đó là gì?", "HOI_NGANH", [codes[name.lower()]],
-            category=["nganh_dao_tao"], state=state)
+            category=["nganh_dao_tao"], conversation=context, family_id=family)
     return cases
 
 
@@ -175,13 +204,16 @@ def main() -> None:
     assert counts == QUOTA, counts
     assert len({c["id"] for c in cases}) == len(cases) == 200
     OUT.mkdir(parents=True, exist_ok=True)
-    # Holdout 20%: mỗi câu thứ 5 trong từng chủ đề, để hai phần cùng cơ cấu.
+    # Keep all four questions of one dialogue family in the same split.
+    dialogue_families = list(dict.fromkeys(c["family_id"] for c in cases if c["topic"] == "hoi_thoai"))
+    held_out_family = dialogue_families[-1]
     splits = {"dev": [], "holdout": []}
     for case in cases:
-        splits["holdout" if int(case["id"][-3:]) % 5 == 0 else "dev"].append(case)
+        held_out = case["family_id"] == held_out_family if case["topic"] == "hoi_thoai" else int(case["id"][-3:]) % 5 == 0
+        splits["holdout" if held_out else "dev"].append(case)
     for name, rows in splits.items():
         (OUT / f"{name}.jsonl").write_text(
-            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8"
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8", newline="\n"
         )
     print(counts, {name: len(rows) for name, rows in splits.items()}, file=sys.stderr)
 

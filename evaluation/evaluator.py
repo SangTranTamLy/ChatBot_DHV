@@ -68,6 +68,12 @@ class EvaluationCase:
     answer_contains: tuple[str, ...] = ()
     forbidden_claims: tuple[str, ...] = ()
     evidence_provenance: tuple[Mapping[str, object], ...] = ()
+    topic: str = ""
+    family_id: str = ""
+    conversation: tuple[Mapping[str, object], ...] = ()
+    expected_record_types: tuple[str, ...] = ()
+    expected_methods: tuple[str, ...] = ()
+    retrieval_entities: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_mapping(cls, value: Mapping[str, object]) -> "EvaluationCase":
@@ -110,6 +116,12 @@ class EvaluationCase:
             answer_contains=answer_contains,
             forbidden_claims=_string_tuple(value.get("forbidden_claims")),
             evidence_provenance=provenance_items,
+            topic=str(value.get("topic") or ""),
+            family_id=str(value.get("family_id") or ""),
+            conversation=tuple(dict(turn) for turn in value.get("conversation", ()) if isinstance(turn, Mapping)),
+            expected_record_types=_string_tuple(value.get("expected_record_types")),
+            expected_methods=_string_tuple(value.get("expected_methods")),
+            retrieval_entities=dict(value.get("retrieval_entities") or {}),
         )
 
     @property
@@ -125,6 +137,12 @@ class EvaluationCase:
             "expected_status": self.expected_status,
             "expected_category": list(self.expected_categories),
             "expected_entities": dict(self.expected_entities),
+            "topic": self.topic,
+            "family_id": self.family_id,
+            "conversation": [dict(turn) for turn in self.conversation],
+            "expected_record_types": list(self.expected_record_types),
+            "expected_methods": list(self.expected_methods),
+            "retrieval_entities": dict(self.retrieval_entities),
             "expected_evidence": {
                 "categories": list(self.expected_categories),
                 "contains": list(self.evidence_contains),
@@ -286,7 +304,21 @@ def validate_dataset(
         raise ValueError(
             f"Expected an exact 80/20 split, got dev={len(dev)}, holdout={len(holdout)}"
         )
-    project_root = Path(dataset_dir).resolve().parent
+    dev_families = {case.family_id for case in dev if case.family_id}
+    holdout_families = {case.family_id for case in holdout if case.family_id}
+    if dev_families & holdout_families:
+        raise ValueError("Conversation families must not overlap dev and holdout")
+    for case in all_cases:
+        if not case.question:
+            raise ValueError(f"Evaluation case {case.case_id!r} has an empty question")
+        if any(not str(turn.get("question") or "").strip() for turn in case.conversation):
+            raise ValueError(f"Evaluation case {case.case_id!r} has an empty conversation turn")
+    # review_200 lives one level below evaluation; provenance is always
+    # relative to the repository, never to the split directory.
+    project_root = next(
+        (parent for parent in Path(dataset_dir).resolve().parents if (parent / "data" / "raw").is_dir()),
+        Path(dataset_dir).resolve().parent,
+    )
     verified_sources: dict[str, str] = {}
     for case in all_cases:
         for source in case.evidence_provenance:
@@ -321,7 +353,9 @@ def validate_dataset(
         "dev_ids": [case.case_id for case in dev],
         "holdout_ids": [case.case_id for case in holdout],
         "disjoint": True,
-        "holdout_policy": "report_only_not_used_for_tuning",
+        "retrieval_gold_cases": sum(case.has_retrieval_gold for case in all_cases),
+        "conversation_cases": sum(bool(case.conversation) for case in all_cases),
+        "holdout_policy": "fixed_regression_split_not_an_unseen_independent_benchmark",
         "provenance": {
             "verified_sources": len(verified_sources),
             "sha256_by_file": dict(sorted(verified_sources.items())),
@@ -359,10 +393,14 @@ def _content(document: object) -> str:
 
 
 def _document_matches_category(document: object, case: EvaluationCase) -> bool:
-    if not case.expected_categories:
-        return True
-    category = str(_metadata(document).get("category") or "")
-    return category in case.expected_categories
+    metadata = _metadata(document)
+    category = str(metadata.get("category") or "")
+    return (
+        (not case.expected_categories or category in case.expected_categories)
+        and (not case.expected_record_types or metadata.get("record_type") in case.expected_record_types)
+        and (not case.expected_methods or metadata.get("method") in case.expected_methods)
+        and all(_fold(metadata.get(key)) == _fold(expected) for key, expected in case.retrieval_entities.items())
+    )
 
 
 def _document_is_relevant(document: object, case: EvaluationCase) -> bool:
@@ -460,6 +498,8 @@ def evaluate_retrieval(
             per_case.append(calculate_retrieval_metrics(case, retrieve(case), top_k=top_k))
         except Exception as exc:  # pragma: no cover - defensive report boundary
             errors.append({"case_id": case.case_id, "error": str(exc)})
+            # A failed lookup is a miss, not a case to drop from the denominator.
+            per_case.append(calculate_retrieval_metrics(case, (), top_k=top_k))
     return {
         "top_k": max(1, int(top_k)),
         "cases": per_case,
@@ -489,7 +529,8 @@ def score_answer_case(
     forbidden_hits = [term for term in case.forbidden_claims if _claim_matches(term, answer)]
     status_correct = status == case.expected_status
     content_correct = len(required_hits) == len(case.answer_contains) and not forbidden_hits
-    answer_correct = status_correct and content_correct
+    setup_passed = _answer_value(result, "conversation_setup_passed", True) is True
+    answer_correct = status_correct and content_correct and bool(answer.strip()) and setup_passed
 
     question_overlap = _tokens(case.question) & _tokens(answer)
     relevance = bool(status_correct and (question_overlap or required_hits or case.expected_status != "ok"))
@@ -513,6 +554,7 @@ def score_answer_case(
         "expected_status": case.expected_status,
         "actual_status": status,
         "status_correct": status_correct,
+        "conversation_setup_passed": setup_passed,
         "required_hits": required_hits,
         "required_count": len(case.answer_contains),
         "forbidden_hits": forbidden_hits,
@@ -557,9 +599,14 @@ def evaluate_answers(
     errors: list[dict[str, str]] = []
     for case in cases:
         try:
-            per_case.append(score_answer_case(case, answer(case)))
+            result = answer(case)
+            runtime_error = _answer_value(result, "runtime_error", None)
+            if runtime_error:
+                errors.append({"case_id": case.case_id, "error": str(runtime_error)})
+            per_case.append(score_answer_case(case, result))
         except Exception as exc:  # pragma: no cover - defensive report boundary
             errors.append({"case_id": case.case_id, "error": str(exc)})
+            per_case.append(score_answer_case(case, {"status": "error", "answer": ""}))
     return {"cases": per_case, "metrics": aggregate_answer_metrics(per_case), "errors": errors}
 
 
@@ -568,8 +615,13 @@ def evaluate_intents(
     predict: Callable[[EvaluationCase], str],
 ) -> dict[str, object]:
     per_case: list[dict[str, object]] = []
+    errors: list[dict[str, str]] = []
     for case in cases:
-        actual = str(predict(case) or "")
+        try:
+            actual = str(predict(case) or "")
+        except Exception as exc:
+            actual = "ERROR"
+            errors.append({"case_id": case.case_id, "error": str(exc)})
         per_case.append(
             {
                 "case_id": case.case_id,
@@ -580,6 +632,7 @@ def evaluate_intents(
         )
     return {
         "cases": per_case,
+        "errors": errors,
         "metrics": {
             "accuracy": round(
                 mean(bool(item["correct"]) for item in per_case), 4

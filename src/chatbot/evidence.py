@@ -471,7 +471,11 @@ def select_evidence_documents(
                 if folded and folded in folded_subset
             ]
             selection_reason = "entity_row_match"
-            row_selected_by_category.add(category)
+            # An extracted summary row is still the only catalogue evidence
+            # when retrieval found no individual major record. It must not
+            # count as a more specific row and subsequently shadow itself.
+            if metadata.get("record_type") != "major_catalog_summary":
+                row_selected_by_category.add(category)
             row_selected_with_score_mapping = row_selected_with_score_mapping or any(
                 key in metadata
                 for key in (

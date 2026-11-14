@@ -31,8 +31,13 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+*.egg-info/
+build/
+dist/
 
-# data/processed/ và chroma_db/ được commit để bản clone chạy test và chatbot ngay.
+# data/processed/ là dữ liệu tái dựng; chroma_db/ đã tracked chỉ là index tham khảo cũ.
+# Index mới của mỗi máy nằm trong storage/chroma_db; không thêm segment runtime vào Git.
+/chroma_db/*/
 # Các bản staging/backup sinh khi build thì không.
 data/.processed.*/
 .chroma_db.*/

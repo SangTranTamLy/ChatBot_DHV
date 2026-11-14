@@ -1272,18 +1272,18 @@ def _score_mapping_failure(
     else:
         typed_facts = [fact for fact in typed_facts if not fact.get("major_name")] or typed_facts
 
-    # A method-specific threshold question is a closed lookup for that method;
+    # A method-specific score question is a closed lookup for that method;
     # requiring the answer to enumerate every other method creates a false
     # rejection (for example, a THPT query whose selected evidence also contains
     # the generic ĐGNL threshold). Keep the requested-method evidence mapping
     # strict, and do not silently fall back to a different method.
     requested_method = str(entities.get("admission_method") or "").strip()
-    if score_type in {"application_threshold", "supplementary_threshold"} and requested_method in {"thpt", "hoc_ba", "dgnl"}:
+    if requested_method in {"thpt", "hoc_ba", "dgnl"}:
         requested_facts = [
             fact for fact in typed_facts if str(fact.get("method") or "") == requested_method
         ]
         if not requested_facts:
-            return "missing_threshold_mapping"
+            return "missing_admission_score" if score_type == "admission_score" else "missing_threshold_mapping"
         typed_facts = requested_facts
 
     expected_by_method: dict[str, set[str]] = {}
@@ -1306,6 +1306,14 @@ def _score_mapping_failure(
                 return "wrong_threshold_mapping"
         return ""
     if score_type == "admission_score":
+        if requested_method in {"thpt", "hoc_ba", "dgnl"}:
+            actual = _extract_method_value(answer, requested_method)
+            allowed = {_number_token(value) for value in expected_by_method.get(requested_method, set())}
+            if actual is None:
+                return "missing_admission_mapping"
+            if _number_token(actual) not in allowed:
+                return "wrong_admission_mapping"
+            return ""
         values = {str(fact.get("raw_value")) for fact in typed_facts}
         if not any(_contains_numeric_literal(answer, value) for value in values):
             return "missing_admission_score"
@@ -1511,24 +1519,12 @@ def _extract_method_value(answer: str, method: str) -> str | None:
     """
 
     label = _METHOD_LABELS[method]
+    # Decimal punctuation belongs to the value: 22,5 must not become 22
+    # (or 5 when the number precedes the method label).
+    boundaries = [match.start() for match in re.finditer(r"[;\n]|(?<!\d)[,.]|[,.](?!\d)", answer)]
     for label_match in re.finditer(label, answer, re.IGNORECASE):
-        left = max(
-            answer.rfind(",", 0, label_match.start()),
-            answer.rfind(";", 0, label_match.start()),
-            answer.rfind("\n", 0, label_match.start()),
-            _last_sentence_boundary(answer, label_match.start()),
-        )
-        right_candidates = [
-            position
-            for position in (
-                answer.find(",", label_match.end()),
-                answer.find(";", label_match.end()),
-                answer.find("\n", label_match.end()),
-                _next_sentence_boundary(answer, label_match.end()),
-            )
-            if position >= 0
-        ]
-        right = min(right_candidates, default=len(answer))
+        left = max((position for position in boundaries if position < label_match.start()), default=-1)
+        right = min((position for position in boundaries if position >= label_match.end()), default=len(answer))
         segment_start = left + 1
         segment = answer[segment_start:right]
         label_start = max(0, label_match.start() - segment_start)
@@ -1552,19 +1548,6 @@ def _usable_value_tokens(text: str) -> list[str]:
             continue
         values.append(candidate)
     return values
-
-
-def _last_sentence_boundary(text: str, end: int) -> int:
-    positions = [
-        match.start()
-        for match in re.finditer(r"(?<!\d)\.|\.(?!\d)", text[:end])
-    ]
-    return max(positions, default=-1)
-
-
-def _next_sentence_boundary(text: str, start: int) -> int:
-    match = re.search(r"(?<!\d)\.|\.(?!\d)", text[start:])
-    return start + match.start() if match else -1
 
 
 def _fold_text(text: str) -> str:

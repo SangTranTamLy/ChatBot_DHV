@@ -9,10 +9,10 @@ from urllib.parse import parse_qs
 
 import httpx
 from supabase import create_client
-from supabase.lib.client_options import SyncClientOptions
 
 from src.supabase_auth import (
     AuthServiceError,
+    _client_options,
     login_user,
     register_user,
     request_password_recovery,
@@ -49,11 +49,7 @@ class SupabaseHttpContractTests(TestCase):
     def _make_client(self, url: str, key: str):
         http_client = httpx.Client(transport=self.transport)
         self.addCleanup(http_client.close)
-        options = SyncClientOptions(
-            auto_refresh_token=False,
-            persist_session=False,
-            httpx_client=http_client,
-        )
+        options = _client_options(httpx_client=http_client)
         return create_client(url, key, options=options)
 
     @staticmethod

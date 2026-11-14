@@ -963,7 +963,10 @@ def ask_chatbot(
                 trace["answer_plan"] = answer_plan.to_dict()
                 trace["planner_mode"] = answer_plan.mode
                 trace["final_status"] = "ok"
-                return finish(validated, answer_plan)
+                # The formatter has already bound each verified score to its
+                # major, score type and admission method. A prose rewrite can
+                # silently move a THPT value onto the transcript method.
+                return finish(validated, answer_plan, skip_composer=True)
         if "deterministic_validation" not in trace:
             trace["deterministic_validation"] = {
                 "status": "no_data",
@@ -1036,6 +1039,18 @@ def ask_chatbot(
         return no_data()
 
     if analysis.intent == "SCHOOL_INFO":
+        directory_answer = _evidence_directory_answer(analysis, evidence)
+        if directory_answer:
+            # A verified directory proves the unit exists. Rewriting that
+            # narrow fact can negate it or invent a programme offering.
+            answer_plan = plan_answer(analysis, evidence=evidence, deterministic=True)
+            trace["deterministic_branch"] = "verified_school_unit"
+            trace["answer_plan"] = answer_plan.to_dict()
+            return finish({
+                "answer": directory_answer,
+                "sources": [dict(source) for source in evidence.sources],
+                "status": "ok",
+            }, answer_plan, skip_composer=True)
         normalized_q = normalize_question(analysis.normalized_question)
         asks_faculty = any(m in normalized_q for m in ("khoa", "cac khoa", "bao nhieu khoa", "may khoa"))
         if _is_generic_school_overview_request(analysis) and not asks_faculty:
@@ -1104,7 +1119,7 @@ def ask_chatbot(
             analysis,
             evidence,
             target_year=settings_obj.target_year,
-        ) or _evidence_directory_answer(analysis, evidence)
+        )
         if overview_answer:
             answer_plan = plan_answer(
                 analysis,
@@ -1328,6 +1343,8 @@ def ask_chatbot(
                 skip_composer=bool(
                     (enrollment_answer and analysis.intent in {"HOI_NHAP_HOC", "HOI_HO_SO"})
                     or deterministic_scholarship_range
+                    or supplementary_detail_question
+                    or (analysis.intent == "HOI_HOC_PHI" and trace.get("fee_coverage", {}).get("missing_topics"))
                 ),
             )
 

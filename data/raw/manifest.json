@@ -19,12 +19,15 @@
       "category": "diem_trung_tuyen",
       "data_role": "diem_trung_tuyen_dot_1",
       "source_url": "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-trung-tuyen-dai-hoc-he-chinh-quy-dot-1-nam-2026/",
-      "source_urls": ["https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-trung-tuyen-dai-hoc-he-chinh-quy-dot-1-nam-2026/"],
+      "source_urls": [
+        "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-trung-tuyen-dai-hoc-he-chinh-quy-dot-1-nam-2026/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "ab4fa9b69657a0c18ecc03dfe384cbc346b9eb59ef1da4cd4b21b95633271a39"
     },
     {
       "document_id": "nganh-va-chuong-trinh-dao-tao-dhv-2026",
@@ -34,12 +37,16 @@
       "category": "nganh_dao_tao",
       "data_role": "catalog",
       "source_url": "https://tuyensinh.dhv.edu.vn/",
-      "source_urls": ["https://tuyensinh.dhv.edu.vn/", "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-dhv-cong-bo-chinh-sach-hoc-bong-len-den-75-ty-dong/"],
+      "source_urls": [
+        "https://tuyensinh.dhv.edu.vn/",
+        "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-dhv-cong-bo-chinh-sach-hoc-bong-len-den-75-ty-dong/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "5db7866fa4846b2e411c1b07fa8b59712e736e48ac93811cee393121a3fe3d1e"
     },
     {
       "document_id": "dieu-kien-va-phuong-thuc-xet-tuyen-dhv-2026",
@@ -49,12 +56,16 @@
       "category": "phuong_thuc_xet_tuyen",
       "data_role": "admission_conditions_and_methods",
       "source_url": "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-san-xet-tuyen-nam-2026-trien-khai-quy-hoc-bong-75-ty-dong/",
-      "source_urls": ["https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-san-xet-tuyen-nam-2026-trien-khai-quy-hoc-bong-75-ty-dong/", "https://tuyensinh.dhv.edu.vn/"],
+      "source_urls": [
+        "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-cong-bo-diem-san-xet-tuyen-nam-2026-trien-khai-quy-hoc-bong-75-ty-dong/",
+        "https://tuyensinh.dhv.edu.vn/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "1051f327ecc163bd818dbc845438926b2c2b6f6a0a11a12b5f55d2c9e66d13a6"
     },
     {
       "document_id": "lich-tuyen-sinh-dot-1-dhv-2026",
@@ -64,12 +75,15 @@
       "category": "lich_tuyen_sinh",
       "data_role": "lich_tuyen_sinh_dot_1",
       "source_url": "https://tuyensinh.dhv.edu.vn/",
-      "source_urls": ["https://tuyensinh.dhv.edu.vn/"],
+      "source_urls": [
+        "https://tuyensinh.dhv.edu.vn/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "e66ad0b600b13cb6b0de7b1e721e975ff841bc97f1c9e9150f057c6795bd1446"
     },
     {
       "document_id": "xet-tuyen-bo-sung-dhv-2026",
@@ -79,12 +93,15 @@
       "category": "xet_tuyen_bo_sung",
       "data_role": "xet_tuyen_bo_sung",
       "source_url": "https://dhv.edu.vn/dhv-nhan-ho-so-xet-tuyen-bo-sung/",
-      "source_urls": ["https://dhv.edu.vn/dhv-nhan-ho-so-xet-tuyen-bo-sung/"],
+      "source_urls": [
+        "https://dhv.edu.vn/dhv-nhan-ho-so-xet-tuyen-bo-sung/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "553ada990f88822c2d8cc07eec592e452b45cc016d23ce1803f33c247e69f68a"
     },
     {
       "document_id": "ho-so-can-chuan-bi-khi-nhap-hoc-dhv-2026",
@@ -94,12 +111,15 @@
       "category": "ho_so",
       "data_role": "ho_so_nhap_hoc",
       "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
-      "source_urls": ["https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"],
+      "source_urls": [
+        "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "0ca34d03f2beb044b9b37339c52a5d5600d3d04bf19ea223a4afd53fcf9b6b17"
     },
     {
       "document_id": "thu-tuc-va-quyen-loi-nhap-hoc-dhv-2026",
@@ -109,12 +129,15 @@
       "category": "ho_so",
       "data_role": "thu_tuc_va_quyen_loi_nhap_hoc",
       "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
-      "source_urls": ["https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"],
+      "source_urls": [
+        "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "4f017ddae949f4dc6a4cc988ce756649f4371810fc81e888a05dd6ac1ad025f1"
     },
     {
       "document_id": "hoc-phi-va-khoan-thu-nhap-hoc-dhv-2026",
@@ -124,12 +147,15 @@
       "category": "hoc_phi",
       "data_role": "hoc_phi_nhap_hoc",
       "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
-      "source_urls": ["https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"],
+      "source_urls": [
+        "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "5b8f086015bdbe4aa0f160f39350ecd482cf28345dbd49dcae62ee0ffb3465c4"
     },
     {
       "document_id": "chinh-sach-hoc-bong-dhv-2026",
@@ -139,12 +165,15 @@
       "category": "hoc_bong",
       "data_role": "chinh_sach_hoc_bong",
       "source_url": "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-dhv-cong-bo-chinh-sach-hoc-bong-len-den-75-ty-dong/",
-      "source_urls": ["https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-dhv-cong-bo-chinh-sach-hoc-bong-len-den-75-ty-dong/"],
+      "source_urls": [
+        "https://dhv.edu.vn/truong-dai-hoc-hung-vuong-tp-ho-chi-minh-dhv-cong-bo-chinh-sach-hoc-bong-len-den-75-ty-dong/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "abe0265a97c8a0749f4929bfdc264b9076f33f01fa64488384f982bbbf285d1d"
     },
     {
       "document_id": "unibridge-ho-tro-tai-chinh-dhv-2026",
@@ -154,12 +183,16 @@
       "category": "hoc_bong",
       "data_role": "unibridge_ho_tro_tai_chinh",
       "source_url": "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
-      "source_urls": ["https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/", "https://dhv.edu.vn/category/co-hoi-hoc-bong/"],
+      "source_urls": [
+        "https://dhv.edu.vn/huong-dan-thu-tuc-nhap-hoc-dhv-2026-va-thong-tin-tu-van-vien-ho-tro-tan-sinh-vien/",
+        "https://dhv.edu.vn/category/co-hoi-hoc-bong/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "bcd01ba8fe41adbf7645640f122eff4372124dd28bad979819713468984bcf6d"
     },
     {
       "document_id": "moi-truong-hoc-tap-va-co-hoi-nghe-nghiep-dhv-2026",
@@ -169,12 +202,16 @@
       "category": "thong_tin_truong",
       "data_role": "moi_truong_hoc_tap_va_co_hoi_nghe_nghiep",
       "source_url": "https://tuyensinh.dhv.edu.vn/",
-      "source_urls": ["https://tuyensinh.dhv.edu.vn/", "https://dhv.edu.vn/gioi-thieu/"],
+      "source_urls": [
+        "https://tuyensinh.dhv.edu.vn/",
+        "https://dhv.edu.vn/gioi-thieu/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "48abac998906aa4daaaf70703245a8d30ba74aa6801b5ffd28316d07bdd29720"
     },
     {
       "document_id": "gioi-thieu-triet-ly-va-lich-su-dhv",
@@ -184,12 +221,16 @@
       "category": "thong_tin_truong",
       "data_role": "gioi_thieu_triet_ly_va_lich_su",
       "source_url": "https://dhv.edu.vn/gioi-thieu/lich-su-hinh-thanh/",
-      "source_urls": ["https://dhv.edu.vn/gioi-thieu/lich-su-hinh-thanh/", "https://dhv.edu.vn/gioi-thieu/"],
+      "source_urls": [
+        "https://dhv.edu.vn/gioi-thieu/lich-su-hinh-thanh/",
+        "https://dhv.edu.vn/gioi-thieu/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "3318b01d161d4f78f59949a11455f39d3710d75aa25196b90258447bfa100e0e"
     },
     {
       "document_id": "co-cau-to-chuc-va-lanh-dao-dhv",
@@ -199,12 +240,15 @@
       "category": "thong_tin_truong",
       "data_role": "co_cau_to_chuc_va_lanh_dao",
       "source_url": "https://dhv.edu.vn/gioi-thieu/co-cau-to-chuc/",
-      "source_urls": ["https://dhv.edu.vn/gioi-thieu/co-cau-to-chuc/"],
+      "source_urls": [
+        "https://dhv.edu.vn/gioi-thieu/co-cau-to-chuc/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "da47d670257cd8c7d099cce2c6a793599efeda37bd86d04a7c17cc952208b40a"
     },
     {
       "document_id": "hop-tac-quoc-te-va-doanh-nghiep-dhv",
@@ -214,12 +258,16 @@
       "category": "thong_tin_truong",
       "data_role": "hop_tac_quoc_te_va_doanh_nghiep",
       "source_url": "https://dhv.edu.vn/le-ky-ket-hop-tac-toan-dien-giua-dhv-voi-ngan-hang-shb/",
-      "source_urls": ["https://dhv.edu.vn/le-ky-ket-hop-tac-toan-dien-giua-dhv-voi-ngan-hang-shb/", "https://lan.dhv.edu.vn/news-event/news/hop-tac-quoc-te-co-hoi-vuon-xa-cho-sinh-vien-dhv"],
+      "source_urls": [
+        "https://dhv.edu.vn/le-ky-ket-hop-tac-toan-dien-giua-dhv-voi-ngan-hang-shb/",
+        "https://lan.dhv.edu.vn/news-event/news/hop-tac-quoc-te-co-hoi-vuon-xa-cho-sinh-vien-dhv"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "87464ee0d86213e170b5f43751468f6df7b330cae3c45f1ca043671a63e130e9"
     },
     {
       "document_id": "co-so-va-kenh-lien-he-dhv",
@@ -229,12 +277,15 @@
       "category": "co_so_lien_he",
       "data_role": "co_so_va_kenh_lien_he",
       "source_url": "https://dhv.edu.vn/",
-      "source_urls": ["https://dhv.edu.vn/"],
+      "source_urls": [
+        "https://dhv.edu.vn/"
+      ],
       "status": "verified",
       "verified": true,
       "source_type": "official_website",
       "document_type": "pdf",
-      "contains_unnecessary_pii": false
+      "contains_unnecessary_pii": false,
+      "sha256": "58b973d1051e9c774fbc600cf6199ab33025c5f99ced1f5416428d633513f407"
     }
   ]
 }

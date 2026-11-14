@@ -840,7 +840,7 @@ class TaskFGenerationTests(unittest.TestCase):
             llm=llm,
         )
         self.assertEqual(result["status"], "ok")
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)
         self.assertEqual(
             result["trace"]["deterministic_branch"],
             "application_threshold_lookup",

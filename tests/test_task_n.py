@@ -45,14 +45,14 @@ def _evidence(text: str, *, category: str = "hoc_phi"):
 
 
 class TaskNEvaluationTests(unittest.TestCase):
-    def test_dataset_is_disjoint_exact_80_20_and_holdout_is_report_only(self) -> None:
+    def test_dataset_is_disjoint_exact_80_20_and_labels_regression_scope(self) -> None:
         summary = validate_dataset(dataset_dir=PROJECT_ROOT / "evaluation")
 
         self.assertEqual(summary["total_cases"], 20)
         self.assertEqual(summary["dev_cases"], 16)
         self.assertEqual(summary["holdout_cases"], 4)
         self.assertTrue(summary["disjoint"])
-        self.assertEqual(summary["holdout_policy"], "report_only_not_used_for_tuning")
+        self.assertEqual(summary["holdout_policy"], "fixed_regression_split_not_an_unseen_independent_benchmark")
         self.assertEqual(summary["provenance"]["verified_sources"], 6)
 
     def test_date_and_score_markers_match_equivalent_published_formats(self) -> None:

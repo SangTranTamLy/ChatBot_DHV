@@ -2,7 +2,8 @@
   "dataset": "user_canonical_500",
   "source": {
     "source_file": "Nhóm 4_Thu_Thap_Q&A.xlsx",
-    "source_path": "C:\\Users\\Sang\\OneDrive\\Desktop\\ChatBot_DHV\\data\\evaluation\\raw\\Nhóm 4_Thu_Thap_Q&A.xlsx",
+    "source_path": "data/evaluation/raw/Nhóm 4_Thu_Thap_Q&A.xlsx",
+    "source_sha256": "59c458cb85285db746287f5885e49564b1d9f3a0bfaae1e0e65a5a22d3f813db",
     "worksheet": "Trang tính1",
     "header_row": 2,
     "physical_rows": 502
@@ -21,9 +22,23 @@
     "sequential_tt": true,
     "valid": true
   },
-  "master_path": "C:\\Users\\Sang\\OneDrive\\Desktop\\ChatBot_DHV\\data\\evaluation\\qa_master_500.jsonl",
-  "master_sha256": "e8d95c02b9f64e9572e10556939f9c6eae090487bebca71b9d9eb1814ceadb6d",
-  "lock_path": "C:\\Users\\Sang\\OneDrive\\Desktop\\ChatBot_DHV\\data\\evaluation\\qa_master_500.lock",
+  "normalization_audit": {
+    "schema_version": 1,
+    "total": 500,
+    "valid": true,
+    "errors": [],
+    "normalized_duplicates": {},
+    "source_kinds": {
+      "self_authored": 237,
+      "unresolved_local_document": 19,
+      "official_url": 244
+    },
+    "references_requiring_review": 500,
+    "policy": "format_normalization_is_not_factual_verification"
+  },
+  "master_path": "data/evaluation/qa_master_500.jsonl",
+  "master_sha256": "fa8205ec4b5a3abed1b9cd270e32f3b61be060538af882ad511a725fcfb19063",
+  "lock_path": "data/evaluation/qa_master_500.lock",
   "generated_questions": 0,
   "generated_answers": 0
 }
