@@ -465,7 +465,14 @@ def _has_unknown_named_institution(normalized: str) -> bool:
     return False
 
 
+_HUNG_VUONG_PHU_THO_ALIASES = (
+    "hung vuong phu tho",
+    "hung vuong o phu tho",
+    "hung vuong tai phu tho",
+)
+
 _EXTERNAL_ALIAS_DISPLAY = {
+    **dict.fromkeys(_HUNG_VUONG_PHU_THO_ALIASES, "Đại học Hùng Vương (Phú Thọ)"),
     # ``Bách Khoa`` is a well-known bare alias, but it does not identify DHV
     # and may refer to more than one institution.  Register the semantic
     # institution alias instead of allowing it to fall through to DHV's
@@ -518,7 +525,12 @@ def _school_mentions(normalized: str) -> tuple[list[str], bool, bool]:
         for marker in _DHV_SCOPE_ALIASES
     )
     bare_hung_vuong = _contains_scope_marker(normalized, "hung vuong")
-    ambiguous_hung_vuong = bare_hung_vuong and not explicit_dhv
+    # A location attached to the school name disambiguates it; the user's
+    # residence elsewhere in the question does not identify the school.
+    ambiguous_hung_vuong = bare_hung_vuong and not explicit_dhv and not any(
+        _contains_scope_marker(normalized, alias)
+        for alias in _HUNG_VUONG_PHU_THO_ALIASES
+    )
     if explicit_dhv:
         mentions.append("Trường Đại học Hùng Vương TP.HCM")
     elif ambiguous_hung_vuong:

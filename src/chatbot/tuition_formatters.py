@@ -92,6 +92,7 @@ _PRE_SCHOLARSHIP_MARKERS = (
     "chua ap dung hoc bong", "thay doi muc hoc phi", "lam thay doi", "so chua giam",
 )
 _PAYABLE_MARKERS = ("dong bao nhieu", "phai dong", "con dong", "can dong", "con lai", "so tien")
+_SUPPORT_MARKERS = ("ho tro", "giam", "mien", "hoc bong", "uu dai", "tro cap")
 _REQUIRED_FEE_ROWS = frozenset({"tuition_hki", "enrollment_fee", "learning_materials"})
 
 
@@ -331,7 +332,7 @@ def answer_fee_request(
         if _REQUIRED_FEE_ROWS.issubset(rows_by_key)
         else table.get("published_base_total")
     )
-    percent = re.search(r"\b(\d{1,3})\s*%", question)
+    percent = re.search(r"(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*%", question)
 
     if (
         per_credit and fee_request.credits and "bao nhieu tin chi" not in question
@@ -358,15 +359,43 @@ def answer_fee_request(
         return _fee_result(None, fee_request, missing={"credit_count"})
 
     if percent and tuition and "hoc phi" in question and any(marker in question for marker in _PAYABLE_MARKERS):
-        rate = int(percent.group(1))
+        rate_text = percent.group(1)
+        rate = float(rate_text.replace(",", "."))
         if 0 < rate <= 100:
-            support = tuition * rate // 100
             extras = _fee_rows_text([row for row in rows if row[0] != label_by_key["tuition_hki"]])
-            answer = (
-                f"Học phí chuẩn HK1 năm {year} là {_money(tuition)}. Hỗ trợ {rate}% tương đương "
-                f"{_money(support)}, nên phần học phí HK1 còn phải đóng là {_money(tuition - support)}. "
-                + (f"Các khoản thu khác được tính riêng: {extras}." if extras else "")
-            ).strip()
+            # A discount needs a support word right before the percentage, with only filler words
+            # between ("hỗ trợ đến 70%"); "học bổng nên đóng 100%" and "giảm còn 30%" are payable shares.
+            pct = re.escape(percent.group(0))
+            support_match = re.search(
+                r"(\w+\s+)?(\w+\s+)?\b(?:" + "|".join(_SUPPORT_MARKERS)
+                + r")\s+(?:(?:duoc|len|toi|den|muc|khoang)\s+){0,2}" + pct,
+                question,
+            )
+            negated = support_match is not None and any(
+                (word or "").strip() in {"khong", "chua"} for word in support_match.groups()
+            )
+            if re.search(r"\bda\s+(?:dong|nop|tra)\s+" + pct, question):
+                paid = round(tuition * rate / 100)
+                lead = (
+                    f"Học phí chuẩn HK1 năm {year} là {_money(tuition)}. Đã đóng {rate_text}% tương đương "
+                    f"{_money(paid)}, nên phần học phí HK1 còn phải đóng là {_money(tuition - paid)}. "
+                )
+            elif negated:
+                lead = (
+                    f"Không được hỗ trợ thì phải đóng đủ học phí chuẩn HK1 năm {year} là {_money(tuition)}. "
+                )
+            elif support_match and not re.search(r"\bcon\s+" + pct, question):
+                support = round(tuition * rate / 100)
+                lead = (
+                    f"Học phí chuẩn HK1 năm {year} là {_money(tuition)}. Hỗ trợ {rate_text}% tương đương "
+                    f"{_money(support)}, nên phần học phí HK1 còn phải đóng là {_money(tuition - support)}. "
+                )
+            else:
+                lead = (
+                    f"Học phí chuẩn HK1 năm {year} là {_money(tuition)}. Đóng {rate_text}% học phí "
+                    f"tương đương {_money(round(tuition * rate / 100))}. "
+                )
+            answer = (lead + (f"Các khoản thu khác được tính riêng: {extras}." if extras else "")).strip()
             return _fee_result(answer, fee_request, answered={"tuition", "other_fees", "total"})
 
     if "hoc bong" in question and "hoc phi" in question and any(marker in question for marker in _PRE_SCHOLARSHIP_MARKERS):
@@ -381,11 +410,19 @@ def answer_fee_request(
         )
         return _fee_result(answer, fee_request, answered={"tuition", "scholarship"})
 
+    if "co phai" in question and "tin chi" in question and asked_amount and per_credit:
+        # Confirm a per-credit price against the per-credit rate, not the semester total.
+        lead = "Đúng." if asked_amount == int(per_credit) else "Không."
+        answer = f"{lead} Học phí năm {year} của DHV là {_money(int(per_credit))}/tín chỉ."
+        return _fee_result(answer, fee_request, answered={"tuition"})
+
     relation_question = any(marker in question for marker in ("co nam trong", "nam trong", "toan bo", "co phai"))
     if relation_question and tuition is not None and base_total is not None:
         extras = _fee_rows_text([row for row in rows if row[0] != label_by_key["tuition_hki"]])
+        # "Có phải là 12,5 triệu không?" confirms an amount, so the lead depends on that amount.
+        lead = "Đúng." if "co phai" in question and asked_amount == tuition else "Không."
         answer = (
-            f"Không. Theo bảng phí học kỳ I năm {year} của DHV, học phí là {_money(tuition)}; "
+            f"{lead} Theo bảng phí học kỳ I năm {year} của DHV, học phí là {_money(tuition)}; "
             f"các khoản khác được tính riêng: {extras}."
         )
         return _fee_result(answer, fee_request, answered={"tuition", "other_fees"})

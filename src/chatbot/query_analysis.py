@@ -3388,9 +3388,14 @@ def _apply_school_scope(
     # Follow-up questions inherit only the bounded school slot, never raw
     # conversation text. Greetings/system turns must not inherit it.
     if state.current_school == TARGET_SCHOOL_AMBIGUOUS:
-        is_confirmation = any(
-            marker in normalized
-            for marker in ("dung", "phai", "chinh xac", "vang", "da", "uh", "dung the", "tphcm", "tp hcm", "dhv", "ho chi minh")
+        # Whole words only ("da" is inside "dai hoc"); a newly named school or a "không phải" is not a confirmation.
+        is_confirmation = (
+            target not in {TARGET_SCHOOL_OTHER, TARGET_SCHOOL_MIXED}
+            and not re.search(r"\b(?:khong|chua|sai)\b", normalized)
+            and bool(re.search(
+                r"\b(?:dung|phai|chinh xac|vang|da|uh|dung the|tphcm|tp hcm|dhv|ho chi minh)\b",
+                normalized,
+            ))
         )
         if is_confirmation:
             target = TARGET_SCHOOL_DHV

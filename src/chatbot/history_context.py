@@ -15,7 +15,12 @@ from .query_semantics import (
     excludes_optional_english_test,
     normalize_semantic_text,
 )
-from .scope_guard import detect_target_school
+from .scope_guard import (
+    TARGET_SCHOOL_AMBIGUOUS,
+    TARGET_SCHOOL_MIXED,
+    TARGET_SCHOOL_OTHER,
+    detect_target_school,
+)
 from .year_semantics import extract_requested_year
 
 
@@ -62,6 +67,13 @@ def _resolve_fee_followup(
     if not analyze_fee_request(previous_context).is_fee_request:
         return None
 
+    # Let the scope router handle the school actually requested. A prior DHV
+    # fee exchange must not turn another school (or an ambiguous name) into DHV.
+    if detect_target_school(question)["target_school"] in {
+        TARGET_SCHOOL_OTHER, TARGET_SCHOOL_MIXED, TARGET_SCHOOL_AMBIGUOUS,
+    }:
+        return HistoryResolution(question)
+
     text = normalize_semantic_text(question)
     asks_about_scholarship_only = "hoc bong" in text and not any(
         marker in text
@@ -84,7 +96,7 @@ def _resolve_fee_followup(
         )
     ) or (
         any(marker in text for marker in ("vay", "the", "con", "neu"))
-        and any(marker in text for marker in ("tong", "dong", "khoan", "hoc phi", "tien", "bao nhieu"))
+        and any(marker in text for marker in ("tong", "dong", "khoan", "hoc phi", "tien", "bao nhieu", "tin chi"))
     )
     if not continuation:
         return None
@@ -122,7 +134,17 @@ def _resolve_fee_followup(
     period = {"HKI": "học kỳ I", "HKII": "học kỳ II"}.get(semester, "học kỳ")
     year_suffix = f" năm {year}" if year is not None else ""
 
-    if excludes_optional_english_test(question) and "tieng anh" in text:
+    if re.search(r"\btin chi\b", text):
+        # Credit-based totals are not the fixed HKI fee table. Keep the user's
+        # count, exclusions and other constraints, without adding a semester
+        # from the previous answer. An explicit semester remains in question.
+        if any(marker in text for marker in ("bao nhieu tin chi", "may tin chi", "so tin chi")):
+            # A credit-count question needs school/year context, not an added
+            # tuition-price request that rejects a valid money-to-credits answer.
+            resolved = f"Tại DHV{year_suffix}: {question.strip()}"
+        else:
+            resolved = f"Học phí{year_suffix} của DHV: {question.strip()}"
+    elif excludes_optional_english_test(question) and "tieng anh" in text:
         resolved = (
             f"Tổng các khoản thu {period}{year_suffix} của DHV, không gồm phí kiểm tra năng lực tiếng Anh, "
             "là bao nhiêu?"
