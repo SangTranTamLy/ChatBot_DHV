@@ -101,6 +101,20 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertIn("12.750.000", str(followup["answer"]))
         self.assertNotIn("14.250.000", str(followup["answer"]))
 
+    def test_complete_precomputed_answer_skips_the_model(self) -> None:
+        class CountingLLM:
+            calls = 0
+
+            def generate(self, prompt: str) -> str:
+                CountingLLM.calls += 1
+                return "Câu trả lời do mô hình viết lại."
+
+        service = ChatService(retriever=_retriever(), llm=CountingLLM())
+        result = service.ask("Học phí ngành CNTT năm 2026 là bao nhiêu?", bypass_cache=True)
+        self.assertEqual(result["status"], "ok")
+        self.assertIn("1.250.000", str(result["answer"]))
+        self.assertEqual(CountingLLM.calls, 0)
+
     def test_other_school_after_ambiguous_school_is_not_confirmation(self) -> None:
         first = self.service.ask("Đại học Hùng Vương có những ngành nào?", bypass_cache=True)
         followup = self.service.ask(

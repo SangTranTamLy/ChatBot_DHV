@@ -99,9 +99,9 @@ class TaskResponseRegressionTests(unittest.TestCase):
         self.assertIn("Học phí HKI (10 tín chỉ)", result["answer"])
         self.assertIn("12.500.000 đồng", result["answer"])
         self.assertNotIn("Tổng chi phí học kỳ I: 14.250.000 đồng", result["answer"])
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # calculated tuition skips the model
 
-    def test_calculated_tuition_is_sent_as_a_verified_fact_to_the_common_composer(self) -> None:
+    def test_calculated_tuition_is_returned_without_the_composer(self) -> None:
         class ExactCalculationLLM:
             def __init__(self) -> None:
                 self.prompts: list[str] = []
@@ -121,15 +121,9 @@ class TaskResponseRegressionTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertIn("15.000.000", result["answer"])
-        self.assertLessEqual(len(llm.prompts), 2)
-        self.assertEqual(
-            result["trace"].get("response_composer", {}).get("status"),
-            "composed",
-            str(result["trace"].get("response_composer")),
-        )
-        self.assertIn("tuition_calculation", llm.prompts[0])
-        self.assertIn("12 tín chỉ tương ứng 15.000.000", llm.prompts[0])
+        self.assertIn("12 tín chỉ tương ứng 15.000.000", result["answer"])
+        self.assertFalse(llm.prompts)
+        self.assertNotIn("response_composer", result["trace"])
 
     def test_verified_scholarship_policy_is_structured_without_generation(self) -> None:
         class InvalidLocalLLM(LocalLLM):

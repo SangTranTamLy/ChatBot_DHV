@@ -1344,7 +1344,9 @@ def ask_chatbot(
                     (enrollment_answer and analysis.intent in {"HOI_NHAP_HOC", "HOI_HO_SO"})
                     or deterministic_scholarship_range
                     or supplementary_detail_question
-                    or (analysis.intent == "HOI_HOC_PHI" and trace.get("fee_coverage", {}).get("missing_topics"))
+                    # A tuition answer calculated from the verified fee table (complete or
+                    # partial) is returned as is; rewording it only cost 15-50 s (owner's choice).
+                    or (analysis.intent == "HOI_HOC_PHI" and "fee_coverage" in trace)
                 ),
             )
 

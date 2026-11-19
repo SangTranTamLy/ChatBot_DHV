@@ -247,11 +247,8 @@ class FeeConversationRegressionTests(unittest.TestCase):
         self.assertEqual(followup["status"], "ok")
         self.assertIn("14.250.000", followup["answer"])
         self.assertNotIn("14.500.000", followup["answer"])
-        self.assertEqual(followup["trace"]["response_composer"]["status"], "safe_fallback")
-        self.assertEqual(
-            followup["trace"]["response_composer"]["reason"],
-            "optional_fee_total_mismatch",
-        )
+        # The calculated subtotal is returned directly; the composer never runs.
+        self.assertNotIn("response_composer", followup["trace"])
 
     def test_unqualified_total_keeps_base_and_conditional_fee_distinct(self) -> None:
         result = ChatService(
@@ -287,14 +284,11 @@ class FeeConversationRegressionTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertEqual(len(llm.prompts), 2)
-        self.assertIn("BẢN ĐÁP ÁN TRƯỚC", llm.prompts[1])
-        self.assertIn("CÂU TRẢ LỜI MỚI:", llm.prompts[1])
+        # Calculated totals skip the model, so no retry prompt can leak.
+        self.assertFalse(llm.prompts)
         self.assertNotIn("Bản đáp án mới:", result["answer"])
         self.assertIn("Tổng các khoản cơ bản", result["answer"])
         self.assertIn("tối đa 14.500.000 đồng", result["answer"])
-        self.assertEqual(result["trace"]["response_composer"]["status"], "safe_fallback")
-        self.assertEqual(result["trace"]["response_composer"]["reason"], "prompt_leak")
 
     def test_optional_english_total_is_in_scope_and_includes_the_conditional_fee(self) -> None:
         class NeverGenerate:
