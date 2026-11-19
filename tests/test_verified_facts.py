@@ -40,17 +40,15 @@ class VerifiedFactTests(unittest.TestCase):
         self.assertIn("provenance", audit_fact)
         self.assertEqual(audit_fact["provenance"]["chunk_id"], "internal-chunk-1")
 
-    def test_page_text_facts_already_in_context_are_not_sent_twice(self) -> None:
+    def test_page_text_facts_are_kept_even_when_context_repeats_them(self) -> None:
+        # Dropping the repeated page_text facts made Qwen 7B answer admission-method
+        # questions incompletely, so the validator rejected them (regression of c2bf28a).
         page = "Học bổng DHV 2026\nĐiểm TB lớp 11 > 8,5 điểm ➝ Hỗ trợ 70% học phí chuẩn HK1"
         duplicate = {"fact_type": "hoc_bong.page_text", "status": "VERIFIED", "value": page}
-        partial = {"fact_type": "hoc_bong.page_text", "status": "VERIFIED", "value": page + "\nDòng chỉ có trong dữ kiện"}
         computed = {"fact_type": "verified_hoi_hoc_bong", "status": "VERIFIED", "value": "Kết quả đã tính"}
-        prompt = build_rag_prompt(
-            "học bổng", "[Evidence 1]\n" + page, verified_facts=[duplicate, partial, computed]
-        )
+        prompt = build_rag_prompt("học bổng", "[Evidence 1]\n" + page, verified_facts=[duplicate, computed])
         facts_block = prompt.split("<VERIFIED_FACTS>")[1].split("</VERIFIED_FACTS>")[0]
-        self.assertEqual(facts_block.count("Hỗ trợ 70%"), 1)  # only the partial fact keeps the page
-        self.assertIn("Dòng chỉ có trong dữ kiện", facts_block)
+        self.assertIn("Hỗ trợ 70%", facts_block)
         self.assertIn("Kết quả đã tính", facts_block)
 
     def test_score_facts_with_conflicting_values_are_marked_conflict(self) -> None:

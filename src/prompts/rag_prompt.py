@@ -93,20 +93,10 @@ def build_rag_prompt(
     ]
     bounded_comparisons = [dict(comparison) for comparison in (score_comparisons or ())]
     bounded_relations = [dict(relation) for relation in (entity_relations or ())]
-    # A page_text fact is a copy of an evidence page. When every line is already in
-    # CONTEXT it only doubled the prompt (and Qwen's reading time), so it is not resent.
-    context_text = " ".join(context.split())
-    bounded_verified_facts = [
-        dict(fact) for fact in (verified_facts or ())
-        if not (
-            str(fact.get("fact_type") or "").endswith(".page_text")
-            and all(
-                " ".join(line.split()) in context_text
-                for line in str(fact.get("value") or "").splitlines()
-                if line.strip()
-            )
-        )
-    ]
+    # Do not drop page_text facts that repeat CONTEXT: with them removed Qwen 7B answered
+    # "Năm 2026 DHV xét tuyển theo phương thức nào?" with one method plus an invented
+    # fanpage link, the validator rejected it and the user only got "no info" (c2bf28a).
+    bounded_verified_facts = [dict(fact) for fact in (verified_facts or ())]
     if answer_plan is None:
         bounded_answer_plan: dict[str, object] = {
             "mode": "DIRECT_SHORT",
