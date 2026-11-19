@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 from threading import RLock
 from typing import Any, Mapping
+from uuid import uuid4
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -89,6 +90,26 @@ class ChatHistoryStore:
         next_chat = max(saved_next_chat, max(chats, default=0))
         return chats, next_chat
 
+    def allocate_conversation(
+        self, user_id: str, *, initial: bool = False,
+    ) -> dict[str, Any]:
+        """Durably reserve an account-wide ID before a tab starts using it.
+
+        Empty reservations are not displayed as saved conversations. The first
+        implicit conversation keeps ID zero for compatibility with existing UI.
+        """
+        with _STORE_LOCK:
+            chats, next_chat = self.load_user(user_id)
+            chat_id = 0 if initial and not chats and next_chat == 0 else next_chat + 1
+            conversation = {
+                "id": chat_id,
+                "conversation_key": uuid4().hex,
+                "messages": [],
+                "conversation_state": {},
+            }
+            self.save_conversation(user_id, chat_id, conversation, chat_id)
+            return conversation
+
     def save_conversation(
         self,
         user_id: str,
@@ -120,6 +141,22 @@ class ChatHistoryStore:
             if not isinstance(chats, dict):
                 chats = {}
                 account["chats"] = chats
+            existing = chats.get(str(numeric_chat_id))
+            if isinstance(existing, dict):
+                # A numeric ID is an address, not proof that this is the same
+                # conversation. Legacy callers without keys retain ID updates;
+                # allocated conversations require their persisted ownership key.
+                if existing.get("conversation_key") != serialisable_conversation.get("conversation_key"):
+                    raise ChatHistoryStorageError(
+                        "ID cuộc trò chuyện đã thuộc về một cuộc trò chuyện khác."
+                    )
+                if (
+                    existing.get("created_at")
+                    and serialisable_conversation.get("created_at") != existing["created_at"]
+                ):
+                    raise ChatHistoryStorageError(
+                        "ID cuộc trò chuyện đã thuộc về một cuộc trò chuyện khác."
+                    )
             serialisable_conversation["id"] = numeric_chat_id
             chats[str(numeric_chat_id)] = serialisable_conversation
             try:

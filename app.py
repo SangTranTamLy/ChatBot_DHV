@@ -248,13 +248,17 @@ def _restore_chat_history(owner: str, initial_state: Mapping[str, Any]) -> None:
             st.session_state.get("chat_history_storage_error")
         )
 
-    st.session_state.chats = chats
+    # Empty entries reserve IDs for other tabs; they are not saved history and
+    # must never be adopted as this tab's implicit initial conversation.
+    st.session_state.chats = {
+        chat_id: chat for chat_id, chat in chats.items() if chat.get("messages")
+    }
     st.session_state.next_chat = next_chat
     latest = max(
         (
             (chat_id, chat)
             for chat_id, chat in chats.items()
-            if isinstance(chat, Mapping) and not chat.get("deleted_at")
+            if isinstance(chat, Mapping) and chat.get("messages") and not chat.get("deleted_at")
         ),
         key=lambda item: str(item[1].get("updated_at") or ""),
         default=None,
@@ -1046,6 +1050,17 @@ def _save_current_chat() -> None:
     existing = chats.get(chat_id, {})
     if not isinstance(existing, Mapping):
         existing = {}
+    if not existing:
+        try:
+            existing = _CHAT_HISTORY_STORE.allocate_conversation(owner, initial=True)
+        except ChatHistoryStorageError:
+            _LOGGER.exception("Unable to allocate current chat history")
+            st.session_state.chat_history_storage_error = True
+            return
+        chat_id = existing["id"]
+        st.session_state.active_chat = chat_id
+        st.session_state.next_chat = max(st.session_state.get("next_chat", 0), chat_id)
+        chats[chat_id] = existing
     saved_messages = deepcopy(messages)
     saved_state = deepcopy(st.session_state.get("conversation_state") or {})
     title = str(existing.get("title") or _chat_title({"messages": saved_messages}))
@@ -1057,6 +1072,7 @@ def _save_current_chat() -> None:
     ))
     conversation = {
         "id": chat_id,
+        "conversation_key": existing.get("conversation_key"),
         "title": title,
         "created_at": existing.get("created_at") or now,
         "updated_at": now if changed else (existing.get("updated_at") or now),
@@ -1096,7 +1112,7 @@ def _active_chat_ids() -> list[int]:
     chats = [
         (chat_id, chat)
         for chat_id, chat in st.session_state.get("chats", {}).items()
-        if isinstance(chat, Mapping) and not chat.get("deleted_at")
+        if isinstance(chat, Mapping) and chat.get("messages") and not chat.get("deleted_at")
     ]
     chats.sort(key=lambda item: item[1].get("updated_at") or "", reverse=True)
     return [chat_id for chat_id, _ in chats]
@@ -1105,10 +1121,22 @@ def _active_chat_ids() -> list[int]:
 def _new_chat() -> None:
     st.session_state.account_page = "chat"
     _save_current_chat()
+    owner = _chat_owner_id(st.session_state.get("auth_user"))
+    if owner and not st.session_state.get("chat_history_storage_error"):
+        try:
+            conversation = _CHAT_HISTORY_STORE.allocate_conversation(owner)
+        except ChatHistoryStorageError:
+            _LOGGER.exception("Unable to allocate new chat history")
+            st.session_state.chat_history_storage_error = True
+            st.session_state.next_chat += 1
+        else:
+            st.session_state.next_chat = conversation["id"]
+            st.session_state.chats[conversation["id"]] = conversation
+    else:
+        st.session_state.next_chat += 1
     st.session_state.pop("pending_question", None)
     st.session_state.chat_request_in_progress = False
     st.session_state.chat_request_phase = "idle"
-    st.session_state.next_chat += 1
     st.session_state.active_chat = st.session_state.next_chat
     st.session_state.messages = []
     state = ConversationState().to_dict()
