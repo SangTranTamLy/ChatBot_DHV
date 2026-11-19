@@ -11,6 +11,7 @@ from .evidence_utils import _evidence_sentences
 from .query_analysis import QueryAnalysis, normalize_question
 from .query_semantics import (
     FEE_ROW_SPECS,
+    excluded_fee_items,
     FeeRequest,
     analyze_fee_request,
     is_fee_table_page_text,
@@ -430,6 +431,16 @@ def answer_fee_request(
     if "total" in fee_request.topics:
         if base_total is None:
             return _fee_result(None, fee_request, missing={"total"})
+        # A named fee after "không gồm/không tính/trừ" is subtracted, not counted
+        # (the English test fee keeps its own optional_english handling).
+        excluded = [key for key in excluded_fee_items(question) if key in rows_by_key]
+        if excluded:
+            total = base_total - sum(rows_by_key[key] for key in excluded)
+            labels = ", ".join(label_by_key[key].lower() for key in excluded)
+            answer = f"Tổng các khoản cơ bản học kỳ I năm {year} không gồm {labels} là {_money(total)}."
+            if english_fee is not None and fee_request.optional_english != "exclude":
+                answer += f" Nếu thuộc diện kiểm tra năng lực Tiếng Anh, cộng thêm {_money(english_fee)}."
+            return _fee_result(answer, fee_request, answered={"total", "tuition", "other_fees", "specific_fee"})
         details = _fee_rows_text(rows)
         if fee_request.optional_english == "include":
             if english_fee is None:

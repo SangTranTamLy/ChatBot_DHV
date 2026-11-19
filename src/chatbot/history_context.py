@@ -12,6 +12,7 @@ from src.config.settings import Settings
 from src.models.local_llm import LocalLLM, OllamaError
 from .query_semantics import (
     analyze_fee_request,
+    excluded_fee_items,
     excludes_optional_english_test,
     normalize_semantic_text,
 )
@@ -155,7 +156,11 @@ def _resolve_fee_followup(
             "là bao nhiêu?"
         )
     elif any(marker in text for marker in ("tong", "cong het", "cong lai", "het bao nhieu")):
-        resolved = f"Tổng các khoản thu {period}{year_suffix} của DHV là bao nhiêu?"
+        if excluded_fee_items(question):
+            # Keep the user's own words so "không gồm phí nhập học" still reaches the fee formatter.
+            resolved = f"Tổng các khoản thu {period}{year_suffix} của DHV: {question.strip()}"
+        else:
+            resolved = f"Tổng các khoản thu {period}{year_suffix} của DHV là bao nhiêu?"
     elif any(marker in text for marker in ("khoan khac", "cac khoan khac", "ngoai hoc phi", "dong them", "them cac khoan")):
         resolved = f"Ngoài học phí {period}{year_suffix} của DHV, còn những khoản thu nào và tổng cộng bao nhiêu?"
     elif any(marker in text for marker in ("da gom", "bao gom", "nam trong")):

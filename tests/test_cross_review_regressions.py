@@ -81,6 +81,26 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertTrue(right.startswith("Đúng."), right)
         self.assertTrue(wrong.startswith("Không."), wrong)
 
+    def test_total_excluding_named_fee_subtracts_it(self) -> None:
+        answer = str(self.ask("Tổng học phí học kỳ I không gồm phí nhập học là bao nhiêu?")["answer"])
+        self.assertIn("12.750.000", answer)
+        self.assertNotIn("14.250.000", answer)
+
+    def test_followup_total_excluding_named_fee_subtracts_it(self) -> None:
+        first_question = "Học phí học kỳ I năm 2026 của DHV bao nhiêu?"
+        first = self.ask(first_question)
+        followup = self.service.ask(
+            "Vậy tổng không gồm phí nhập học là bao nhiêu?",
+            conversation_state=first.get("state"),
+            conversation_history=[
+                {"role": "user", "content": first_question},
+                {"role": "assistant", "content": str(first["answer"])},
+            ],
+            bypass_cache=True,
+        )
+        self.assertIn("12.750.000", str(followup["answer"]))
+        self.assertNotIn("14.250.000", str(followup["answer"]))
+
     def test_other_school_after_ambiguous_school_is_not_confirmation(self) -> None:
         first = self.service.ask("Đại học Hùng Vương có những ngành nào?", bypass_cache=True)
         followup = self.service.ask(

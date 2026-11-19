@@ -170,6 +170,19 @@ class FeeRequest:
         }
 
 
+def excluded_fee_items(question: str) -> tuple[str, ...]:
+    """Fee-table keys named after "không gồm/không tính/trừ" (the English test keeps its own rule)."""
+    folded = normalize_semantic_text(question)
+    exclusion = re.search(r"\b(?:khong gom|khong bao gom|khong tinh|ngoai tru|tru)\b", folded)
+    if not exclusion:
+        return ()
+    tail = folded[exclusion.end():]
+    return tuple(
+        key for key, markers, _label in FEE_ROW_SPECS[1:]
+        if key != "english_test_fee" and any(marker in tail for marker in markers)
+    )
+
+
 def analyze_fee_request(question: str) -> FeeRequest:
     """Parse fee scope and requested topics without deriving any amounts.
 
