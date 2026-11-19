@@ -1391,8 +1391,20 @@ body, [data-testid="stAppViewContainer"] {
 .st-key-chat_suggestions [data-testid="stButton"] button [role="img"] { color:var(--dhv-chat-red); }
 .st-key-conversation_layout { width:min(100%,900px); margin:1.6rem auto 0; }
 .st-key-conversation_pending_answer { width:min(100%,900px); margin:0 auto; }
-/* Streamlit retains old landing children until a slow rerun ends. Hide them as soon as chat replaces the landing. */
-[data-testid="stApp"]:not(:has(.st-key-chat_landing)) .st-key-landing_details { display:none !important; }
+/*
+ * Streamlit keeps elements from the previous run in the DOM while a slow
+ * answer is being generated and marks them as stale.  Once the conversation
+ * has mounted, remove the old landing screen from layout immediately so the
+ * user sees only their message and the assistant's loading state.
+ */
+[data-testid="stApp"]:has(.st-key-conversation_layout) .st-key-chat_landing_reference,
+[data-testid="stApp"]:has(.st-key-conversation_layout) .st-key-landing_details_reference,
+[data-testid="stApp"]:has(.st-key-conversation_layout) .st-key-landing_details,
+[data-testid="stApp"]:has(.st-key-conversation_layout)
+    [data-testid="stMainBlockContainer"]
+    [data-testid="stElementContainer"][data-stale="true"] {
+    display:none !important;
+}
 .st-key-conversation_layout [data-testid="stChatMessage"] { padding:.4rem 0; }
 .st-key-conversation_layout [data-testid="stChatMessageContent"] { max-width:min(100%,760px); }
 .st-key-chat_note { display:none !important; }

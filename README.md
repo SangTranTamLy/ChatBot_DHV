@@ -1,303 +1,251 @@
 # DHV Admissions Chatbot
 
-> Trợ lý AI giúp tra cứu thông tin tuyển sinh Trường Đại học Hùng Vương TP.HCM (DHV) từ tài liệu chính thức đã xác minh.
+> Trợ lý hỏi đáp tuyển sinh Trường Đại học Hùng Vương TP.HCM (DHV), tra cứu trên bộ tài liệu tuyển sinh đã được kiểm tra nguồn.
 
-Ứng dụng chạy cục bộ bằng Streamlit, dùng Ollama để tạo câu trả lời và ChromaDB để tìm kiếm tài liệu. Khi không có bằng chứng phù hợp, chatbot được thiết kế để báo chưa có thông tin thay vì tự suy đoán.
+Ứng dụng cung cấp giao diện trò chuyện bằng Streamlit. Pipeline kết hợp tìm kiếm từ khóa, tìm kiếm ngữ nghĩa và dữ kiện có cấu trúc; câu trả lời được tạo từ bằng chứng truy xuất, kèm nguồn khi có. Ollama chạy mô hình ngôn ngữ trên máy được cấu hình. Supabase là tùy chọn cho đăng ký, đăng nhập và hồ sơ người dùng.
 
-**Người nhận code:** xem [HANDOFF.md](HANDOFF.md) để cài máy mới, cập nhật `.env`,
-chuẩn bị Supabase và biết các phần nghiệm thu còn chưa chốt.
+**Mục lục:** [Tổng quan](#tổng-quan) · [Tính năng](#tính-năng) · [Kiến trúc](#luồng-xử-lý) · [Cài đặt](#cài-đặt-và-chạy) · [Cấu hình](#cấu-hình) · [Dữ liệu và đánh giá](#dữ-liệu-và-đánh-giá) · [Kiểm thử](#kiểm-thử) · [Cấu trúc](#cấu-trúc-dự-án) · [Giới hạn](#giới-hạn-và-bảo-mật)
 
-## Mục lục
-
-- [Tổng quan](#tong-quan)
-- [Công nghệ](#cong-nghe)
-- [Bắt đầu nhanh](#bat-dau-nhanh)
-- [Cấu hình](#cau-hinh)
-- [Tài khoản Supabase](#tai-khoan-supabase)
-- [Dữ liệu, huấn luyện và đánh giá](#du-lieu-huan-luyen-va-danh-gia)
-- [Kiểm thử](#kiem-thu)
-- [Cấu trúc dự án](#cau-truc-du-an)
-- [Giới hạn và bảo mật](#gioi-han-va-bao-mat)
+---
 
 ## Tổng quan
 
-Chatbot hỗ trợ các câu hỏi về:
+Đây là đồ án chatbot hỗ trợ tra cứu thông tin tuyển sinh DHV. Các chủ đề hiện có trong kho dữ liệu gồm:
 
 - Ngành và chương trình đào tạo.
-- Phương thức, điều kiện và điểm xét tuyển.
-- Học phí, các khoản thu và học bổng.
-- Hồ sơ, thủ tục và quyền lợi nhập học.
-- Thông tin chung về DHV.
+- Phương thức, điều kiện, ngưỡng nhận hồ sơ và điểm trúng tuyển.
+- Học phí, khoản thu và học bổng.
+- Lịch tuyển sinh, hồ sơ và thủ tục nhập học.
+- Một số thông tin chung và kênh liên hệ của trường.
 
-Luồng trả lời kết hợp phân tích câu hỏi, kiểm tra phạm vi, tìm kiếm từ khóa và vector, lọc bằng chứng rồi mới tạo câu trả lời.
+Chatbot giới hạn câu hỏi trong phạm vi DHV. Khi không tìm thấy bằng chứng thích hợp, hệ thống có thể yêu cầu làm rõ hoặc báo chưa có dữ liệu.
+
+## Tính năng
+
+- **Tra cứu có nguồn:** kết hợp BM25, vector search và dữ liệu có cấu trúc để tìm đoạn tài liệu liên quan.
+- **Câu trả lời có kiểm tra:** lọc bằng chứng đã xác minh, dùng bộ định dạng theo miền tuyển sinh và kiểm tra đầu ra trước khi hiển thị.
+- **Hiểu hội thoại:** giữ trạng thái câu hỏi và lịch sử để xử lý câu hỏi tiếp nối; có thể bóc tách câu hỏi nhiều ý.
+- **Thông tin tuyển sinh chuyên biệt:** định dạng riêng cho học phí, ngành, học bổng, phương thức xét tuyển và các loại điểm.
+- **Chạy mô hình cục bộ:** Ollama phục vụ sinh câu trả lời; embedding dùng Sentence Transformers hoặc Ollama tùy cấu hình.
+- **Tài khoản tùy chọn:** Supabase Auth hỗ trợ đăng ký, đăng nhập, hồ sơ và khôi phục mật khẩu. Có thể dùng chatbot ở chế độ khách khi chưa cấu hình Supabase.
+
+## Luồng xử lý
+
+```mermaid
+flowchart LR
+    A[PDF tuyển sinh DHV] --> B[Trích xuất và chuẩn hóa]
+    B --> C[JSON có cấu trúc]
+    C --> D[(ChromaDB)]
+    U[Người dùng] --> UI[Streamlit]
+    UI --> S[Phân tích câu hỏi và ngữ cảnh]
+    S --> R[Tìm kiếm từ khóa, vector và dữ kiện]
+    D --> R
+    R --> E[Lọc bằng chứng]
+    E --> G[Tạo hoặc định dạng câu trả lời]
+    G --> V[Kiểm tra đầu ra và nguồn]
+    V --> UI
+```
+
+Với các câu hỏi có đáp án xác định trong dữ liệu, hệ thống có thể trả lời bằng bộ định dạng chuyên biệt. Những câu cần diễn đạt tự nhiên được chuyển qua mô hình Ollama theo cấu hình.
 
 ## Công nghệ
 
 | Thành phần | Công nghệ |
 |---|---|
 | Giao diện | Streamlit |
-| Mô hình trả lời | Ollama, mặc định trong mẫu là Qwen 2.5 7B |
-| Tìm kiếm ngữ nghĩa | ChromaDB và Sentence Transformers |
-| Xác thực, hồ sơ và đổi mật khẩu | Supabase Auth và PostgreSQL |
-| Kiểm thử | Pytest |
+| Sinh câu trả lời | Ollama |
+| Vector store | ChromaDB |
+| Embedding | Sentence Transformers hoặc Ollama |
+| Phân tích PDF | PyMuPDF, pypdf và OCR dự phòng |
+| Tài khoản | Supabase Auth (tùy chọn) |
+| Kiểm thử | pytest |
 
-Python `3.11` được khuyến nghị, khớp môi trường Windows đã kiểm chứng; package khai báo Python `3.11–3.13`. Không dùng Python `3.14` cho môi trường này. Phiên bản thư viện đã kiểm chứng được khóa trong `requirements.lock`.
+Python được hỗ trợ từ **3.11 đến 3.13**; dự án khuyến nghị Python 3.11. Phiên bản thư viện đã khóa trong `requirements.lock`.
 
-## Bắt đầu nhanh
+## Cài đặt và chạy
 
-Máy mới cần cài Python 3.11 và Ollama, mở Ollama rồi chạy từ thư mục gốc repo:
+### Yêu cầu
 
-~~~powershell
-py -3.11 scripts/setup_project.py --download-models
-.\.venv\Scripts\python.exe -m streamlit run app.py
-~~~
+- Python 3.11–3.13.
+- Git.
+- Ollama để chạy mô hình sinh câu trả lời.
+- Kết nối internet trong lần cài đặt đầu để tải thư viện và mô hình. Mô hình có thể cần vài GB dung lượng.
 
-Trên macOS/Linux, thay lệnh đầu bằng `python3.11 scripts/setup_project.py --download-models`
-và lệnh mở app bằng `.venv/bin/python -m streamlit run app.py`.
-Script tạo `.venv`, cài lock và package, tạo `.env` nếu chưa có, tải model được
-cấu hình, dựng Chroma và chạy diagnostic. `.env` đã tồn tại được giữ nguyên.
-Lần đầu cần internet để tải thư viện/model; model có thể tốn vài GB.
-Nếu model đã có, bỏ `--download-models`. Dừng app trước khi chạy setup/build.
-Các bước thủ công tương đương ở dưới.
+### Cài nhanh trên Windows
 
-### 1. Tạo môi trường Python
+Cài Ollama từ [ollama.com](https://ollama.com/), mở Ollama để khởi động dịch vụ, sau đó chạy trong PowerShell:
 
-Windows PowerShell:
-
-~~~powershell
+```powershell
 git clone https://github.com/SangTranTamLy/ChatBot_DHV.git
 Set-Location ChatBot_DHV
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.lock
-python -m pip install -e . --no-deps
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-~~~
+py -3.11 scripts/setup_project.py --download-models
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-macOS hoặc Linux:
+Lệnh setup tạo môi trường ảo, cài dependencies đã khóa, tạo `.env` nếu chưa có, chuẩn bị model/tokenizer, xây index Chroma cục bộ và chạy chẩn đoán. File `.env` hiện có sẽ được giữ nguyên. Sau khi Streamlit khởi chạy, mở địa chỉ hiển thị trong terminal — mặc định là `http://127.0.0.1:8501`.
 
-~~~bash
+Nếu các model đã được tải và cache trên máy, bỏ `--download-models`:
+
+```powershell
+py -3.11 scripts/setup_project.py
+```
+
+### macOS và Linux
+
+```bash
 git clone https://github.com/SangTranTamLy/ChatBot_DHV.git
 cd ChatBot_DHV
-python3.11 -m venv .venv
-source .venv/bin/activate
+python3.11 scripts/setup_project.py --download-models
+.venv/bin/python -m streamlit run app.py
+```
+
+### Cài thủ công
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# macOS/Linux:        source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.lock
 python -m pip install -e . --no-deps
+```
+
+Tạo `.env` một lần từ mẫu:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Trên macOS/Linux:
+
+```bash
 if [ ! -f .env ]; then cp .env.example .env; fi
-~~~
+```
 
-Nếu PowerShell không cho kích hoạt môi trường, chỉ áp dụng chính sách cho cửa sổ hiện tại:
+Cài và khởi động Ollama, tải model chat theo `OLLAMA_MODEL` trong `.env`, sau đó chuẩn bị model/tokenizer và index. Với cấu hình mẫu:
 
-~~~powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-~~~
-
-### 2. Cài và chạy Ollama
-
-Cài Ollama từ [ollama.com](https://ollama.com/), sau đó tải model khớp với biến `OLLAMA_MODEL` trong file `.env`:
-
-~~~bash
+```bash
 ollama pull qwen2.5:7b-instruct-q4_0
-~~~
-
-Ollama thường tự chạy nền. Nếu chưa chạy, mở một terminal riêng và chạy:
-
-~~~bash
-ollama serve
-~~~
-
-Máy cấu hình thấp có thể đổi OLLAMA_MODEL thành qwen2.5:3b trong .env rồi tải model đó bằng ollama pull qwen2.5:3b.
-
-### 3. Kiểm tra và chuẩn bị embedding/tokenizer
-
-Chạy preflight từ thư mục gốc. Lệnh mặc định chỉ đọc cache model và kiểm tra Ollama; không tự tải model:
-
-~~~bash
-python -m src.ingestion.prepare_models
-~~~
-
-Nếu dùng Sentence Transformers và tokenizer chưa có trong cache, chủ động tải chúng bằng:
-
-~~~bash
 python -m src.ingestion.prepare_models --download-huggingface
-~~~
-
-Lệnh trên chỉ bật tải Hugging Face trong tiến trình chuẩn bị. Nếu dùng Ollama làm embedding, tải model theo `EMBEDDING_MODEL` bằng `ollama pull <model>` rồi chạy lại preflight. Chatbot và lệnh build chỉ đọc model đã chuẩn bị; chúng không tự tải model trong lúc chạy. Có thể đặt `CHUNK_TOKENIZER_MODEL` tới tokenizer đã cache sẵn.
-
-### 4. Tạo dữ liệu truy xuất lần đầu
-
-PDF nguồn và manifest có SHA-256 nằm trong data/raw/. Repo kèm JSON đã xử lý (data/processed/).
-Mẫu `.env` bàn giao dùng Sentence Transformers 384 chiều và index riêng tại
-`storage/chroma_db`; setup dựng index này từ nguồn đã commit. Thư mục `chroma_db/`
-đã tracked là index tham khảo cũ Ollama/nomic 768 chiều, không dùng cho cấu hình
-mẫu mới. Không ghép SQLite của index này với vector files của index khác.
-Sau khi build, kiểm tra trước khi mở app:
-
-~~~bash
+python -m src.ingestion.build_vector_db --all-years
 python -m src.diagnostics --runtime
-~~~
+python -m streamlit run app.py
+```
 
-Nếu đổi embedding, dùng index cục bộ riêng: đặt `CHROMA_PERSIST_DIR=storage/chroma_db` trong `.env`, sau đó chạy lệnh build. JSON đã có thì chỉ cần lệnh thứ hai; lệnh đầu dùng khi thay PDF:
-
-~~~bash
-python -m src.ingestion.prepare_processed_from_raw
-python -m src.ingestion.build_vector_db --all-years --reset
-~~~
-
-Lệnh đầu trích xuất và kiểm tra các tài liệu nguồn. Lệnh thứ hai dựng ChromaDB hoàn chỉnh trong thư mục staging, đối chiếu toàn bộ chunk ID/nội dung/metadata và chỉ thay index đang dùng sau khi kiểm tra thành công. Index lưu fingerprint corpus, phiên bản schema/splitter, cấu hình chunk/tokenizer và embedding; `--reset` được giữ để tương thích lệnh cũ. Hãy dừng các tiến trình chatbot đang mở ChromaDB trước khi build. Nếu Windows khóa tệp, lệnh sẽ dừng và giữ lại index cũ. Không chạy lệnh build khi chỉ muốn khởi động ứng dụng.
-
-Nếu chỉ cần năm mặc định, có thể xây collection cho `TARGET_YEAR` bằng:
-
-~~~bash
-python -m src.ingestion.build_vector_db --reset
-~~~
-
-Mẫu `.env` đặt `TARGET_YEAR=2026`. Dùng `--all-years` để đưa các năm có trong nguồn vào cùng collection; câu hỏi lịch sử nên nêu rõ năm.
-
-### 5. Khởi động ứng dụng
-
-~~~bash
-streamlit run app.py
-~~~
-
-Mở địa chỉ Streamlit in ra trong terminal, mặc định là http://localhost:8501.
-Ứng dụng mặc định chỉ lắng nghe trên máy này (`127.0.0.1`); mỗi câu hỏi chat tối đa 500 ký tự. Không đổi địa chỉ lắng nghe sang `0.0.0.0` nếu chưa cấu hình đăng nhập và bảo vệ mạng cho môi trường triển khai.
+`prepare_models` chỉ tải tài nguyên Hugging Face khi có `--download-huggingface`. Nếu embedding dùng Ollama, tải model embedding theo cấu hình bằng `ollama pull <model>`. Hãy đóng các tiến trình chatbot đang dùng Chroma trước khi dựng lại index.
 
 ## Cấu hình
 
-Sao chép .env.example thành .env rồi chỉnh các giá trị phù hợp với máy. Các biến thường dùng:
+Các thiết lập nằm trong `.env`. Những giá trị mặc định trong `.env.example`:
 
-| Biến | Giá trị trong mẫu | Mục đích |
+| Biến | Giá trị mẫu | Ý nghĩa |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | Địa chỉ Ollama |
-| `OLLAMA_MODEL` | `qwen2.5:7b-instruct-q4_0` | Model tạo câu trả lời |
-| `OLLAMA_TIMEOUT_SECONDS` | `180` | Thời gian chờ model |
-| `OLLAMA_NUM_CTX` | `16384` | Cửa sổ context gửi cho Ollama; thấp hơn độ dài prompt RAG thì Ollama cắt prompt |
-| `EMBEDDING_BACKEND` | `sentence-transformers` | Backend tạo embedding |
-| `EMBEDDING_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Model của backend đang chọn; ưu tiên cao nhất |
-| `SENTENCE_TRANSFORMER_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Biến tương thích cũ, dùng khi chưa đặt `EMBEDDING_MODEL` cho Sentence Transformers |
-| `TARGET_YEAR` | `2026` | Năm dữ liệu mặc định |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama server |
+| `OLLAMA_MODEL` | `qwen2.5:7b-instruct-q4_0` | Mô hình sinh câu trả lời |
+| `OLLAMA_TIMEOUT_SECONDS` | `180` | Thời gian chờ Ollama |
+| `OLLAMA_NUM_CTX` | `16384` | Context gửi tới Ollama |
+| `EMBEDDING_BACKEND` | `sentence-transformers` | Backend embedding: `sentence-transformers` hoặc `ollama` |
+| `EMBEDDING_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Model embedding đang chọn |
+| `CHUNK_TOKENIZER_MODEL` | `BAAI/bge-m3` | Tokenizer dùng khi chia tài liệu |
+| `CHROMA_PERSIST_DIR` | `storage/chroma_db` | Index cục bộ |
+| `CHROMA_COLLECTION` | `dhv_admissions_2026` | Collection Chroma |
+| `TARGET_YEAR` | `2026` | Năm tuyển sinh mặc định |
 | `RETRIEVER_TOP_K` | `4` | Số kết quả truy xuất |
-| `CHROMA_PERSIST_DIR` | `storage/chroma_db` | Index riêng của máy, dựng từ dữ liệu nguồn |
-| `CHROMA_COLLECTION` | `dhv_admissions_2026` | Tên collection |
-| `PROCESSED_DATA_DIR` | `data/processed` | Thư mục JSON đã xử lý |
-| `CHUNK_TOKENIZER_MODEL` | `BAAI/bge-m3` | Tokenizer local dùng để chia đoạn khi build |
-| `SUPABASE_URL` | để trống | URL của dự án Supabase |
-| `SUPABASE_PUBLISHABLE_KEY` | để trống | Publishable key dùng cho ứng dụng |
-| `SUPABASE_ANON_KEY` | để trống | Tên biến tương thích ngược với anon key |
-| `SUPABASE_PASSWORD_RECOVERY_REDIRECT_URL` | `http://localhost:8501/?auth=recovery` | URL quay lại ứng dụng sau khi đặt lại mật khẩu; URL ngoài máy local phải dùng HTTPS |
+| `SUPABASE_URL` | để trống | URL dự án Supabase |
+| `SUPABASE_PUBLISHABLE_KEY` | để trống | Publishable key cho xác thực |
 
-Nếu dùng Ollama làm embedding thay cho Sentence Transformers, đặt `EMBEDDING_BACKEND=ollama`, đổi `EMBEDDING_MODEL` thành `nomic-embed-text`, tải model bằng `ollama pull nomic-embed-text` và xây lại ChromaDB. `OLLAMA_EMBEDDING_MODEL` và `SENTENCE_TRANSFORMER_MODEL` chỉ là giá trị tương thích cũ; `EMBEDDING_MODEL` được ưu tiên khi có.
+`EMBEDDING_MODEL` được ưu tiên khi đặt. Nếu đổi backend hoặc model embedding, cần xây lại index bằng đúng cấu hình đó; index ghi metadata backend/model để phát hiện sai lệch. Xem `.env.example` và [src/config/settings.py](src/config/settings.py) để biết thêm các biến và giá trị tương thích.
 
-Khi build bằng CLI, `--embedding-model` được ưu tiên trước `--sentence-transformer-model`, sau đó mới đến model trong Settings. Build và truy vấn dùng cùng bộ phân giải backend/model; Chroma lưu backend, model và chiều vector để truy vấn dừng với lỗi cấu hình nếu index không khớp.
+### Supabase (tùy chọn)
 
-Chatbot có thể chạy ở chế độ khách khi chưa cấu hình Supabase. Supabase là cần thiết cho đăng ký, đăng nhập, hồ sơ cá nhân và đổi mật khẩu.
+Để bật tài khoản, cấu hình `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, áp dụng migration [`20261024000000_create_profiles.sql`](supabase/migrations/20261024000000_create_profiles.sql) trong SQL Editor của Supabase và thêm URL khôi phục mật khẩu vào Redirect URLs. Giá trị mặc định là `http://localhost:8501/?auth=recovery`; khi triển khai ra ngoài máy cá nhân, dùng HTTPS và cấu hình redirect tương ứng.
 
-## Tài khoản Supabase
+> Không đặt service-role key hoặc secret key trong `.env` của ứng dụng. Chỉ dùng publishable key (hoặc anon key tương thích).
 
-### Cấu hình ban đầu
+## Dữ liệu và đánh giá
 
-1. Tạo dự án Supabase và điền SUPABASE_URL cùng SUPABASE_PUBLISHABLE_KEY vào .env.
-2. Trong Supabase SQL Editor, chạy migration [20261024000000_create_profiles.sql](supabase/migrations/20261024000000_create_profiles.sql) một lần để tạo hồ sơ, trigger và chính sách RLS.
-3. Trong Authentication → Sign In / Providers, bật đăng ký Email và mật khẩu. Bản demo cục bộ có thể tắt xác nhận email; trước khi mở cho người dùng bên ngoài, hãy bật xác nhận email và giới hạn tốc độ/CAPTCHA trong Supabase.
-4. Trong Authentication → URL Configuration, thêm giá trị của `SUPABASE_PASSWORD_RECOVERY_REDIRECT_URL` vào danh sách Redirect URLs. Mặc định chạy cục bộ là:
+### Kho dữ liệu
 
-   http://localhost:8501/?auth=recovery
+- `data/raw/` lưu PDF tuyển sinh cùng `manifest.json`, URL nguồn và SHA-256.
+- `data/processed/` chứa JSON có cấu trúc được trích xuất từ PDF.
+- `storage/chroma_db/` là index được dựng cục bộ theo cấu hình embedding.
+- `chroma_db/` trong repo là index tham khảo cũ; cấu hình mẫu hiện tại dùng `storage/chroma_db/`.
 
-Không đưa service-role/secret key vào .env của ứng dụng hoặc mã nguồn. Chỉ dùng publishable key; ứng dụng không cần quyền vượt RLS để thao tác tài khoản thông thường.
+Nguồn được đưa vào pipeline phải thuộc miền chính thức của DHV và được đánh dấu xác minh trong manifest. Có thể kiểm tra tính nhất quán dữ liệu và index bằng:
 
-### Đăng nhập và khôi phục mật khẩu
+```bash
+python -m src.diagnostics
+python -m src.diagnostics --runtime
+```
 
-Người dùng đăng ký bằng tên, email và mật khẩu; hồ sơ tên được tạo trong public.profiles. Email thuộc Supabase Auth, mật khẩu do Supabase Auth quản lý dưới dạng hash và không được lưu trong bảng hồ sơ.
+`--runtime` bổ sung kiểm tra model/tokenizer và kết nối Ollama.
 
-Luồng quên mật khẩu gửi liên kết qua email. Giao diện luôn dùng cùng một thông báo để không tiết lộ email nào đã đăng ký; email không có tài khoản sẽ không nhận liên kết. Email thử nghiệm có thể bị giới hạn bởi SMTP mặc định của Supabase; xem [hướng dẫn SMTP](https://supabase.com/docs/guides/auth/auth-smtp) nếu cần gửi đến địa chỉ ngoài phạm vi dự án.
+### Dữ liệu intent và câu hỏi đánh giá
 
-## Dữ liệu, huấn luyện và đánh giá
+- `data/intent/` chứa ví dụ gán nhãn để huấn luyện bộ phân loại intent cục bộ: `python -m src.chatbot.train_intent_model`.
+- `data/training/response_examples.jsonl` chứa ví dụ hỗ trợ cách diễn đạt; không thay thế bằng chứng truy xuất.
+- `data/evaluation/` lưu bộ Q&A canonical do người dùng cung cấp và tài liệu audit. Bộ này phục vụ kiểm tra/regression, không dùng để fine-tune Qwen. Xem [data/evaluation/README.md](data/evaluation/README.md).
+- `evaluation/review_200/` là bộ kiểm tra theo sáu chủ đề, gồm 160 dev và 40 holdout. Xem [evaluation/README.md](evaluation/README.md) để biết cách hiểu các chỉ số và giới hạn benchmark.
 
-### Nguồn kiến thức
+Chạy đánh giá offline mặc định:
 
-- data/raw/ chứa PDF tuyển sinh DHV và manifest ghi nguồn, năm, trạng thái xác minh.
-- data/processed/ chứa JSON được sinh từ PDF, đã commit kèm repo.
-- chroma_db/ chứa vector store được xây từ JSON đã kiểm tra.
-
-Chỉ tài liệu được xác minh, thuộc DHV và đáp ứng quy tắc nguồn mới được nạp vào bộ truy xuất.
-
-### Dữ liệu huấn luyện và ví dụ trả lời
-
-- data/intent/samples.jsonl chứa câu hỏi đã gán nhãn để huấn luyện bộ nhận diện intent. Chạy python -m src.chatbot.train_intent_model để sinh lại train/test và model.
-- data/training/response_examples.jsonl chứa ví dụ hỗ trợ cách diễn đạt. Các ví dụ này không thay thế bằng chứng truy xuất và không dùng để học thuộc số liệu.
-- data/evaluation/qa_master_500.jsonl là bộ 500 câu dùng đánh giá/regression, không phải dữ liệu fine-tune Qwen.
-
-Bộ 500 câu chuẩn hóa xuất phát từ data/evaluation/raw/Nhóm 4_Thu_Thap_Q&A.xlsx. Bản gốc được giữ nguyên; các trường `normalized` chứa văn bản chuẩn hóa và `source_review` ghi tình trạng nguồn. Có 237 dòng “Tự làm”, 19 dòng tham chiếu tài liệu cũ và 244 dòng có URL DHV. Đường dẫn chính thức không tự chứng minh đáp án đúng; không dùng bộ này làm gold đã xác minh hoặc làm dữ liệu fine-tune. Quy trình ở [data/evaluation/README.md](data/evaluation/README.md).
-
-### Đánh giá offline
-
-Lệnh đánh giá mặc định chạy bộ 200 câu trong `evaluation/review_200/`. Bộ 20 câu cũ vẫn có thể chạy riêng bằng `--dataset-dir evaluation`. Chạy báo cáo từ thư mục gốc:
-
-~~~bash
+```bash
 python -m evaluation.run_evaluation --split all
-~~~
+```
 
-Bộ 200 câu theo chủ đề (ngành 40, học phí 40, điểm sàn 40, thủ tục nhập học 30, điểm trúng tuyển 30, hội thoại 20) nằm trong evaluation/review_200/, sinh bằng scripts/build_review_200.py:
+Các backend khác:
 
-~~~bash
-python -m evaluation.run_evaluation --dataset-dir evaluation/review_200 --strict --output reports/review_200.json
-~~~
+```bash
+# Kiểm tra retriever Chroma, không gọi Ollama
+python -m evaluation.run_evaluation --backend chroma --strict
 
-Bộ 200 có 160 dev / 40 holdout, dẫn chiếu PDF bằng SHA-256, kiểm tra đúng loại điểm và phương thức. 20 ca hội thoại chạy lượt trước qua `ChatService` rồi dùng trạng thái/lịch sử thật cho lượt tiếp theo; một họ hội thoại không bị tách sang hai split. 195 ca có bằng chứng truy xuất, 5 ca kiểm tra ngành không có trong danh mục. Chế độ mặc định là kiểm tra hợp đồng offline bằng bộ sinh thay thế, không đo chất lượng Qwen. Dùng `--backend live` để đo Chroma và Ollama thật; xem [VALIDATION.md](VALIDATION.md).
+# Chạy với Chroma và Ollama đã cấu hình
+python -m evaluation.run_evaluation --backend live --strict --output reports/review_200_live.json
+```
 
-Dùng `--backend chroma` để kiểm tra index/vector thật với bộ sinh câu trả lời
-thay thế, không gọi Ollama. Kết quả này vẫn không phải đánh giá Qwen.
-Kết quả đánh giá cục bộ được ghi vào reports/ và không commit.
+`offline` dùng retriever và bộ sinh thay thế để kiểm tra hợp đồng đánh giá; nó không đo chất lượng câu trả lời của Qwen. Kết quả được sinh vào `reports/` và không commit.
 
 ## Kiểm thử
 
-pytest đã có trong requirements.txt. Chạy unit và regression tests:
-
-~~~bash
+```bash
 python -m pytest tests -q
-~~~
+```
 
-Chạy riêng các kiểm thử xác thực Supabase:
+Chạy một nhóm kiểm thử cụ thể bằng đường dẫn file, ví dụ:
 
-~~~bash
-python -m pytest tests/test_supabase_auth_service.py tests/test_supabase_http_contract.py tests/test_ui_auth.py -q
-~~~
-
-`src/supabase_auth.py` là module xác thực Python; `supabase/migrations/` chỉ chứa SQL, không thay thế SDK `supabase`. Không có import `src.chatbot.browser`/`brower` trong mã nguồn hiện tại; module khởi động nền là `src/chatbot/warmup.py`. `python -m src.diagnostics` kiểm tra import và báo rõ module/gói nào thiếu.
+```bash
+python -m pytest tests/test_app.py tests/test_ui_auth.py -q
+```
 
 ## Cấu trúc dự án
 
-~~~text
-app.py                         Giao diện Streamlit và điều hướng
-assets/                        CSS giao diện
-static/                        Ảnh, font và tài nguyên tĩnh
-src/chatbot/                   Phân tích câu hỏi, truy xuất và tạo câu trả lời
-src/retrieval/                 Tìm kiếm và lọc bằng chứng
-src/ingestion/                 Đọc PDF, tạo JSON và xây ChromaDB
-src/models/                    Kết nối Ollama
-src/config/                    Đọc cấu hình
-src/ui_auth.py                 Giao diện xác thực
-src/supabase_auth.py           Tích hợp Supabase Auth
-supabase/migrations/            Migration hồ sơ và RLS
-data/raw/                       PDF nguồn và manifest
-data/processed/                 JSON sinh từ PDF
-data/intent/                    Mẫu và nhãn nhận diện intent
-data/training/                  Ví dụ diễn đạt
-data/evaluation/                Bộ câu hỏi đánh giá
-evaluation/                     Công cụ đánh giá offline
-models/                         Model intent
-scripts/                        Công cụ kiểm tra và đánh giá
-tests/                          Unit và regression tests
-~~~
+```text
+app.py                    Giao diện Streamlit và điều hướng
+assets/                   CSS giao diện
+static/                   Hình ảnh, font và tài nguyên tĩnh
+src/chatbot/              Phân tích, điều phối, lập kế hoạch và định dạng câu trả lời
+src/retrieval/            Tìm kiếm, hợp nhất thứ hạng và lọc tài liệu
+src/ingestion/            Đọc PDF, chuẩn hóa dữ liệu và dựng ChromaDB
+src/models/               Kết nối mô hình Ollama
+src/config/               Đọc cấu hình ứng dụng
+src/ui_auth.py            Giao diện đăng nhập và hồ sơ
+src/supabase_auth.py      Tích hợp Supabase Auth
+data/raw/                 PDF nguồn và manifest
+data/processed/           Dữ liệu có cấu trúc trích xuất từ nguồn
+data/intent/              Dữ liệu huấn luyện intent
+data/training/            Ví dụ diễn đạt
+data/evaluation/          Bộ Q&A và audit dữ liệu
+evaluation/               Runner và bộ đánh giá offline
+models/                   Model intent đã lưu
+scripts/                  Setup, xây dữ liệu và tiện ích kiểm tra
+supabase/migrations/      SQL migration hồ sơ và RLS
+tests/                    Unit và regression tests
+```
 
 ## Giới hạn và bảo mật
 
-- Dự án đang trong giai đoạn phát triển; cần đánh giá và cấu hình thêm trước khi dùng production.
-- Chatbot chỉ tra cứu dữ liệu DHV đã nạp. Thông tin quan trọng cần đối chiếu các kênh chính thức của trường.
-- Không nhập CCCD, mật khẩu, số điện thoại hoặc thông tin cá nhân nhạy cảm vào câu hỏi.
-- .env, Supabase secret key, lịch sử hội thoại, index cục bộ trong storage/ và báo cáo riêng không được commit. Index tham khảo trong chroma_db/ hiện được theo dõi trong repo.
-- Tắt xác nhận email là lựa chọn cho bản demo, không xác thực quyền sở hữu địa chỉ email.
+- Đây là đồ án hỗ trợ tra cứu, không phải hệ thống tư vấn tuyển sinh chính thức. Hãy đối chiếu thông tin quan trọng tại [Cổng tuyển sinh DHV](https://tuyensinh.dhv.edu.vn/).
+- Độ chính xác phụ thuộc vào tài liệu đã nạp, chất lượng truy xuất và cấu hình model. Thông báo “chưa có dữ liệu” không khẳng định trường không cung cấp thông tin đó.
+- Không nhập CCCD, mật khẩu hoặc thông tin cá nhân nhạy cảm vào câu hỏi.
+- Mặc định ứng dụng chỉ lắng nghe trên `127.0.0.1`. Không mở ra mạng công cộng nếu chưa cấu hình xác thực, HTTPS và biện pháp bảo vệ phù hợp.
+- `.env`, lịch sử chat cục bộ, index riêng trong `storage/` và báo cáo phát sinh không nên commit. Không đưa secret key lên Git.

@@ -109,6 +109,20 @@ class StreamlitAppTests(unittest.TestCase):
             self.assertIn(label, labels)
         self.assertTrue(any("Cổng tuyển sinh DHV" in element.value for element in at.caption))
 
+    def test_chat_css_hides_detached_stale_elements_after_conversation_mounts(self) -> None:
+        css = (PROJECT_ROOT / "assets" / "chat.css").read_text(encoding="utf-8")
+
+        self.assertIn(
+            '[data-testid="stApp"]:has(.st-key-conversation_layout) '
+            ".st-key-chat_landing_reference",
+            css,
+        )
+        self.assertIn(
+            '[data-testid="stElementContainer"][data-stale="true"]',
+            css,
+        )
+        self.assertIn(".st-key-landing_details_reference", css)
+
     def test_new_chat_clears_context_and_saved_chat_restores_its_own_state(self) -> None:
         at = _signed_in_app()
         messages = [{"role": "user", "content": "Hồ sơ cần gì?"},
