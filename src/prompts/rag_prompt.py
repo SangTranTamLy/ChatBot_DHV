@@ -93,7 +93,20 @@ def build_rag_prompt(
     ]
     bounded_comparisons = [dict(comparison) for comparison in (score_comparisons or ())]
     bounded_relations = [dict(relation) for relation in (entity_relations or ())]
-    bounded_verified_facts = [dict(fact) for fact in (verified_facts or ())]
+    # A page_text fact is a copy of an evidence page. When every line is already in
+    # CONTEXT it only doubled the prompt (and Qwen's reading time), so it is not resent.
+    context_text = " ".join(context.split())
+    bounded_verified_facts = [
+        dict(fact) for fact in (verified_facts or ())
+        if not (
+            str(fact.get("fact_type") or "").endswith(".page_text")
+            and all(
+                " ".join(line.split()) in context_text
+                for line in str(fact.get("value") or "").splitlines()
+                if line.strip()
+            )
+        )
+    ]
     if answer_plan is None:
         bounded_answer_plan: dict[str, object] = {
             "mode": "DIRECT_SHORT",

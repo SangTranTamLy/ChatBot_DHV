@@ -1733,6 +1733,15 @@ def _record_and_render_exchange(question: str) -> None:
 
 
 _inject_chat_styles()
+if st.session_state.get("chat_request_in_progress"):
+    # Streamlit fades the previous screen's leftovers until the slow answer run ends
+    # (a rerun does not clear them), so the welcome screen lingered faded; hide them.
+    # The landing card frames are blocks without data-stale (their outer block is
+    # reused for the conversation), so the leftover details block is hidden by key.
+    st.html(
+        '<style>[data-testid="stMainBlockContainer"] [data-stale="true"],'
+        '.st-key-landing_details_reference{display:none !important}</style>'
+    )
 if st.query_params.get("auth") == "recovery":
     # Recovery callbacks carry short-lived credentials in the URL fragment.
     # Handle this route before normal auth restoration or chat rendering.
