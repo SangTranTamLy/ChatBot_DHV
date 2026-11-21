@@ -457,7 +457,7 @@ class TaskFGenerationTests(unittest.TestCase):
         ):
             with self.subTest(method=method):
                 self.assertIn(method.casefold(), answer.casefold())
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
 
     def test_method_conditions_followup_answers_all_methods_without_treating_just_now_as_current(self) -> None:
         llm = EchoEvidenceLLM()
@@ -544,7 +544,7 @@ class TaskFGenerationTests(unittest.TestCase):
         self.assertIn("tổng điểm 03 môn", second["answer"].casefold())
         self.assertIn("Toán + 02 môn có điểm cao nhất", second["answer"])
         self.assertIn("Ngữ văn + 02 môn có điểm cao nhất", second["answer"])
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
         self.assertEqual(
             second["sources"],
             [{
@@ -635,7 +635,7 @@ class TaskFGenerationTests(unittest.TestCase):
                 for item in selected
             )
         )
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
 
     def test_implicit_score_range_support_question_uses_scholarship_policy(self) -> None:
         question = "Thí sinh đạt từ 21 đến 25,5 điểm được hỗ trợ học phí thế nào trong năm 2026?"

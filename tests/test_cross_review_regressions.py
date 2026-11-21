@@ -101,6 +101,141 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertIn("12.750.000", str(followup["answer"]))
         self.assertNotIn("14.250.000", str(followup["answer"]))
 
+    def _followup(self, question: str) -> str:
+        first_question = "Học phí học kỳ I năm 2026 của DHV là bao nhiêu?"
+        first = self.ask(first_question)
+        return str(self.service.ask(
+            question,
+            conversation_state=first.get("state"),
+            conversation_history=[
+                {"role": "user", "content": first_question},
+                {"role": "assistant", "content": str(first["answer"])},
+            ],
+            bypass_cache=True,
+        )["answer"])
+
+    def test_paid_in_advance_reports_the_balance(self) -> None:
+        answer = str(self.ask("Em đã nộp trước 30% học phí HK1 DHV thì còn phải đóng bao nhiêu?")["answer"])
+        self.assertIn("còn phải đóng là 8.750.000", answer)
+
+    def test_followup_excluding_two_named_fees_keeps_both_exclusions(self) -> None:
+        answer = self._followup(
+            "Vậy tổng không gồm phí nhập học và phí kiểm tra năng lực tiếng Anh là bao nhiêu?"
+        )
+        self.assertIn("12.750.000", answer)
+        self.assertNotIn("14.250.000", answer)
+
+    def test_which_admission_methods_question_gets_the_verified_list(self) -> None:
+        # The landing-page suggestion sends this wording; it took ~60 s through the model
+        # because "theo phương thức nào" was read as a single fact, not the method list.
+        class NoModel:
+            def generate(self, prompt: str) -> str:
+                raise AssertionError("the verified method list needs no model")
+
+        service = ChatService(retriever=_retriever(), llm=NoModel())
+        for question in (
+            "Năm 2026 DHV xét tuyển theo phương thức nào?",
+            "DHV xét tuyển bằng phương thức nào?",
+        ):
+            with self.subTest(question=question):
+                result = service.ask(question, bypass_cache=True)
+                self.assertEqual(result["status"], "ok")
+                self.assertIn("Xét tuyển kết quả học tập THPT (học bạ)", str(result["answer"]))
+
+    def test_codex_round10_regressions(self) -> None:
+        cases = {
+            # "những" folds to the same "nhung" as "nhưng"; it introduces the excluded fees here.
+            "Tổng học phí học kỳ I DHV không gồm những khoản như phí nhập học và phí học liệu là bao nhiêu?":
+                ("12.500.000", "14.250.000"),
+            "Tổng học phí học kỳ I DHV không gồm khoản mà trường gọi là phí nhập học là bao nhiêu?":
+                ("12.750.000", "14.250.000"),
+            # "không" three words before the support word still negates it.
+            "Học phí 20 tín chỉ DHV nếu không được trường hỗ trợ 30% thì phải đóng bao nhiêu?":
+                ("25.000.000", "17.500.000"),
+        }
+        for question, (expected, wrong) in cases.items():
+            with self.subTest(question=question):
+                answer = str(self.ask(question)["answer"])
+                self.assertIn(expected, answer)
+                self.assertNotIn(wrong, answer)
+        for question in (
+            "Có phải học phí HKI DHV là 12,5 triệu đồng và không bao gồm phí nhập học không?",
+            "Có phải học phí HKI DHV là 12,5 triệu đồng và chưa bao gồm phí nhập học không?",
+        ):
+            with self.subTest(question=question):
+                confirmed = str(self.ask(question)["answer"])
+                self.assertTrue(confirmed.startswith("Đúng."), confirmed)
+
+    def test_codex_round11_regressions(self) -> None:
+        cases = {
+            # "có tính chất" is not a contrast that re-includes a fee.
+            "Tổng học phí học kỳ I DHV không gồm những khoản có tính chất như phí nhập học và phí học liệu là bao nhiêu?":
+                ("12.500.000", "14.250.000"),
+            # A negation in the previous sentence does not negate the support.
+            "Em chưa rõ. Nếu được hỗ trợ 30% học phí HK1 DHV thì còn phải đóng bao nhiêu?":
+                ("8.750.000", "phải đóng đủ"),
+        }
+        for question, (expected, wrong) in cases.items():
+            with self.subTest(question=question):
+                answer = str(self.ask(question)["answer"])
+                self.assertIn(expected, answer)
+                self.assertNotIn(wrong, answer)
+
+    def test_method_advice_is_not_turned_into_the_method_list(self) -> None:
+        from src.chatbot.query_analysis import analyze_question
+
+        for question in (
+            "Em nên xét tuyển theo phương thức nào vào DHV nếu chỉ có điểm học bạ?",
+            "Với điểm học bạ của em, DHV xét tuyển theo phương thức nào là tốt nhất?",
+        ):
+            with self.subTest(question=question):
+                self.assertNotEqual(analyze_question(question).entities.get("query_mode"), "LIST")
+
+    def test_multi_channel_contact_question_keeps_every_requested_channel(self) -> None:
+        class ContactComposer:
+            def generate(self, prompt: str) -> str:
+                return (
+                    "Tổng đài tư vấn tuyển sinh DHV: 0287 1000 888. "
+                    "Email liên hệ của DHV: info@dhv.edu.vn, media@dhv.edu.vn."
+                )
+
+        for question in (
+            "Số điện thoại và email tuyển sinh của DHV là gì?",
+            "Cho em xin hotline và mail tuyển sinh của DHV?",
+        ):
+            with self.subTest(question=question):
+                result = ChatService(retriever=_retriever(), llm=ContactComposer()).ask(
+                    question, bypass_cache=True
+                )
+                self.assertIn("0287 1000 888", str(result["answer"]))
+                self.assertIn("info@dhv.edu.vn", str(result["answer"]))
+
+    def test_common_questions_with_verified_answers_skip_the_model(self) -> None:
+        # Measured with real Qwen: these took 10-104 s (often two model calls) although a
+        # verified answer extracted from the sources already existed. Owner chose speed.
+        class CountingLLM:
+            calls = 0
+
+            def generate(self, prompt: str) -> str:
+                CountingLLM.calls += 1
+                return "Câu trả lời do mô hình viết lại."
+
+        service = ChatService(retriever=_retriever(), llm=CountingLLM())
+        expected = {
+            "Phương thức xét tuyển năm 2026": "phương thức",
+            "Điều kiện xét tuyển vào DHV?": "tốt nghiệp",
+            "Trường có những ngành nào?": "ngành",
+            "Học bổng cho thủ khoa là bao nhiêu?": "100%",
+            # Contact questions intentionally keep the composer (see rag_chain).
+        }
+        for question, phrase in expected.items():
+            with self.subTest(question=question):
+                CountingLLM.calls = 0
+                result = service.ask(question, bypass_cache=True)
+                self.assertEqual(result["status"], "ok")
+                self.assertIn(phrase, str(result["answer"]))
+                self.assertEqual(CountingLLM.calls, 0)
+
     def test_complete_precomputed_answer_skips_the_model(self) -> None:
         class CountingLLM:
             calls = 0

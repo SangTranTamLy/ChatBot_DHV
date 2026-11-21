@@ -2317,16 +2317,28 @@ def _extract_entities(normalized: str, state: ConversationState) -> dict[str, ob
         "nhung gi", "gom nhung", "gom gi", "toan bo", "tat ca",
         "cac nganh", "nganh nao", "nganh gi", "nhung nganh",
     ))
-    method_list_requested = "phuong thuc" in normalized and any(
-        marker in normalized
-        for marker in (
-            "cac phuong thuc",
-            "nhung phuong thuc",
-            "liet ke",
-            "liet ra",
-            "moi phuong thuc",
-            "tung phuong thuc",
+    method_list_requested = "phuong thuc" in normalized and (
+        any(
+            marker in normalized
+            for marker in (
+                "cac phuong thuc",
+                "nhung phuong thuc",
+                "liet ke",
+                "liet ra",
+                "moi phuong thuc",
+                "tung phuong thuc",
+            )
         )
+        # "xét tuyển theo phương thức nào?" (the landing suggestion) asks for the list,
+        # unlike advice such as "em nên chọn phương thức nào?".
+        # Only the short plain form ("[Năm 2026] DHV/trường xét tuyển theo phương thức nào?",
+        # the landing suggestion) is the list request; longer wordings may be advice
+        # ("... là tốt nhất", "em nên ...") and keep their old routing.
+        or bool(re.fullmatch(
+            r"(?:nam 20\d\d )?(?:dhv|truong|truong dai hoc hung vuong)?\s*"
+            r"(?:nam 20\d\d )?xet tuyen (?:theo|bang|qua) (?:nhung )?phuong thuc nao(?: nam 20\d\d)?[?.!]*",
+            normalized,
+        ))
     )
     scholarship_catalog_requested = bool(
         re.search(r"\bhoc bong\s+(?:gi|nao)\b", normalized)

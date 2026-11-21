@@ -1024,11 +1024,8 @@ def ask_chatbot(
             deterministic=True,
         )
         trace["answer_plan"] = answer_plan.to_dict()
-        return finish(
-            catalog_answer,
-            answer_plan,
-            skip_composer=bool(catalog_answer.get("major_lookup")),
-        )
+        # The verified major catalog is returned as is (same reason as direct answers).
+        return finish(catalog_answer, answer_plan, skip_composer=True)
 
     if _school_info_detail_missing_evidence(analysis, evidence):
         trace["evidence_boundary"] = "requested_school_info_detail_missing"
@@ -1329,25 +1326,16 @@ def ask_chatbot(
             answer_plan = plan_answer(analysis, evidence=evidence, deterministic=True)
             trace["answer_plan"] = answer_plan.to_dict()
             trace["final_status"] = "ok"
-            deterministic_scholarship_range = bool(
-                analysis.intent == "HOI_HOC_BONG"
-                and re.search(
-                    r"(?<!\d)\d+(?:[.,]\d+)?\s*(?:đến|tới|[-–—])\s*\d+(?:[.,]\d+)?(?!\d)",
-                    analysis.question,
-                    re.IGNORECASE,
-                )
-            )
+            # A validated answer extracted or calculated from verified sources is returned as
+            # is. Rewording it with Qwen cost 10-104 s per question (often two calls after a
+            # rejected draft) and could add unsupported content (owner's choice: speed).
+            # Exception: contact questions keep the composer. Their direct answer covers one
+            # channel, and channel wordings ("mail", "hotline", "fanpage"...) are too varied to
+            # detect a multi-channel request reliably (Codex rounds 10-11).
             return finish(
                 validated_direct_answer,
                 answer_plan,
-                skip_composer=bool(
-                    (enrollment_answer and analysis.intent in {"HOI_NHAP_HOC", "HOI_HO_SO"})
-                    or deterministic_scholarship_range
-                    or supplementary_detail_question
-                    # A tuition answer calculated from the verified fee table (complete or
-                    # partial) is returned as is; rewording it only cost 15-50 s (owner's choice).
-                    or (analysis.intent == "HOI_HOC_PHI" and "fee_coverage" in trace)
-                ),
+                skip_composer=analysis.intent != "HOI_CO_SO_LIEN_HE",
             )
 
     strict_scholarship_request = analysis.intent == "HOI_HOC_BONG" and (

@@ -176,6 +176,10 @@ def excluded_fee_items(question: str) -> tuple[str, ...]:
     exclusion = re.search(r"\b(?:khong gom|khong bao gom|khong tinh|ngoai tru|tru)\b", folded)
     if not exclusion:
         return ()
+    # "không gồm phí nhập học nhưng có phí học liệu": the exclusion ends at the contrast.
+    # Known limit: "không gồm phí nhập học nhưng có phí học liệu" also excludes the learning
+    # materials. Three keyword attempts to end the exclusion at a contrast each broke other
+    # wordings (accent folding merges nhưng/những, "mà" joins relative clauses), so reverted.
     tail = folded[exclusion.end():]
     return tuple(
         key for key, markers, _label in FEE_ROW_SPECS[1:]

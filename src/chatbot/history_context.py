@@ -145,6 +145,11 @@ def _resolve_fee_followup(
             resolved = f"Tại DHV{year_suffix}: {question.strip()}"
         else:
             resolved = f"Học phí{year_suffix} của DHV: {question.strip()}"
+    elif excluded_fee_items(question) and any(
+        marker in text for marker in ("tong", "cong het", "cong lai", "het bao nhieu")
+    ):
+        # Checked before the English-only rewrite, which would drop "không gồm phí nhập học".
+        resolved = f"Tổng các khoản thu {period}{year_suffix} của DHV: {question.strip()}"
     elif excludes_optional_english_test(question) and "tieng anh" in text:
         resolved = (
             f"Tổng các khoản thu {period}{year_suffix} của DHV, không gồm phí kiểm tra năng lực tiếng Anh, "

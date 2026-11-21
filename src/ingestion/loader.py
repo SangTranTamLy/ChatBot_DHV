@@ -115,7 +115,12 @@ def load_verified_documents(
             if status != "verified" or source.get("verified") is not True:
                 result.stats.skipped_unverified += 1
                 continue
-            if target_year is not None and structured.get("year") != target_year:
+            year = structured.get("year")
+            # A verified source without a valid year is broken data, not "another year":
+            # skipping it silently let a rebuild publish an index missing that source.
+            if not isinstance(year, int) or isinstance(year, bool):
+                raise MetadataError("verified structured JSON needs an integer year")
+            if target_year is not None and year != target_year:
                 result.stats.skipped_other_year += 1
                 continue
             documents = load_structured_json_file(path)

@@ -933,7 +933,7 @@ class IntentAndYearSweepTests(unittest.TestCase):
         # The verified scholarship catalogue spans more than the default
         # retrieval window; keep the bounded policy-page budget explicit.
         self.assertEqual(retriever.call["top_k"], 96)
-        self.assertTrue(llm.prompt)
+        self.assertFalse(llm.prompt)  # verified answers are returned without the model
         self.assertEqual(result["status"], "ok")
         self.assertIn("Chính sách học bổng Hào khí Hùng Vương", str(result["answer"]))
         self.assertIn("Học bổng Cam kết hoàn học phí", str(result["answer"]))

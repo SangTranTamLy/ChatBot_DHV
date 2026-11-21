@@ -144,7 +144,7 @@ class TaskResponseRegressionTests(unittest.TestCase):
         self.assertEqual(result["status"], "ok")
         self.assertGreaterEqual(str(result["answer"]).count("- "), 3)
         self.assertIn("50%", result["answer"])
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
 
     def test_followup_lists_conditions_for_each_scholarship_without_mixing_financial_files(self) -> None:
         result, llm = self._ask("điều kiện của những học bổng đó là gì")
@@ -176,7 +176,7 @@ class TaskResponseRegressionTests(unittest.TestCase):
         self.assertNotIn("12.500.000", answer)
         self.assertNotIn("23.250.000", answer)
         self.assertNotIn("DHV 2026 - Chính sách học bổng DHV 2026", answer)
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
 
     def test_named_scholarship_conditions_are_scoped_to_that_policy(self) -> None:
         result, llm = self._ask("Học bổng Tài năng điều kiện thế nào?")
@@ -187,7 +187,7 @@ class TaskResponseRegressionTests(unittest.TestCase):
         self.assertIn("thành tích nổi bật", answer)
         self.assertNotIn("Học bổng tuyển sinh", answer)
         self.assertNotIn("Học bổng Đôi bạn cùng tiến", answer)
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
 
     def test_formula_does_not_turn_into_a_threshold_answer(self) -> None:
         result, _ = self._ask("Cách tính điểm xét tuyển học bạ")

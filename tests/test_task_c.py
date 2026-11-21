@@ -293,7 +293,7 @@ class TaskCTests(unittest.TestCase):
         self.assertIn("đăng ký vào DHV và ngành học mong muốn", result["answer"])
         self.assertIn("13/08/2026", result["answer"])
         self.assertNotIn("các bước", result["answer"].casefold())
-        self.assertTrue(llm.called)
+        self.assertFalse(llm.called)  # verified answers are returned without the model
 
     def test_contact_validator_rejects_unverified_phone_and_retries_from_evidence(self) -> None:
         category = "co_so_lien_he"
