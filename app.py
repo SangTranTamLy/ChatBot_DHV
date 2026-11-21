@@ -315,7 +315,7 @@ def _migrate_legacy_session_history(previous_owner: object, owner: str, user: ob
                 continue
             chat_id = int(raw_chat_id)
             _CHAT_HISTORY_STORE.save_conversation(
-                owner, chat_id, conversation, int(next_chat or 0)
+                owner, chat_id, {"revision": 0, **conversation}, int(next_chat or 0)
             )
     except (ChatHistoryStorageError, TypeError, ValueError):
         _LOGGER.exception("Unable to migrate in-memory chat history")
@@ -1073,6 +1073,7 @@ def _save_current_chat() -> None:
     conversation = {
         "id": chat_id,
         "conversation_key": existing.get("conversation_key"),
+        "revision": existing.get("revision", 0),
         "title": title,
         "created_at": existing.get("created_at") or now,
         "updated_at": now if changed else (existing.get("updated_at") or now),
@@ -1082,7 +1083,7 @@ def _save_current_chat() -> None:
     }
     chats[chat_id] = conversation
     try:
-        _CHAT_HISTORY_STORE.save_conversation(
+        chats[chat_id] = _CHAT_HISTORY_STORE.save_conversation(
             owner, chat_id, conversation, st.session_state.get("next_chat", chat_id)
         )
     except ChatHistoryStorageError:
@@ -1825,9 +1826,9 @@ if isinstance(queued_question, str) and queued_question.strip():
         try:
             with st.container(key="conversation_pending_answer"):
                 _record_and_render_exchange(queued_question)
-            st.session_state.pop("pending_question", None)
             _save_current_chat()
         finally:
+            st.session_state.pop("pending_question", None)
             st.session_state.chat_request_in_progress = False
             st.session_state.chat_request_phase = "idle"
         st.rerun()
