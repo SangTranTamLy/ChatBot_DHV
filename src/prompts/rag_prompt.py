@@ -93,6 +93,9 @@ def build_rag_prompt(
     ]
     bounded_comparisons = [dict(comparison) for comparison in (score_comparisons or ())]
     bounded_relations = [dict(relation) for relation in (entity_relations or ())]
+    # Do not drop page_text facts that repeat CONTEXT: with them removed Qwen 7B answered
+    # "Năm 2026 DHV xét tuyển theo phương thức nào?" with one method plus an invented
+    # fanpage link, the validator rejected it and the user only got "no info" (c2bf28a).
     bounded_verified_facts = [dict(fact) for fact in (verified_facts or ())]
     if answer_plan is None:
         bounded_answer_plan: dict[str, object] = {

@@ -12,6 +12,7 @@ from src.config.settings import settings
 from .evidence import EvidenceBundle
 from .query_semantics import (
     enrollment_request,
+    excluded_fee_items,
     excludes_optional_english_test,
     is_fee_table_page_text,
     is_semester_fee_total_question,
@@ -596,7 +597,9 @@ def _optional_fee_total_from_evidence(
     *,
     target_year: int | None = None,
 ) -> int | None:
-    if not is_semester_fee_total_question(question):
+    # A total that excludes a named fee is not the published table total; the fee
+    # formatter derives it from the verified rows, so this whole-table check does not apply.
+    if not is_semester_fee_total_question(question) or excluded_fee_items(question):
         return None
     expected_year = settings.target_year if target_year is None else int(target_year)
     for chunk in evidence.chunks:
@@ -653,7 +656,11 @@ def _optional_fee_total_failure(
         evidence, question, target_year=target_year
     )
     if expected_total is None:
-        if is_semester_fee_total_question(question) and re.search(r"\d{1,3}(?:\.\d{3})+", answer):
+        if (
+            is_semester_fee_total_question(question)
+            and not excluded_fee_items(question)
+            and re.search(r"\d{1,3}(?:\.\d{3})+", answer)
+        ):
             return "optional_fee_total_unverified"
         return ""
     folded_answer = _fold_text(answer)

@@ -293,7 +293,7 @@ class TaskCTests(unittest.TestCase):
         self.assertIn("đăng ký vào DHV và ngành học mong muốn", result["answer"])
         self.assertIn("13/08/2026", result["answer"])
         self.assertNotIn("các bước", result["answer"].casefold())
-        self.assertTrue(llm.called)
+        self.assertFalse(llm.called)  # verified answers are returned without the model
 
     def test_contact_validator_rejects_unverified_phone_and_retries_from_evidence(self) -> None:
         category = "co_so_lien_he"
@@ -352,7 +352,7 @@ class TaskCTests(unittest.TestCase):
         self.assertEqual(result["sources"], [{"title": "Học phí DHV 2026", "url": SOURCE_URL}])
         self.assertNotIn("fake.invalid", result["answer"])
         self.assertIn("1.250.000 đồng/tín chỉ", result["answer"])
-        self.assertTrue(llm.called)
+        self.assertFalse(llm.called)  # calculated tuition skips the model
 
     def test_tuition_validator_does_not_relabel_total_cost_as_tuition(self) -> None:
         documents = [
@@ -449,7 +449,8 @@ class TaskCTests(unittest.TestCase):
         self.assertEqual(result_2024["trace"]["evidence_count"], 1)
         self.assertIn("1.100.000", result_2024["answer"])
         self.assertNotIn("1.250.000", result_2024["answer"])
-        self.assertTrue(llm_2024.called)
+        # Calculated tuition answers are returned without the model.
+        self.assertFalse(llm_2024.called)
 
         retriever_2026 = RecordingRetriever(
             [

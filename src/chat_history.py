@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 from threading import RLock
 from typing import Any, Mapping
+from uuid import uuid4
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +77,7 @@ class ChatHistoryStore:
                 continue
             chat = dict(raw_chat)
             chat["id"] = chat_id
+            chat.setdefault("revision", 0)
             if not isinstance(chat.get("messages"), list):
                 chat["messages"] = []
             if not isinstance(chat.get("conversation_state"), dict):
@@ -89,14 +91,34 @@ class ChatHistoryStore:
         next_chat = max(saved_next_chat, max(chats, default=0))
         return chats, next_chat
 
+    def allocate_conversation(
+        self, user_id: str, *, initial: bool = False,
+    ) -> dict[str, Any]:
+        """Durably reserve an account-wide ID before a tab starts using it.
+
+        Empty reservations are not displayed as saved conversations. The first
+        implicit conversation keeps ID zero for compatibility with existing UI.
+        """
+        with _STORE_LOCK:
+            chats, next_chat = self.load_user(user_id)
+            chat_id = 0 if initial and not chats and next_chat == 0 else next_chat + 1
+            conversation = {
+                "id": chat_id,
+                "conversation_key": uuid4().hex,
+                "revision": 0,
+                "messages": [],
+                "conversation_state": {},
+            }
+            return self.save_conversation(user_id, chat_id, conversation, chat_id)
+
     def save_conversation(
         self,
         user_id: str,
         chat_id: int,
         conversation: Mapping[str, Any],
         next_chat: int,
-    ) -> None:
-        """Atomically update one conversation without replacing other accounts' data."""
+    ) -> dict[str, Any]:
+        """Save and return one conversation. Unversioned writes can only touch legacy rows."""
         account_id = self._normalise_user_id(user_id)
         try:
             numeric_chat_id = int(chat_id)
@@ -108,6 +130,9 @@ class ChatHistoryStore:
             raise ChatHistoryStorageError("Nội dung lịch sử chat không thể lưu thành JSON.") from exc
         if numeric_chat_id < 0 or not isinstance(serialisable_conversation, dict):
             raise ChatHistoryStorageError("Cuộc trò chuyện cần lưu không hợp lệ.")
+        revision = serialisable_conversation.get("revision")
+        if "revision" in serialisable_conversation and (type(revision) is not int or revision < 0):
+            raise ChatHistoryStorageError("Phiên bản cuộc trò chuyện không hợp lệ.")
 
         with _STORE_LOCK:
             payload = self._read_document()
@@ -120,7 +145,29 @@ class ChatHistoryStore:
             if not isinstance(chats, dict):
                 chats = {}
                 account["chats"] = chats
+            existing = chats.get(str(numeric_chat_id))
+            if isinstance(existing, dict):
+                # A numeric ID is an address, not proof that this is the same
+                # conversation. Legacy callers without keys retain ID updates;
+                # allocated conversations require their persisted ownership key.
+                if existing.get("conversation_key") != serialisable_conversation.get("conversation_key"):
+                    raise ChatHistoryStorageError(
+                        "ID cuộc trò chuyện đã thuộc về một cuộc trò chuyện khác."
+                    )
+                if (
+                    existing.get("created_at")
+                    and serialisable_conversation.get("created_at") != existing["created_at"]
+                ):
+                    raise ChatHistoryStorageError(
+                        "ID cuộc trò chuyện đã thuộc về một cuộc trò chuyện khác."
+                    )
+                if existing.get("revision", 0) != (revision or 0):
+                    raise ChatHistoryStorageError(
+                        "Cuộc trò chuyện đã được cập nhật ở một phiên khác."
+                    )
             serialisable_conversation["id"] = numeric_chat_id
+            if revision is not None and serialisable_conversation != existing:
+                serialisable_conversation["revision"] = revision + 1
             chats[str(numeric_chat_id)] = serialisable_conversation
             try:
                 saved_next_chat = max(0, int(account.get("next_chat", 0) or 0))
@@ -132,6 +179,7 @@ class ChatHistoryStore:
                 numeric_chat_id,
             )
             self._write_document(payload)
+            return serialisable_conversation
 
     def _write_document(self, payload: dict[str, Any]) -> None:
         temporary_path: Path | None = None

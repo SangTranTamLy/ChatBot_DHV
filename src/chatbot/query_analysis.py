@@ -2317,16 +2317,28 @@ def _extract_entities(normalized: str, state: ConversationState) -> dict[str, ob
         "nhung gi", "gom nhung", "gom gi", "toan bo", "tat ca",
         "cac nganh", "nganh nao", "nganh gi", "nhung nganh",
     ))
-    method_list_requested = "phuong thuc" in normalized and any(
-        marker in normalized
-        for marker in (
-            "cac phuong thuc",
-            "nhung phuong thuc",
-            "liet ke",
-            "liet ra",
-            "moi phuong thuc",
-            "tung phuong thuc",
+    method_list_requested = "phuong thuc" in normalized and (
+        any(
+            marker in normalized
+            for marker in (
+                "cac phuong thuc",
+                "nhung phuong thuc",
+                "liet ke",
+                "liet ra",
+                "moi phuong thuc",
+                "tung phuong thuc",
+            )
         )
+        # "xét tuyển theo phương thức nào?" (the landing suggestion) asks for the list,
+        # unlike advice such as "em nên chọn phương thức nào?".
+        # Only the short plain form ("[Năm 2026] DHV/trường xét tuyển theo phương thức nào?",
+        # the landing suggestion) is the list request; longer wordings may be advice
+        # ("... là tốt nhất", "em nên ...") and keep their old routing.
+        or bool(re.fullmatch(
+            r"(?:nam 20\d\d )?(?:dhv|truong|truong dai hoc hung vuong)?\s*"
+            r"(?:nam 20\d\d )?xet tuyen (?:theo|bang|qua) (?:nhung )?phuong thuc nao(?: nam 20\d\d)?[?.!]*",
+            normalized,
+        ))
     )
     scholarship_catalog_requested = bool(
         re.search(r"\bhoc bong\s+(?:gi|nao)\b", normalized)
@@ -3388,9 +3400,14 @@ def _apply_school_scope(
     # Follow-up questions inherit only the bounded school slot, never raw
     # conversation text. Greetings/system turns must not inherit it.
     if state.current_school == TARGET_SCHOOL_AMBIGUOUS:
-        is_confirmation = any(
-            marker in normalized
-            for marker in ("dung", "phai", "chinh xac", "vang", "da", "uh", "dung the", "tphcm", "tp hcm", "dhv", "ho chi minh")
+        # Whole words only ("da" is inside "dai hoc"); a newly named school or a "không phải" is not a confirmation.
+        is_confirmation = (
+            target not in {TARGET_SCHOOL_OTHER, TARGET_SCHOOL_MIXED}
+            and not re.search(r"\b(?:khong|chua|sai)\b", normalized)
+            and bool(re.search(
+                r"\b(?:dung|phai|chinh xac|vang|da|uh|dung the|tphcm|tp hcm|dhv|ho chi minh)\b",
+                normalized,
+            ))
         )
         if is_confirmation:
             target = TARGET_SCHOOL_DHV

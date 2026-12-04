@@ -56,7 +56,7 @@ def _tuition_document() -> Document:
 
 
 class QwenFixtureRoutingTests(unittest.TestCase):
-    def test_verified_tuition_fixture_reaches_the_common_composer(self) -> None:
+    def test_verified_tuition_fixture_is_answered_without_the_composer(self) -> None:
         class ComposerProbe:
             def __init__(self) -> None:
                 self.prompts: list[str] = []
@@ -77,10 +77,10 @@ class QwenFixtureRoutingTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)
         self.assertIn("1.250.000", str(result["answer"]))
 
-    def test_unsupported_school_shortening_retries_with_canonical_name_rule(self) -> None:
+    def test_tuition_answer_keeps_canonical_school_name_without_the_composer(self) -> None:
         class CorrectingComposer:
             def __init__(self) -> None:
                 self.prompts: list[str] = []
@@ -103,9 +103,10 @@ class QwenFixtureRoutingTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertEqual(len(llm.prompts), 2)
-        self.assertIn("không rút gọn thành", llm.prompts[1])
-        self.assertEqual(result["trace"]["response_composer"]["status"], "composed")
+        # The composer (and its school-name retry) is skipped for calculated tuition,
+        # so the unsupported shortening can never reach the user.
+        self.assertFalse(llm.prompts)
+        self.assertNotIn("Trường Đại học Hùng Vương là", result["answer"])
         self.assertIn("1.250.000 đồng/tín chỉ", result["answer"])
 
     def test_composer_cannot_replace_requested_unit_price_with_semester_price(self) -> None:

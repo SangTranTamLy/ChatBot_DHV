@@ -176,12 +176,19 @@ def create_ollama_embeddings(
     *,
     model: str | None = None,
     base_url: str | None = None,
+    timeout_seconds: float | None = None,
 ) -> OllamaEmbeddings:
     """Tạo client embedding Ollama từ các tham số hoặc thiết lập của dự án."""
 
     model_name = model or settings.embedding_model
     server_url = base_url or settings.ollama_base_url
-    return OllamaEmbeddings(model=model_name, base_url=server_url)
+    if timeout_seconds is None:
+        timeout_seconds = settings.ollama_timeout_seconds
+    return OllamaEmbeddings(
+        model=model_name,
+        base_url=server_url,
+        client_kwargs={"timeout": timeout_seconds},
+    )
 
 
 def create_embeddings(
@@ -205,9 +212,14 @@ def create_embeddings(
         settings_obj=settings_obj,
     )
     if config.backend == "ollama":
+        timeout = settings_obj.ollama_timeout_seconds
+        timeout_override = (
+            {"timeout_seconds": timeout} if timeout != settings.ollama_timeout_seconds else {}
+        )
         return create_ollama_embeddings(
             model=config.model,
             base_url=config.base_url,
+            **timeout_override,
         )
     if config.backend == "sentence-transformers":
         model_name = config.model

@@ -172,7 +172,7 @@ class TaskGCatalogTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
         catalog = result["trace"]["catalog"]
         self.assertTrue(catalog["deterministic"])
         self.assertEqual(catalog["requested_major"], "Công nghệ thông tin")
@@ -199,7 +199,7 @@ class TaskGCatalogTests(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "ok")
-        self.assertTrue(llm.prompts)
+        self.assertFalse(llm.prompts)  # verified answers are returned without the model
         self.assertEqual(result["trace"]["catalog"]["program_count"], 5)
         self.assertIn("có 5 chương trình đào tạo", result["answer"])
         self.assertNotIn("4", result["answer"])

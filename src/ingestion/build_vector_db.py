@@ -192,6 +192,14 @@ def build_vector_db(
         forbid_current_directory=True,
     )
     load_result = load_verified_documents(data_directory, target_year=target_year)
+    if load_result.stats.metadata_errors:
+        failures = "; ".join(
+            f"{error['file']}: {error['error']}" for error in load_result.errors
+        )
+        raise RuntimeError(
+            f"source validation failed for {load_result.stats.metadata_errors} file(s) "
+            f"in {data_directory}: {failures}; previous index left untouched"
+        )
     if not load_result.documents:
         stats = load_result.stats.as_dict()
         raise RuntimeError(

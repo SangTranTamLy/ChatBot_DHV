@@ -85,6 +85,20 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertEqual(len(at.title), 0)
         self.assertFalse(any(button.key.startswith("chat_suggestion_") for button in at.button))
 
+    def test_pending_answer_hides_faded_leftovers_of_the_previous_screen(self):
+        at = _signed_in_app()
+        # Streamlit 1.66 main area; a wrong container name silently hides nothing.
+        hide_rule = '[data-testid="stMainBlockContainer"] [data-stale="true"]'
+        self.assertFalse(any(hide_rule in str(node.value) for node in at.get("html")))
+        # A screen rendered while an answer is still being produced (AppTest would
+        # otherwise follow the reruns to the finished, idle screen).
+        at.session_state["messages"] = [{"role": "user", "content": "học bổng học phí"}]
+        at.session_state["chat_request_in_progress"] = True
+        at.session_state["chat_request_phase"] = "processing"
+        at.run(timeout=30)
+        self.assertFalse(at.exception)
+        self.assertTrue(any(hide_rule in str(node.value) for node in at.get("html")))
+
     def test_ui_passes_previous_questions_and_answers_to_backend(self):
         previous = [
             {"role": "user", "content": "Hồ sơ nhập học cần gì?"},
