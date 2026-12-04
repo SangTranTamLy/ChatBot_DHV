@@ -13,7 +13,12 @@ from src.models.local_llm import (
 )
 from src.retrieval.retriever import RetrieverEmbeddingError, VectorDatabaseError
 
-from .admission_answers import _evidence_enrollment_answer, _evidence_general_registration_answer
+from .admission_answers import (
+    SCORE_COMPARISON_DISCLAIMER,
+    _evidence_enrollment_answer,
+    _evidence_general_registration_answer,
+    score_comparison_lines,
+)
 from .answer_planner import plan_answer
 from .catalog_formatters import _candidate_values, _evidence_catalog_answer
 from .answer_composer import compose_verified_response
@@ -330,6 +335,16 @@ def _ask_multi_issue(
             info_answer = _evidence_enrollment_answer(sub_analysis, evidence)
         elif sub_analysis.entities.get("request_type") in {"reception_hours", "reception_dates"}:
             info_answer = _evidence_enrollment_answer(sub_analysis, evidence)
+        elif subplan.intent == "HOI_NGUONG_DAU_VAO" and score_comparisons and direct_result is None:
+            # Same verified comparison as a single-issue turn (Qwen dumped raw excerpts here).
+            # Not re-validated, like that branch: the threshold check reads the user's own
+            # score ("bạn nêu là 18") as the published threshold.
+            direct_result = {
+                "answer": "\n".join([*score_comparison_lines(score_comparisons), SCORE_COMPARISON_DISCLAIMER]),
+                "status": "ok",
+                "sources": [dict(source) for source in evidence.sources],
+                "score_comparison": True,
+            }
         elif subplan.intent == "HOI_HOC_PHI":
             info_answer = _evidence_semester_system_answer(sub_analysis, evidence)
             fee_request = analyze_fee_request(sub_analysis.normalized_question)
@@ -606,7 +621,15 @@ def _ask_multi_issue(
         "conversation_state": next_state.to_dict(),
         "trace": trace,
     }
-    if status == "ok" and merged_evidence.is_usable:
+    # A section holding the "no document checklist in the sources" notice must reach the user
+    # as written: rewriting the combined answer let the model replace it with invented papers.
+    # Same for a score comparison: the composer gets no comparisons (score_comparisons=()).
+    has_document_notice = any(
+        result.get("evidence_boundary") == "application_document_checklist_missing"
+        or result.get("score_comparison")
+        for result in sub_results
+    )
+    if status == "ok" and merged_evidence.is_usable and not has_document_notice:
         raw_context = dict(resolved_context or {})
         original_question = str(raw_context.get("original_question") or query)
         raw_context.setdefault("resolved_question", query)

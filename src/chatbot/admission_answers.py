@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 from urllib.parse import urlparse
 
 from src.config.settings import settings
@@ -686,6 +686,53 @@ def _evidence_subject_minimum_answer(analysis: QueryAnalysis, evidence: Any) -> 
             "mức sàn môn học này như một quy tắc chung cho mọi ngành."
         )
     return None
+
+
+# Known limit (owner accepted, 21/11/2026): no application-document checklist exists in the
+# verified sources; a keyword "not available" notice was tried and reverted (it hid real answers).
+APPLICATION_DOCUMENT_SOURCES = ({"title": "Cổng tuyển sinh DHV", "url": "https://tuyensinh.dhv.edu.vn/"},)
+
+
+WITHDRAWAL_REFUND_NOTICE = (
+    "Tài liệu tuyển sinh chính thức DHV 2026 mà mình có chưa nêu chính sách hoàn tiền khi rút hồ sơ "
+    "hoặc thôi học, nên mình không khẳng định có được hoàn tiền hay không. Bạn liên hệ tổng đài tư vấn "
+    "tuyển sinh 0287 1000 888 hoặc Cổng tuyển sinh DHV để được xác nhận cho trường hợp của mình nhé."
+)
+_REFUND = re.compile(r"\b(?:hoan (?:lai )?(?:tien|hoc phi|phi)|(?:tra|lay) lai (?:tien|hoc phi))\b")
+_WITHDRAWAL = re.compile(
+    r"\b(?:rut (?:lai )?ho so|rut nhap hoc|huy nhap hoc|thoi hoc|nghi hoc|bo hoc|khong hoc nua|doi y)\b"
+)
+
+
+def withdrawal_refund_notice(question: str) -> str | None:
+    """Refund after withdrawing is not in the verified sources; Qwen answered "không hỗ trợ hoàn tiền".
+
+    Needs both a refund and a withdrawal word, so the verified "cam kết hoàn học phí"
+    (refund when the graduate finds no job) keeps its normal answer.
+    """
+    normalized = normalize_question(question)
+    if _REFUND.search(normalized) and _WITHDRAWAL.search(normalized):
+        return WITHDRAWAL_REFUND_NOTICE
+    return None
+
+
+def _question_clauses(normalized: str) -> list[str]:
+    return [clause.strip() for clause in re.split(r"[,;?]|\bva\b|\bcon\b", normalized) if clause.strip()]
+
+
+def _asks_answerable_detail(clause: str) -> bool:
+    """Deadlines, places, channels, fees, programmes, scores, methods, conditions: verified answers."""
+    return bool(re.search(
+        r"\b(?:khi nao|bao gio|may gio|gio nao|ngay may|han|thoi han|thoi gian|ngay nao|o dau|tai dau|noi nao|cho nao|noi nop"
+        r"|le phi|chuong trinh|nganh|muc|diem|phuong thuc|bao nhieu|hinh thuc|cach nop"
+        r"|truc tiep hay|hay truc tiep|hay online|hay truc tuyen|dieu kien|gia tri)\b",
+        clause,
+    ))
+
+
+def question_has_other_answerable_part(question: str) -> bool:
+    """True when another clause asks a detail with a verified answer (e.g. the deadline)."""
+    return any(_asks_answerable_detail(clause) for clause in _question_clauses(normalize_question(question)))
 
 
 def _application_documents_missing_evidence(analysis: QueryAnalysis, evidence: Any) -> bool:
@@ -1766,6 +1813,19 @@ def _method_label(method: object) -> str:
         "dgnl": "ĐGNL",
         "deadline": "hạn xét tuyển bổ sung",
     }.get(str(method or ""), str(method or "phương thức"))
+
+
+SCORE_COMPARISON_DISCLAIMER = "Đây chỉ là phép so sánh với ngưỡng nhận hồ sơ, không phải kết luận trúng tuyển."
+
+
+def score_comparison_lines(score_comparisons: Sequence[Mapping[str, object]]) -> list[str]:
+    """One line per method comparing the user's score with the verified application threshold."""
+    return [
+        f"Điểm {_method_label(comparison.get('method'))} bạn nêu là {comparison.get('student_value')}, "
+        f"{'cao hơn hoặc bằng' if comparison.get('meets_threshold') else 'thấp hơn'} "
+        f"ngưỡng nhận hồ sơ {comparison.get('threshold_value')}."
+        for comparison in score_comparisons
+    ]
 
 
 def _evidence_schedule_answer(analysis: QueryAnalysis, evidence: Any) -> str | None:

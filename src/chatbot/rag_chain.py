@@ -12,6 +12,11 @@ from src.retrieval.retriever import RetrieverEmbeddingError, VectorDatabaseError
 from .year_semantics import current_admission_window_answer
 
 from .admission_answers import (
+    APPLICATION_DOCUMENT_SOURCES,
+    SCORE_COMPARISON_DISCLAIMER,
+    score_comparison_lines,
+    withdrawal_refund_notice,
+    question_has_other_answerable_part,
     _application_documents_missing_evidence,
     _evidence_admission_bonus_answer,
     _evidence_admission_combination_answer,
@@ -451,6 +456,24 @@ def ask_chatbot(
     if plan.needs_clarification:
         return _clarification_result(analysis, plan, state)
 
+    refund_notice = withdrawal_refund_notice(query)
+    if refund_notice and not question_has_other_answerable_part(query):
+        # Before decomposition and every answer branch: no source covers this, and the model
+        # invented "DHV không hỗ trợ hoàn tiền" from the tuition and enrollment pages.
+        next_state = update_conversation_state(state, analysis)
+        answer_plan = plan_answer(analysis, status="no_data")
+        trace = _trace(analysis, plan, next_state, answer_plan=answer_plan)
+        trace["evidence_boundary"] = "withdrawal_refund_policy_missing"
+        trace["retrieval_calls"] = 0
+        return _attach_answer_plan({
+            "answer": refund_notice,
+            "sources": [dict(source) for source in APPLICATION_DOCUMENT_SOURCES],
+            "status": "no_data",
+            "state": next_state.to_dict(),
+            "conversation_state": next_state.to_dict(),
+            "trace": trace,
+        }, answer_plan)
+
     analysis, plan, llm = _try_pre_rag_decomposition(
         analysis=analysis,
         plan=plan,
@@ -795,9 +818,11 @@ def ask_chatbot(
     temporal_result = current_admission_window_answer(analysis.question, evidence)
     if temporal_result is not None:
         trace["temporal_checked"] = True
+        # The verdict depends on today's date, which the composer prompt does not carry:
+        # Qwen reworded "đã hết hạn" as "Em có thể tham gia" (live, 22/11/2026).
         return finish(temporal_result, plan_answer(
             analysis, evidence=evidence, status=str(temporal_result["status"]), deterministic=True,
-        ))
+        ), skip_composer=True)
 
     trace["retrieved_docs_count"] = len(documents)
     trace["retrieved_chunks"] = len(documents)
@@ -1403,18 +1428,9 @@ def ask_chatbot(
         return no_data()
 
     if score_comparisons and analysis.intent != "TU_VAN_CHON_NGANH":
-        comparison_lines: list[str] = []
-        for comparison in score_comparisons:
-            label = _method_label(comparison.get("method"))
-            relation_word = "cao hơn hoặc bằng" if comparison.get("meets_threshold") else "thấp hơn"
-            comparison_lines.append(
-                f"Điểm {label} bạn nêu là {comparison.get('student_value')}, "
-                f"{relation_word} ngưỡng nhận hồ sơ {comparison.get('threshold_value')}."
-            )
+        comparison_lines = score_comparison_lines(score_comparisons)
         comparison_lines.extend(_major_admission_score_lines(analysis, evidence))
-        comparison_lines.append(
-            "Đây chỉ là phép so sánh với ngưỡng nhận hồ sơ, không phải kết luận trúng tuyển."
-        )
+        comparison_lines.append(SCORE_COMPARISON_DISCLAIMER)
         answer_plan = plan_answer(analysis, evidence=evidence, deterministic=True)
         trace["answer_plan"] = answer_plan.to_dict()
         return finish({

@@ -1792,6 +1792,15 @@ def _multi_issue_intents(normalized: str, entities: Mapping[str, object]) -> tup
         if intent not in intents:
             intents.append(intent)
 
+    # "18 điểm có đậu không và có học bổng không": the score check is its own issue,
+    # otherwise the scholarship clause takes the whole turn (live, 22/11/2026).
+    # A clause naming the scholarship ("đủ điều kiện nhận học bổng") stays scholarship only.
+    if any(
+        "hoc bong" not in clause
+        and _is_personal_score_comparison_request(clause, entities.get("student_scores"))
+        for clause in re.split(r"[,;]|\b(?:va|con|dong thoi|ngoai ra)\b", normalized)
+    ):
+        add("HOI_NGUONG_DAU_VAO")
     if "hoc phi" in normalized:
         add("HOI_HOC_PHI")
     if "hoc bong" in normalized:
@@ -2959,7 +2968,9 @@ def _classify_intent_rules(normalized: str, entities: dict[str, object], state: 
         ):
             entities["scholarship_request_type"] = "conditions"
         issue_intents = _multi_issue_intents(normalized, entities)
-        if len(issue_intents) >= 2 and _has_standalone_tuition_clause(normalized):
+        if len(issue_intents) >= 2 and (
+            _has_standalone_tuition_clause(normalized) or "HOI_NGUONG_DAU_VAO" in issue_intents
+        ):
             entities["issue_intents"] = list(issue_intents)
             return "MULTI_ISSUE"
         return "HOI_HOC_BONG"
@@ -3634,6 +3645,12 @@ def analyze_question(question: str, state: ConversationState | Mapping[str, obje
     )
 
 
+_INTEREST_PREAMBLE = re.compile(r"^(?:em|minh|toi|con)?\s*(?:muon|dinh|thich|se)\s+(?:hoc|vao|theo|dang ky)\b")
+_QUESTION_MARKER = re.compile(
+    r"\b(?:khong|gi|nao|bao nhieu|sao|the nao|chua|duoc khong|o dau|khi nao|bao gio)\b"
+)
+
+
 def _explicit_issue_analyses(analysis: QueryAnalysis, target_year: int) -> tuple[QueryAnalysis, ...]:
     """Keep original clauses only when every requested issue can be routed safely."""
 
@@ -3653,6 +3670,10 @@ def _explicit_issue_analyses(analysis: QueryAnalysis, target_year: int) -> tuple
     neutral = ConversationState(current_year=int(analysis.entities.get("year") or target_year))
     for part in parts:
         text = normalize_question(part)
+        # "Em muốn học CNTT, ..." only names the major; it is shared below, not a question
+        # of its own (it became a catalog dump next to the real answer, 22/11/2026).
+        if _INTEREST_PREAMBLE.match(text) and not _QUESTION_MARKER.search(text):
+            continue
         child = analyze_question(part, neutral, default_year=neutral.current_year)
         # An elliptical destination still refers to the paperwork in this turn.
         if "ho so" in analysis.normalized_question and not any(x in text for x in ("ho so", "giay to", "nhap hoc")):
