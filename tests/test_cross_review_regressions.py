@@ -236,6 +236,20 @@ class CrossReviewRegressionTests(unittest.TestCase):
                 self.assertIn(phrase, str(result["answer"]))
                 self.assertEqual(CountingLLM.calls, 0)
 
+    def test_abbreviated_major_score_check_is_answered(self) -> None:
+        # "CNTT" is resolved to Công nghệ thông tin but was matched only by its full name.
+        answer = str(self.ask("Em được 18 điểm học bạ có đủ vào CNTT không?")["answer"])
+        self.assertIn("Công nghệ thông tin", answer)
+        self.assertIn("18 điểm", answer)
+
+    def test_is_the_supplementary_round_still_open_checks_the_date(self) -> None:
+        # The deadline (21/8/2026) has passed, so the answer is the same for any later day.
+        for question in ("Đợt xét tuyển bổ sung còn mở không?", "Đợt xét tuyển bổ sung còn hạn không?"):
+            with self.subTest(question=question):
+                result = self.ask(question)
+                self.assertTrue(result.get("temporal_checked"))
+                self.assertIn("đã hết hạn ngày 21/08/2026", str(result["answer"]))
+
     def test_complete_precomputed_answer_skips_the_model(self) -> None:
         class CountingLLM:
             calls = 0

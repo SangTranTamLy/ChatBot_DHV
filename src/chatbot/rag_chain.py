@@ -178,7 +178,9 @@ def _major_admission_score_lines(analysis: Any, evidence: Any) -> list[str]:
         and str(fact.get("major_name") or "").strip()
         and str(fact.get("raw_value") or "").strip() not in {"", "-"}
     ]
-    question = f" {normalize_question(analysis.normalized_question)} "
+    # Also match the resolved major: "CNTT" is resolved to "Công nghệ thông tin" upstream.
+    resolved_major = str(analysis.entities.get("major_name") or "")
+    question = f" {normalize_question(analysis.normalized_question)} {normalize_question(resolved_major)} "
     mentioned: list[str] = []
     for name in sorted({str(fact["major_name"]).strip() for fact in facts}, key=len, reverse=True):
         pattern = rf"\b{re.escape(normalize_question(name))}\b"
