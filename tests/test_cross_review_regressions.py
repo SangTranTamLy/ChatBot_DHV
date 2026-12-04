@@ -242,6 +242,22 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertIn("Công nghệ thông tin", answer)
         self.assertIn("18 điểm", answer)
 
+    def test_score_comparison_answer_skips_the_model(self) -> None:
+        # The comparison is computed from verified scores; Qwen was called twice, both drafts
+        # were rejected, and the user waited 12-51 s for the same computed answer.
+        class CountingLLM:
+            calls = 0
+
+            def generate(self, prompt: str) -> str:
+                CountingLLM.calls += 1
+                return "Bạn chắc chắn đủ điều kiện trúng tuyển."
+
+        result = ChatService(retriever=_retriever(), llm=CountingLLM()).ask(
+            "Em được 18 điểm học bạ có đủ vào CNTT không?", bypass_cache=True
+        )
+        self.assertIn("18 điểm", str(result["answer"]))
+        self.assertEqual(CountingLLM.calls, 0)
+
     def test_is_the_supplementary_round_still_open_checks_the_date(self) -> None:
         # The deadline (21/8/2026) has passed, so the answer is the same for any later day.
         for question in ("Đợt xét tuyển bổ sung còn mở không?", "Đợt xét tuyển bổ sung còn hạn không?"):

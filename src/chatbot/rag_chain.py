@@ -908,7 +908,9 @@ def ask_chatbot(
             ),
             "sources": [dict(source) for source in evidence.sources],
             "status": "ok",
-        }, answer_plan)
+        # Computed from verified scores: rewording cost two Qwen calls (12-51 s) whose drafts
+        # the validator rejected anyway, so the user always got this same answer.
+        }, answer_plan, skip_composer=True)
     if (
         analysis.entities.get("entity_type") == "major_list"
         and score_query_type in {
