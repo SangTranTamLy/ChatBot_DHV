@@ -1737,8 +1737,13 @@ def _record_and_render_exchange(question: str) -> None:
     """Answer the user turn already recorded by the submission callback."""
 
     with st.chat_message("assistant", avatar=":material/school:"):
-        with st.spinner("Đang tra cứu thông tin tuyển sinh..."):
-            result = _ask_question(question)
+        typing = st.empty()
+        typing.html(
+            '<div class="dhv-typing" role="status" aria-label="Đang tra cứu thông tin tuyển sinh">'
+            "<span></span><span></span><span></span></div>"
+        )
+        result = _ask_question(question)
+        typing.empty()
         message: dict[str, Any] = {
             "role": "assistant",
             "content": result["answer"],
