@@ -242,6 +242,17 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertIn("Công nghệ thông tin", answer)
         self.assertIn("18 điểm", answer)
 
+    def test_paid_or_agreed_is_not_read_as_closed(self) -> None:
+        # Review C1: "đã đóng"/"đã đồng ý" fold to "da dong" like "closed".
+        for question in (
+            "Em đã đồng ý nhập học, hồ sơ nhập học gồm gì?",
+            "Em đã đóng tiền nhập học rồi thì cần nộp hồ sơ gì?",
+        ):
+            with self.subTest(question=question):
+                result = self.ask(question)
+                self.assertFalse(result.get("temporal_checked"))
+                self.assertNotIn("còn nhận hồ sơ", str(result["answer"]))
+
     def test_score_comparison_answer_skips_the_model(self) -> None:
         # The comparison is computed from verified scores; Qwen was called twice, both drafts
         # were rejected, and the user waited 12-51 s for the same computed answer.

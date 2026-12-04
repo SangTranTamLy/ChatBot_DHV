@@ -68,7 +68,9 @@ def current_admission_window_answer(question: str, evidence: object, *, today: d
         for term in (
             "bay gio", "hien tai", "hien nay", "hom nay", "con nhan", "con nop",
             "con dang ky", "con kip", "het han chua", "qua han chua", "dang mo",
-            "con mo", "con han", "da dong", "dong chua",
+            # Not "da dong"/"dong chua": without accents they also mean "đã đóng tiền" (paid)
+            # and "đã đồng ý" (agreed), which sent enrolment questions to the date check.
+            "con mo", "con han",
         )
     )
     # Accent normalization makes both ``lúc này`` (right now) and ``lúc nãy``
