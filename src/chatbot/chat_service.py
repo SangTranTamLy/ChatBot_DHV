@@ -24,6 +24,7 @@ from .answer_cache import (
 )
 from .conversational import detect_smalltalk
 from .query_analysis import ConversationState
+from .admission_answers import withdrawal_refund_notice
 from .rag_chain import ask_chatbot as _ask_chatbot
 from .history_context import bounded_history, resolve_history_question
 from .facts import ResolvedContext
@@ -181,6 +182,11 @@ class ChatService:
         payload.setdefault("cache_hit", False)
         payload.setdefault("latency_ms", (time.perf_counter() - t0) * 1000)
 
+        # A refund-after-withdrawal part asked together with another question must not be
+        # dropped silently (review I2): the sources hold no such policy, so say so.
+        refund_notice = withdrawal_refund_notice(norm_q)
+        if refund_notice and refund_notice not in str(payload.get("answer") or ""):
+            payload["answer"] = f"{payload.get('answer') or ''}\n\n{refund_notice}".strip()
         if use_cache and is_cacheable(payload):
             cache_put(cache_key, payload)
 

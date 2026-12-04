@@ -242,6 +242,27 @@ class CrossReviewRegressionTests(unittest.TestCase):
         self.assertIn("Công nghệ thông tin", answer)
         self.assertIn("18 điểm", answer)
 
+    def test_review_i1_i2_multi_part_questions(self) -> None:
+        class CountingLLM:
+            calls = 0
+
+            def generate(self, prompt: str) -> str:
+                CountingLLM.calls += 1
+                return "x"
+
+        service = ChatService(retriever=_retriever(), llm=CountingLLM())
+        # I1: asking for values too does not get a bare name list.
+        answer = service.ask("Học bổng tân sinh viên có những loại nào và giá trị bao nhiêu?", bypass_cache=True)["answer"]
+        self.assertIn("Học bổng Tài năng", answer)
+        self.assertIn("mức hỗ trợ và điều kiện riêng", answer)
+        count = service.ask("Có bao nhiêu loại học bổng?", bypass_cache=True)["answer"]
+        self.assertNotIn("mức hỗ trợ và điều kiện riêng", count)
+        # I2: the refund part is never dropped silently.
+        answer = str(service.ask(
+            "Nếu thôi học thì có được hoàn học phí không và học phí bao nhiêu?", bypass_cache=True
+        )["answer"])
+        self.assertIn("chưa nêu chính sách hoàn tiền", answer)
+
     def test_paid_or_agreed_is_not_read_as_closed(self) -> None:
         # Review C1: "đã đóng"/"đã đồng ý" fold to "da dong" like "closed".
         for question in (

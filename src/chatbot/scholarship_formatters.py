@@ -375,6 +375,14 @@ def _evidence_scholarship_catalog_answer(analysis: QueryAnalysis, evidence: Any)
         (count_sentence + "\n" if analysis.entities.get("query_mode") == "LIST_AND_COUNT" else "")
         + f"Các đề mục/chính sách học bổng được nêu trong tài liệu tuyển sinh DHV {target_year}:\n"
         + "\n".join(f"{index}. {title}" for index, title in enumerate(headings, start=1))
+        # Hỏi cả giá trị (review I1): danh mục chỉ có tên, nên nói rõ thay vì bỏ qua nửa câu.
+        # Không bắt "bao nhieu" trơn: "có bao nhiêu loại học bổng" là câu hỏi đếm.
+        + (
+            "\n\nMỗi học bổng có mức hỗ trợ và điều kiện riêng. Bạn hỏi tên một học bổng cụ thể"
+            " để mình trả lời đúng mức của học bổng đó nhé."
+            if re.search(r"\b(?:gia tri|muc hoc bong|muc ho tro|phan tram|bao nhieu tien)\b", normalized)
+            else ""
+        )
     )
 
 
