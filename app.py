@@ -769,6 +769,13 @@ def _render_user_message(message: Mapping[str, Any]) -> None:
     # Keep Markdown text styling while preventing image syntax from making the
     # browser fetch remote pixels from user supplied messages.
     safe_content = re.sub(r"(?<!\\)!\[", r"\\![", content)
+    messages = st.session_state.get("messages") or []
+    if st.session_state.get("pending_question") and messages and message is messages[-1]:
+        # Only the question just sent flies up; reopened chats stay still.
+        with st.container(key="latest_user_turn"):
+            with st.chat_message("user", avatar=_current_chat_user_avatar()):
+                st.markdown(safe_content, unsafe_allow_html=False)
+        return
     with st.chat_message("user", avatar=_current_chat_user_avatar()):
         st.markdown(safe_content, unsafe_allow_html=False)
 
@@ -786,10 +793,38 @@ def _latest_assistant_message_index() -> int | None:
     return None
 
 
+def _render_history_answer(message: Mapping[str, Any], *, index: int, latest: bool, reveal: bool) -> None:
+    if not (reveal and latest):
+        with st.chat_message("assistant", avatar=":material/school:"):
+            _render_assistant_content(message, widget_key=f"history_{index}", show_followups=latest)
+        return
+    # The answer that just arrived is revealed top to bottom once, and its question is
+    # brought to the top of the view so the answer is read from its start.
+    with st.container(key="latest_answer_turn"):
+        with st.chat_message("assistant", avatar=":material/school:"):
+            _render_assistant_content(message, widget_key=f"history_{index}", show_followups=True)
+    _scroll_to_top(
+        "const m=[...document.querySelectorAll('[data-testid=\"stChatMessage\"]')];"
+        "const a=document.querySelector('.st-key-latest_answer_turn [data-testid=\"stChatMessage\"]');"
+        "const q=m[m.indexOf(a)-1]||a;"
+    )
+
+
+def _scroll_to_top(find_target_js: str) -> None:
+    """Smoothly scroll the element the JS snippet stores in ``q`` to the top of the view."""
+    st.html(
+        "<script>{" + find_target_js + "if(q){q.style.scrollMarginTop='5.5rem';"
+        "q.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)')"
+        ".matches?'auto':'smooth'})}}</script>",
+        unsafe_allow_javascript=True,
+    )
+
+
 def _render_chat_history() -> None:
     """Display the current conversation history."""
 
     latest_assistant = _latest_assistant_message_index()
+    reveal = st.session_state.pop("reveal_latest_answer", False)
     for index, message in enumerate(st.session_state.messages):
         if not isinstance(message, Mapping):
             continue
@@ -800,12 +835,7 @@ def _render_chat_history() -> None:
         if role == "user":
             _render_user_message(message)
         else:
-            with st.chat_message("assistant", avatar=":material/school:"):
-                _render_assistant_content(
-                    message,
-                    widget_key=f"history_{index}",
-                    show_followups=index == latest_assistant,
-                )
+            _render_history_answer(message, index=index, latest=index == latest_assistant, reveal=reveal)
             if st.button(
                 "Lưu vào sổ tay", icon=":material/bookmark_add:", key=f"save_answer_{index}",
                 type="tertiary",
@@ -1568,6 +1598,7 @@ def _render_conversation() -> None:
 def _render_simple_chat_history() -> None:
     """Render the conversation history."""
     latest_assistant = _latest_assistant_message_index()
+    reveal = st.session_state.pop("reveal_latest_answer", False)
     for index, message in enumerate(st.session_state.messages):
         if not isinstance(message, Mapping):
             continue
@@ -1577,12 +1608,7 @@ def _render_simple_chat_history() -> None:
         if role == "user":
             _render_user_message(message)
         else:
-            with st.chat_message("assistant", avatar=":material/school:"):
-                _render_assistant_content(
-                    message,
-                    widget_key=f"history_{index}",
-                    show_followups=index == latest_assistant,
-                )
+            _render_history_answer(message, index=index, latest=index == latest_assistant, reveal=reveal)
 
 
 def _render_clean_conversation() -> None:
@@ -1739,11 +1765,11 @@ def _record_and_render_exchange(question: str) -> None:
     with st.chat_message("assistant", avatar=":material/school:"):
         typing = st.empty()
         typing.html(
-            '<div class="dhv-typing" role="status" aria-label="Đang tra cứu thông tin tuyển sinh">'
-            "<span></span><span></span><span></span></div>"
+            '<div class="dhv-typing" role="status">'
+            "<span></span><span></span><span></span><em>Đang suy nghĩ…</em></div>"
         )
+        _scroll_to_top("const q=document.querySelector('.st-key-latest_user_turn');")
         result = _ask_question(question)
-        typing.empty()
         message: dict[str, Any] = {
             "role": "assistant",
             "content": result["answer"],
@@ -1754,8 +1780,13 @@ def _record_and_render_exchange(question: str) -> None:
             message["suggested_questions"] = suggestions
         if result.get("sources"):
             message["sources"] = result["sources"]
-        widget_key = f"chat_{st.session_state.active_chat}_{len(st.session_state.messages)}"
-        _render_assistant_content(message, widget_key=widget_key)
+        # Render once, hidden, before saving: a render failure must not be stored and
+        # break every later run. The rerun right after shows it from history, revealed
+        # once; showing it here too flashed it for a split second.
+        with st.container(key="answer_render_check"):
+            widget_key = f"chat_{st.session_state.active_chat}_{len(st.session_state.messages)}"
+            _render_assistant_content(message, widget_key=widget_key)
+    st.session_state.reveal_latest_answer = True
 
     if result.get("allow_direct_website_url"):
         message["allow_direct_website_url"] = True
@@ -1774,7 +1805,7 @@ if st.session_state.get("chat_request_in_progress"):
     # reused for the conversation), so the leftover details block is hidden by key.
     st.html(
         '<style>[data-testid="stMainBlockContainer"] [data-stale="true"],'
-        '.st-key-landing_details_reference{display:none !important}</style>'
+        '.st-key-landing_details_reference,.st-key-chat_limit_caption{display:none !important}</style>'
     )
 if st.query_params.get("auth") == "recovery":
     # Recovery callbacks carry short-lived credentials in the URL fragment.
@@ -1814,7 +1845,8 @@ else:
             on_submit=_submit_chat_question,
             disabled=st.session_state.chat_request_in_progress,
         )
-        st.caption(f"Mỗi câu hỏi tối đa {MAX_CHAT_QUESTION_CHARS} ký tự.")
+        with st.container(key="chat_limit_caption"):
+            st.caption(f"Mỗi câu hỏi tối đa {MAX_CHAT_QUESTION_CHARS} ký tự.")
     with st.container(key="chat_note"):
         st.caption(
             "Thông tin quan trọng vui lòng đối chiếu tại "
